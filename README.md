@@ -72,9 +72,11 @@
 
 ### 🚧 Currently building
 
-A bunch of things I probably didn't need to build.
+I've been working on something called Velorogue 👀
 
-If it's repetitive, annoying, or makes me think *"there has to be a better way to do this"* — there's a decent chance I'll turn it into a project.
+It's got bikes, maps, and some game stuff mixed into it.
+
+Not saying much yet, you'll have to wait and see what I'm cooking up 😋
 
 ---
 
