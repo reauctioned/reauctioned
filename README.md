@@ -18,9 +18,7 @@
 
 ### 🎮 What if we played some Pokémon 😋😋😋
 
-<p align="center">
-  <img src="https://toy.cloudreve.org/image" width="320">
-</p>
+
 
 <!-- D-Pad -->
 
