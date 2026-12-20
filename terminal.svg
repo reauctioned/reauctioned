@@ -171,7 +171,7 @@
     <text x="340" y="232" class="info"><tspan fill="#00F0FF" font-weight="700">CPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">26 Public Repos (x86_64)</tspan></text>
     <text x="340" y="254" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">82 Stars Earned // Overclocked</tspan></text>
     <text x="340" y="276" class="info"><tspan fill="#00F0FF" font-weight="700">Memory</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">19 Followers / 23 Following</tspan></text>
-    <text x="340" y="298" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / HTML)</tspan></text>
+    <text x="340" y="298" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / QML)</tspan></text>
     <text x="340" y="320" class="info"><tspan fill="#00F0FF" font-weight="700">Editor</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Neovim + VS Code</tspan></text>
     <text x="340" y="342" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
     <text x="340" y="364" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Cyberpunk / Retro / Indie</tspan></text>
@@ -193,5 +193,5 @@
   <rect x="228" y="427" width="9" height="16" fill="#FCEE09" class="cursor" />
 
   <!-- Sync Timestamp -->
-  <text x="856" y="440" text-anchor="end" class="meta">sync: 2026-12-20 13:38 NPT</text>
+  <text x="856" y="440" text-anchor="end" class="meta">sync: 2026-12-20 13:40 NPT</text>
 </svg>
