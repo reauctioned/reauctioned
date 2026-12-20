@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
  * Generates the animated GitHub profile SVGs:
- *   terminal.svg           – fastfetch terminal (Braille ER logo + live stats)
- *   cards/games.svg        – 6-game auto-switching card (each game has its own full-page theme!)
- *   cards/about.svg        – clean dark-glass bento card (whoami / what i do / tech icon grid)
- *   cards/htop.svg         – chamfered Cyberpunk Netrunner HUD telemetry
- *   cards/lore.svg         – Samurai sumi-e chronicle w/ recent GitHub repos + lore
- *   cards/footer.svg       – compact typewriter sign-off
- *   cards/sprites_top.svg  – animated pixel sprites (Shiny Mega Gengar, Shiny Mega Rayquaza, Pikachu, Spidey)
+ *   terminal.svg              – fastfetch terminal (Braille ER logo + live stats)
+ *   cards/games.svg           – 6-game auto-switching card (each game has its own full-page theme)
+ *   cards/about.svg           – Formula 1 Pit Wall / Telemetry card (DRIVER / TELEMETRY / GARAGE)
+ *   cards/htop.svg            – chamfered Cyberpunk Netrunner HUD telemetry
+ *   cards/lore.svg            – Samurai sumi-e chronicle w/ recent GitHub repos + lore
+ *   cards/sprite_left.svg     – animated Pixel Spider-Man + Pikachu in negative space
+ *   cards/sprite_right_top.svg– animated Pixel Gengar floating in top-right negative space
+ *   cards/sprite_right_mid.svg– animated Pixel Ferrari F1 car zooming across track
+ *   cards/footer.svg          – compact typewriter sign-off
  * Zero dependencies (Node 18+). Run: node scripts/generate.mjs
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -38,10 +40,10 @@ const DEFAULTS = {
   location: "Lalitpur, Nepal", createdAt: null,
   langs: [["JavaScript", 65], ["Python", 20], ["QML", 5], ["CSS", 5]],
   recentRepos: [
-    { name: "reauctioned", lang: "JavaScript", stars: 5 },
-    { name: "uni-projects", lang: "Python", stars: 3 },
-    { name: "web-experiments", lang: "React", stars: 4 },
-    { name: "auto-scripts", lang: "Python", stars: 2 },
+    { name: "relaython", lang: "JavaScript", stars: 1 },
+    { name: "techspire-python", lang: "Python", stars: 0 },
+    { name: "tehcspire-classworks", lang: "Misc", stars: 0 },
+    { name: "F1-Tracker-Live-Formula-1-Telemetry", lang: "JavaScript", stars: 49 },
   ],
 };
 
@@ -106,8 +108,9 @@ function nptNow() {
 
 function imgB64(filename) {
   try {
+    const ext = filename.endsWith(".png") ? "png" : "jpeg";
     const buf = readFileSync(join(ROOT, "assets", filename));
-    return `data:image/jpeg;base64,${buf.toString("base64")}`;
+    return `data:image/${ext};base64,${buf.toString("base64")}`;
   } catch {
     return "";
   }
@@ -236,9 +239,9 @@ ${promptLine(476)}
 `;
 }
 
-// ───────────────────────────── cards/games.svg [6 Full-Page Game Themes] ─────────────────────────────
+// ───────────────────────────── cards/games.svg [6 Full-Page Themes, single bottom bar] ─────────────────────────────
 function renderGames() {
-  const W = 540, H = 355;
+  const W = 540, H = 345;
   const slot = 3.5, n = 6, T = n * slot, end = r2(100 / n);
   const delays = Array.from({ length: n }, (_, i) => (i === 0 ? 0 : -(T - i * slot)));
 
@@ -265,7 +268,7 @@ function renderGames() {
       note: "lane bully // mystic ritual",
       bg: "#0B1618", bg2: "#122428", border: "#C9A24B", accent: "#68D391", fg: "#E6EFEA", dim: "#9CC5B0",
       font: SERIF, hFont: SLAB, badgeBg: "#68D391", badgeFg: "#0B1618",
-      decor: `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="4" fill="none" stroke="#C9A24B" stroke-width="0.9" opacity="0.45"/><circle cx="${W - 48}" cy="118" r="34" fill="none" stroke="#68D391" stroke-width="1" opacity="0.18"/>`,
+      decor: `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="4" fill="none" stroke="#C9A24B" stroke-width="0.9" opacity="0.45"/><circle cx="${W - 48}" cy="112" r="34" fill="none" stroke="#68D391" stroke-width="1" opacity="0.18"/>`,
     },
     {
       tab: "RDR2", title: "RED DEAD II", img: imgB64("rdr2.jpg"),
@@ -281,7 +284,7 @@ function renderGames() {
       note: "eco round // 1-tap dreams",
       bg: "#11151D", bg2: "#1A2230", border: "#DE9B35", accent: "#DE9B35", fg: "#E8EEF7", dim: "#8DA4C7",
       font: MONO, hFont: SANS, badgeBg: "#DE9B35", badgeFg: "#11151D",
-      decor: `<rect width="${W}" height="${H}" fill="url(#tacticalGrid)"/><circle cx="${W - 54}" cy="126" r="28" fill="none" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 88}" y1="126" x2="${W - 20}" y2="126" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 54}" y1="92" x2="${W - 54}" y2="160" stroke="#DE9B35" stroke-width="1" opacity="0.22"/>`,
+      decor: `<rect width="${W}" height="${H}" fill="url(#tacticalGrid)"/><circle cx="${W - 54}" cy="120" r="28" fill="none" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 88}" y1="120" x2="${W - 20}" y2="120" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 54}" y1="86" x2="${W - 54}" y2="154" stroke="#DE9B35" stroke-width="1" opacity="0.22"/>`,
     },
     {
       tab: "HADES II", title: "HADES II", img: imgB64("hades2.jpg"),
@@ -289,39 +292,35 @@ function renderGames() {
       note: "moon-blessed // arcana maxed",
       bg: "#100A1B", bg2: "#1F1233", border: "#E5B869", accent: "#5CFF9D", fg: "#F3EAFD", dim: "#C4A8E0",
       font: SERIF, hFont: SLAB, badgeBg: "#5CFF9D", badgeFg: "#100A1B",
-      decor: `<path d="M ${W - 44} 96 A 26 26 0 1 0 ${W - 26} 138 A 20 20 0 1 1 ${W - 44} 96 Z" fill="#E5B869" opacity="0.22"/><rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="8" fill="none" stroke="#E5B869" stroke-width="0.9" opacity="0.35"/>`,
+      decor: `<path d="M ${W - 44} 92 A 26 26 0 1 0 ${W - 26} 134 A 20 20 0 1 1 ${W - 44} 92 Z" fill="#E5B869" opacity="0.22"/><rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="8" fill="none" stroke="#E5B869" stroke-width="0.9" opacity="0.35"/>`,
     },
   ];
 
-  // Full-page per-game panels
   const panels = games
     .map((g, i) => {
       const d = delays[i];
       const imgTag = g.img
-        ? `<image href="${g.img}" x="24" y="112" width="232" height="108" preserveAspectRatio="xMidYMid slice"/>`
-        : `<rect x="24" y="112" width="232" height="108" fill="${g.bg2}"/>`;
+        ? `<image href="${g.img}" x="24" y="88" width="232" height="108" preserveAspectRatio="xMidYMid slice"/>`
+        : `<rect x="24" y="88" width="232" height="108" fill="${g.bg2}"/>`;
       return `    <g class="panel" style="animation-delay:${d}s">
       <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#gbg${i})"/>
       ${g.decor}
       <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="none" stroke="${g.border}" stroke-width="2.2"/>
 
-      <!-- Framed Game Title Card -->
-      <rect x="21" y="109" width="238" height="114" rx="4" fill="${g.border}" opacity="0.35"/>
+      <rect x="21" y="85" width="238" height="114" rx="4" fill="${g.border}" opacity="0.35"/>
       ${imgTag}
-      <rect x="24" y="112" width="232" height="108" fill="none" stroke="${g.accent}" stroke-width="1.5" opacity="0.85"/>
-      <text x="140" y="242" text-anchor="middle" font-family="${g.font}" font-size="11" font-style="italic" fill="${g.dim}">${esc(g.note)}</text>
+      <rect x="24" y="88" width="232" height="108" fill="none" stroke="${g.accent}" stroke-width="1.5" opacity="0.85"/>
+      <text x="140" y="218" text-anchor="middle" font-family="${g.font}" font-size="11" font-style="italic" fill="${g.dim}">${esc(g.note)}</text>
 
-      <!-- Game Details -->
-      <text x="276" y="124" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="2" fill="${g.accent}">${esc(g.kicker)}</text>
-      <text x="276" y="152" font-family="${g.hFont}" font-size="22" font-weight="900" fill="${g.fg}">${esc(g.title)}</text>
-      <line x1="276" y1="163" x2="516" y2="163" stroke="${g.border}" stroke-width="1" opacity="0.55"/>
-      <text x="276" y="185" font-family="${g.font}" font-size="12" fill="${g.fg}"><tspan fill="${g.dim}" font-weight="700">Genre:</tspan> ${esc(g.genre)}</text>
-      <text x="276" y="207" font-family="${g.font}" font-size="12" fill="${g.fg}"><tspan fill="${g.dim}" font-weight="700">Vibe:</tspan> ${esc(g.status)}</text>
+      <text x="276" y="102" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="2" fill="${g.accent}">${esc(g.kicker)}</text>
+      <text x="276" y="130" font-family="${g.hFont}" font-size="22" font-weight="900" fill="${g.fg}">${esc(g.title)}</text>
+      <line x1="276" y1="142" x2="516" y2="142" stroke="${g.border}" stroke-width="1" opacity="0.55"/>
+      <text x="276" y="164" font-family="${g.font}" font-size="12" fill="${g.fg}"><tspan fill="${g.dim}" font-weight="700">Genre:</tspan> ${esc(g.genre)}</text>
+      <text x="276" y="186" font-family="${g.font}" font-size="12" fill="${g.fg}"><tspan fill="${g.dim}" font-weight="700">Vibe:</tspan> ${esc(g.status)}</text>
 
-      <!-- Session Progress -->
-      <text x="24" y="294" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${g.dim}">ROTATION</text>
-      <rect x="116" y="285" width="400" height="9" rx="3" fill="#000000" opacity="0.32"/>
-      <rect class="fillbar" style="animation-delay:${d}s" x="116" y="285" width="400" height="9" rx="3" fill="${g.accent}"/>
+      <text x="24" y="280" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${g.dim}">ROTATION</text>
+      <rect x="116" y="271" width="400" height="9" rx="3" fill="#000000" opacity="0.32"/>
+      <rect class="fillbar" style="animation-delay:${d}s" x="116" y="271" width="400" height="9" rx="3" fill="${g.accent}"/>
 
       <text x="24" y="${H - 18}" font-family="${g.font}" font-size="11" fill="${g.dim}">now playing · ${i + 1}/${n}</text>
       <text x="${W - 24}" y="${H - 18}" text-anchor="end" font-family="${g.hFont}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${g.accent}">${esc(g.tab)}</text>
@@ -329,12 +328,10 @@ function renderGames() {
     })
     .join("\n");
 
-  // Compact top tab bar (always on top of the themed panel)
-  let tx = 20;
   const tabW = 79;
   const tabsSvg = games
     .map((g, i) => {
-      const x = tx + i * (tabW + 5);
+      const x = 20 + i * (tabW + 5);
       return `    <rect x="${x}" y="20" width="${tabW}" height="22" rx="11" fill="#0B0E14" opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.16"/>
     <text x="${x + tabW / 2}" y="34.5" text-anchor="middle" font-family="${SANS}" font-size="10" font-weight="700" fill="#CBD5E1">${esc(g.tab)}</text>
     <g class="tabon" style="animation-delay:${delays[i]}s">
@@ -362,44 +359,39 @@ ${grads}
       .tabon { opacity: 0; animation-name: tabon; }
       .panel { opacity: 0; animation-name: panel; }
       .fillbar { transform-box: fill-box; transform-origin: 0 50%; animation: fillbar ${T}s linear infinite; }
-      .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog ${slot}s linear infinite; }
       @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
       @keyframes panel { 0% { opacity: 0; } 2.5% { opacity: 1; } ${r2(end - 0.8)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
       @keyframes fillbar { 0% { transform: scaleX(0.03); } ${r2(end - 0.8)}% { transform: scaleX(1); } ${end}%, 100% { transform: scaleX(0.03); } }
-      @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
     </style>
   </defs>
   <g clip-path="url(#cardClip)">
 ${panels}
 ${tabsSvg}
-    <rect x="20" y="50" width="${W - 40}" height="2" fill="#FFFFFF" opacity="0.14"/>
-    <rect class="prog" x="20" y="50" width="${W - 40}" height="2" fill="#FFFFFF" opacity="0.7"/>
   </g>
 </svg>
 `;
 }
 
-// ───────────────────────────── cards/about.svg [Clean Bento w/ Tech Icon Grid] ─────────────────────────────
+// ───────────────────────────── cards/about.svg [Formula 1 Pit Wall / Telemetry] ─────────────────────────────
 function renderAbout(s) {
-  const W = 330, H = 355;
-  const tabs = ["whoami", "what i do", "stack"];
+  const W = 400, H = 355;
+  const tabs = ["DRIVER", "TELEMETRY", "GARAGE"];
   const slot = 4, T = tabs.length * slot, end = r2(100 / tabs.length);
   const delays = [0, -(T - slot), -(T - 2 * slot)];
-  const cols = ["#6CB6FF", "#8DDB8C", "#F69D50", "#DCBDFB"];
+  const f1Red = "#E10600", f1Purple = "#A855F7", f1Green = "#22C55E", f1Yellow = "#FACC15";
 
   let tx = 20, tabsSvg = "";
   tabs.forEach((nm, i) => {
-    const tw = nm.length * 6.8 + 20;
-    tabsSvg += `    <rect x="${tx}" y="22" width="${tw}" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
-    <text x="${tx + tw / 2}" y="38" text-anchor="middle" font-family="${SANS}" font-size="11.5" font-weight="600" fill="#8B949E">${esc(nm)}</text>
+    const tw = nm.length * 7.6 + 24;
+    tabsSvg += `    <polygon points="${tx + 6},38 ${tx + tw},38 ${tx + tw - 6},60 ${tx},60" fill="#1F242D" stroke="#30363D"/>
+    <text x="${tx + tw / 2}" y="53" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#9CA3AF">${esc(nm)}</text>
     <g class="tabon" style="animation-delay:${delays[i]}s">
-      <rect x="${tx}" y="22" width="${tw}" height="24" rx="12" fill="#6CB6FF"/>
-      <text x="${tx + tw / 2}" y="38" text-anchor="middle" font-family="${SANS}" font-size="11.5" font-weight="700" fill="#0D1117">${esc(nm)}</text>
+      <polygon points="${tx + 6},38 ${tx + tw},38 ${tx + tw - 6},60 ${tx},60" fill="${f1Red}"/>
+      <text x="${tx + tw / 2}" y="53" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">${esc(nm)}</text>
     </g>\n`;
-    tx += tw + 8;
+    tx += tw + 6;
   });
 
-  // 3x3 Dynamic Tech Icon Grid (no bars!)
   const tech = [
     { label: "JavaScript", sym: "JS", bg: "#F7DF1E", fg: "#0D1117" },
     { label: "Tailwind", sym: "≈", bg: "#38BDF8", fg: "#0D1117" },
@@ -416,78 +408,105 @@ function renderAbout(s) {
     .map((t, i) => {
       const col = i % 3;
       const row = Math.floor(i / 3);
-      const x = 22 + col * 98;
-      const y = 108 + row * 64;
+      const x = 22 + col * 120;
+      const y = 104 + row * 68;
       const popDelay = r2(delays[2] + i * 0.08);
       return `      <g class="pop" style="animation-delay:${popDelay}s">
-        <rect x="${x}" y="${y}" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="${x + 28}" y="${y + 7}" width="32" height="22" rx="6" fill="${t.bg}"/>
-        <text x="${x + 44}" y="${y + 22}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">${esc(t.sym)}</text>
-        <text x="${x + 44}" y="${y + 43}" text-anchor="middle" font-family="${SANS}" font-size="10.5" font-weight="600" fill="#E6EDF3">${esc(t.label)}</text>
+        <rect x="${x}" y="${y}" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="${x}" y="${y}" width="3" height="56" rx="1.5" fill="${f1Red}"/>
+        <rect x="${x + 39}" y="${y + 8}" width="34" height="22" rx="4" fill="${t.bg}"/>
+        <text x="${x + 56}" y="${y + 23}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">${esc(t.sym)}</text>
+        <text x="${x + 56}" y="${y + 45}" text-anchor="middle" font-family="${SANS}" font-size="10.5" font-weight="600" fill="#F3F4F6">${esc(t.label)}</text>
       </g>`;
     })
     .join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="About Saurav Khatri">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Formula 1 Pit Wall: Saurav Khatri">
   <defs>
-    <linearGradient id="cleanBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#161B22"/><stop offset="100%" stop-color="#0D1117"/>
-    </linearGradient>
+    <pattern id="carbon" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#101218"/>
+      <rect width="3" height="3" fill="#161922"/>
+      <rect x="3" y="3" width="3" height="3" fill="#161922"/>
+    </pattern>
+    <clipPath id="f1Clip"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12"/></clipPath>
     <style>
       .tabon, .panel, .pop { animation-duration: ${T}s; animation-iteration-count: infinite; }
       .tabon { opacity: 0; animation-name: tabon; animation-timing-function: linear; }
       .panel { opacity: 0; animation-name: panel; animation-timing-function: linear; }
       .pop { animation-name: pop; animation-timing-function: ease-out; }
       .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog ${slot}s linear infinite; }
+      .drs { animation: drs 1.4s steps(1, end) infinite; }
       @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
-      @keyframes panel { 0% { opacity: 0; transform: translateY(5px); } 3% { opacity: 1; transform: translateY(0); } ${r2(end - 1)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes panel { 0% { opacity: 0; transform: translateX(-6px); } 3% { opacity: 1; transform: translateX(0); } ${r2(end - 1)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
       @keyframes pop { 0% { opacity: 0.25; transform: translateY(4px); } 8%, 100% { opacity: 1; transform: translateY(0); } }
       @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+      @keyframes drs { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
     </style>
   </defs>
-  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="14" fill="url(#cleanBg)" stroke="#30363D" stroke-width="1.5"/>
+  <g clip-path="url(#f1Clip)">
+    <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#carbon)"/>
+    <!-- Top F1 Red Racing Stripe -->
+    <rect x="0" y="0" width="${W}" height="28" fill="#181B24"/>
+    <rect x="0" y="0" width="8" height="28" fill="${f1Red}"/>
+    <text x="18" y="18" font-family="${MONO}" font-size="11" font-weight="800" letter-spacing="1.8" fill="#F8FAFC">F1 // PIT WALL · CAR #44</text>
+    <rect class="drs" x="${W - 58}" y="6" width="44" height="16" rx="3" fill="${f1Green}"/>
+    <text x="${W - 36}" y="17.5" text-anchor="middle" font-family="${MONO}" font-size="9.5" font-weight="800" fill="#090D14">DRS ON</text>
+    <line x1="0" y1="28" x2="${W}" y2="28" stroke="${f1Red}" stroke-width="2"/>
+
 ${tabsSvg}
-  <rect x="20" y="56" width="${W - 40}" height="1.5" fill="#21262D"/>
-  <rect class="prog" x="20" y="56" width="${W - 40}" height="1.5" fill="#6CB6FF"/>
+    <rect x="20" y="66" width="${W - 40}" height="2" fill="#232834"/>
+    <rect class="prog" x="20" y="66" width="${W - 40}" height="2" fill="${f1Red}"/>
 
-  <g class="panel" style="animation-delay:${delays[0]}s">
-    <text x="22" y="96" font-family="${SANS}" font-size="22" font-weight="700" fill="#F0F6FC">${esc(s.name)}</text>
-    <text x="22" y="118" font-family="${SANS}" font-size="13" fill="#6CB6FF">@${esc(s.login)} · ${esc(s.location)}</text>
-    <line x1="22" y1="136" x2="${W - 22}" y2="136" stroke="#21262D"/>
-    <text x="22" y="168" font-family="${SANS}" font-size="12.5" fill="#8B949E">Role     <tspan fill="#E6EDF3" font-weight="600">Uni student &amp; tinkerer</tspan></text>
-    <text x="22" y="198" font-family="${SANS}" font-size="12.5" fill="#8B949E">Focus    <tspan fill="#E6EDF3" font-weight="600">Full-stack, UI/UX &amp; 3D web</tspan></text>
-    <text x="22" y="228" font-family="${SANS}" font-size="12.5" fill="#8B949E">Quirk    <tspan fill="#E6EDF3" font-weight="600">Automates out of laziness</tspan></text>
-    <text x="22" y="286" font-family="${SANS}" font-size="12" font-style="italic" fill="#6E7681">Welcome to my little corner of GitHub.</text>
-  </g>
+    <!-- DRIVER (whoami) -->
+    <g class="panel" style="animation-delay:${delays[0]}s">
+      <text x="22" y="106" font-family="${SANS}" font-size="24" font-weight="800" fill="#FFFFFF">${esc(s.name)}</text>
+      <text x="22" y="128" font-family="${MONO}" font-size="12" font-weight="700" fill="${f1Red}">@${esc(s.login)} · ${esc(s.location)}</text>
+      <line x1="22" y1="142" x2="${W - 22}" y2="142" stroke="#262B38"/>
+      <text x="22" y="172" font-family="${MONO}" font-size="12" fill="#9CA3AF">S1  ROLE   <tspan fill="#F8FAFC" font-weight="700">Uni student &amp; tinkerer</tspan></text>
+      <rect x="22" y="179" width="110" height="3" fill="${f1Purple}"/>
+      <text x="22" y="206" font-family="${MONO}" font-size="12" fill="#9CA3AF">S2  FOCUS  <tspan fill="#F8FAFC" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
+      <rect x="22" y="213" width="140" height="3" fill="${f1Green}"/>
+      <text x="22" y="240" font-family="${MONO}" font-size="12" fill="#9CA3AF">S3  QUIRK  <tspan fill="#F8FAFC" font-weight="700">Automates out of laziness</tspan></text>
+      <rect x="22" y="247" width="90" height="3" fill="${f1Yellow}"/>
+      <text x="22" y="294" font-family="${SANS}" font-size="12" font-style="italic" fill="#6B7280">Box box — welcome to my corner of GitHub.</text>
+    </g>
 
-  <g class="panel" style="animation-delay:${delays[1]}s">
-    <text x="22" y="92" font-family="${SANS}" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">WHAT I DO</text>
+    <!-- TELEMETRY (what i do) -->
+    <g class="panel" style="animation-delay:${delays[1]}s">
+      <text x="22" y="96" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">LAP TELEMETRY // WHAT I DO</text>
 ${[
-  "Build random cool projects",
-  "Automate boring stuff",
-  "Web dev, UI/UX &amp; full-stack",
-  "Things that didn't need to exist",
+  ["S1", f1Purple, "Build random cool projects"],
+  ["S2", f1Green, "Automate boring stuff"],
+  ["S3", f1Yellow, "Web dev, UI/UX &amp; full-stack"],
+  ["FL", f1Red, "Things that didn't need to exist"],
 ]
-  .map((txt, i) => `    <circle cx="28" cy="${126 + i * 36}" r="3.5" fill="${cols[i]}"/>
-    <text x="42" y="${131 + i * 36}" font-family="${SANS}" font-size="13" fill="#E6EDF3">${txt}</text>`)
+  .map(([tag, col, txt], i) => `      <rect x="22" y="${116 + i * 38}" width="26" height="20" rx="3" fill="${col}"/>
+      <text x="35" y="${130 + i * 38}" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" fill="#0B0E14">${tag}</text>
+      <text x="58" y="${130 + i * 38}" font-family="${SANS}" font-size="13" font-weight="600" fill="#F3F4F6">${txt}</text>`)
   .join("\n")}
-    <text x="22" y="286" font-family="${SANS}" font-size="12" font-style="italic" fill="#6E7681">Mostly for fun. Occasionally useful.</text>
-  </g>
+      <text x="22" y="294" font-family="${SANS}" font-size="12" font-style="italic" fill="#6B7280">Purple sectors only. Mostly for fun.</text>
+    </g>
 
-  <g class="panel" style="animation-delay:${delays[2]}s">
-    <text x="22" y="90" font-family="${SANS}" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">TECH STACK</text>
+    <!-- GARAGE (3x3 tech icon grid) -->
+    <g class="panel" style="animation-delay:${delays[2]}s">
+      <text x="22" y="92" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">GARAGE // TECH STACK</text>
 ${iconGrid}
-  </g>
+    </g>
 
-  <text x="22" y="${H - 18}" font-family="${SANS}" font-size="11" fill="#6E7681">profile.bento</text>
-  <text x="${W - 22}" y="${H - 18}" text-anchor="end" font-family="${SANS}" font-size="11" fill="#6E7681">auto-switching</text>
+    <!-- Bottom Timing Strip -->
+    <rect x="0" y="${H - 28}" width="${W}" height="28" fill="#151821"/>
+    <line x1="0" y1="${H - 28}" x2="${W}" y2="${H - 28}" stroke="#262B38"/>
+    <text x="20" y="${H - 10}" font-family="${MONO}" font-size="10.5" font-weight="700" fill="${f1Red}">SCUDERIA // REAUCTIONED</text>
+    <text x="${W - 20}" y="${H - 10}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#9CA3AF">LAP 2026 · SOFT TIRES</text>
+  </g>
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="none" stroke="${f1Red}" stroke-width="1.6"/>
 </svg>
 `;
 }
 
 // ───────────────────────────── cards/htop.svg [Cyberpunk Netrunner HUD] ─────────────────────────────
 function renderHtop() {
-  const W = 350, H = 310;
+  const W = 380, H = 310;
   const meters = [
     ["UNI", 0.78, 0.97, 2.3, "deadlines"],
     ["CODE", 0.35, 0.82, 1.7, "side quests"],
@@ -498,9 +517,9 @@ function renderHtop() {
     .map(([name, , , , note], i) => {
       const y = 66 + i * 20;
       return `    <text x="20" y="${y}" font-size="11" font-weight="700" fill="${C.cyan}">${name}</text>
-    <rect x="68" y="${y - 9}" width="174" height="9" fill="#1C2330"/>
-    <rect class="meter m${i}" x="68" y="${y - 9}" width="174" height="9" fill="url(#heat)"/>
-    <text x="250" y="${y}" font-size="10.5" fill="${C.dim}">${esc(note)}</text>`;
+    <rect x="68" y="${y - 9}" width="194" height="9" fill="#1C2330"/>
+    <rect class="meter m${i}" x="68" y="${y - 9}" width="194" height="9" fill="url(#heat)"/>
+    <text x="272" y="${y}" font-size="10.5" fill="${C.dim}">${esc(note)}</text>`;
     })
     .join("\n");
 
@@ -512,7 +531,7 @@ function renderHtop() {
   ];
   const rowY = (i) => 178 + i * 21;
   const procSvg = procs
-    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="${C.dim}">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="700">${st}</tspan><tspan x="80" fill="${C.fg}">${cpu}</tspan><tspan x="118" fill="${C.cyan}">${esc(cmd)}</tspan></text>`)
+    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="${C.dim}">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="700">${st}</tspan><tspan x="80" fill="${C.fg}">${cpu}</tspan><tspan x="120" fill="${C.cyan}">${esc(cmd)}</tspan></text>`)
     .join("\n");
   const notes = procs
     .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="20" y="${H - 22}" font-size="11"><tspan fill="${C.yellow}" font-weight="700">&gt; ${p[0]}</tspan><tspan fill="${C.fg}"> ${esc(p[5])}</tspan></text>`)
@@ -552,7 +571,7 @@ ${css}
   <line x1="16" y1="40" x2="${W - 16}" y2="40" stroke="#1E2D3D"/>
 ${meterSvg}
   <rect x="16" y="146" width="${W - 32}" height="18" fill="${C.cyan}" opacity="0.16"/>
-  <text y="159" font-size="10.5" font-weight="700" fill="${C.cyan}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="118">PROCESS</tspan></text>
+  <text y="159" font-size="10.5" font-weight="700" fill="${C.cyan}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
   <g class="sel">
     <rect x="16" y="${rowY(0) - 14}" width="${W - 32}" height="20" fill="${C.yellow}" opacity="0.14"/>
     <rect x="16" y="${rowY(0) - 14}" width="3" height="20" fill="${C.yellow}"/>
@@ -566,11 +585,11 @@ ${notes}
 
 // ───────────────────────────── cards/lore.svg [Samurai Sumi-e + Recent Repos] ─────────────────────────────
 function renderLore(s) {
-  const W = 510, H = 310, T = 15;
+  const W = 480, H = 310, T = 15;
   const levels = { REPO: ["#C9A24B", "蔵"], LORE: ["#D7372B", "道"], QUEST: ["#FF4A3D", "斬"] };
   const repoLines = s.recentRepos.slice(0, 4).map((r) => [
     "REPO",
-    `${trunc(r.name, 22).padEnd(23)} [${trunc(r.lang, 10)}] ★${r.stars}`,
+    `${trunc(r.name, 20).padEnd(21)} [${trunc(r.lang, 10)}] ★${r.stars}`,
   ]);
   const lines = [
     ...repoLines,
@@ -589,14 +608,14 @@ function renderLore(s) {
       @keyframes l${i} { 0% { opacity: 0; } ${appear[i]}% { opacity: 1; } 94% { opacity: 0; } }\n`;
       const [col, kanji] = levels[lvl];
       return `    <g class="l${i}">
-      <text y="${y}" font-family="${MONO}" font-size="11.2" xml:space="preserve"><tspan x="22" font-family="${SERIF}" font-size="13" fill="${col}" font-weight="700">${kanji}</tspan><tspan x="40" fill="${col}" font-weight="700">${lvl.padEnd(5)}</tspan><tspan x="88" fill="#EDE3D0">${esc(msg)}</tspan></text>
+      <text y="${y}" font-family="${MONO}" font-size="11" xml:space="preserve"><tspan x="20" font-family="${SERIF}" font-size="13" fill="${col}" font-weight="700">${kanji}</tspan><tspan x="38" fill="${col}" font-weight="700">${lvl.padEnd(5)}</tspan><tspan x="84" fill="#EDE3D0">${esc(msg)}</tspan></text>
     </g>`;
     })
     .join("\n");
   css += `      .walk { animation: walk ${T}s steps(1, end) infinite; }
       @keyframes walk { 0% { transform: translateY(0); } ${appear.map((p, i) => `${p}% { transform: translateY(${(i + 1) * 22}px); }`).join(" ")} 94% { transform: translateY(0); } }\n`;
 
-  const petals = [[440, 9, 0], [340, 12, -4], [480, 10, -7], [220, 13, -2], [380, 11, -9], [130, 14, -5]];
+  const petals = [[410, 9, 0], [320, 12, -4], [450, 10, -7], [210, 13, -2], [360, 11, -9], [120, 14, -5]];
   const petalSvg = petals
     .map((_, i) => `    <g class="petal pt${i}"><ellipse cx="0" cy="0" rx="4.5" ry="2.6" fill="#E8A0A8" opacity="0.72"/></g>`)
     .join("\n");
@@ -621,19 +640,19 @@ ${css}
   </defs>
   <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="url(#inkBg)"/>
   <g clip-path="url(#inkClip)">
-    <path d="M 442 155 A 68 68 0 1 1 398 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.06"/>
-    <text x="478" y="42" font-family="${SERIF}" font-size="24" fill="#D7372B" opacity="0.26" writing-mode="tb">伝説</text>
+    <path d="M 412 155 A 68 68 0 1 1 368 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.06"/>
+    <text x="448" y="42" font-family="${SERIF}" font-size="24" fill="#D7372B" opacity="0.26" writing-mode="tb">伝説</text>
 
-    <text x="22" y="34" font-family="${SERIF}" font-size="14" font-weight="700" letter-spacing="2" fill="#C9A24B">武士道 // REPO &amp; LORE CHRONICLE</text>
-    <text x="${W - 22}" y="34" text-anchor="end" font-family="${MONO}" font-size="11" fill="#8C7B6B">recent.log</text>
-    <path d="M 22 46 Q 150 43 270 46 T ${W - 22} 45" stroke="#D7372B" stroke-width="1.5" fill="none" opacity="0.75"/>
+    <text x="20" y="34" font-family="${SERIF}" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#C9A24B">武士道 // REPO &amp; LORE CHRONICLE</text>
+    <text x="${W - 20}" y="34" text-anchor="end" font-family="${MONO}" font-size="11" fill="#8C7B6B">recent.log</text>
+    <path d="M 20 46 Q 140 43 260 46 T ${W - 20} 45" stroke="#D7372B" stroke-width="1.5" fill="none" opacity="0.75"/>
 
 ${svgLines}
-    <g class="walk"><rect class="cursor" x="22" y="${84 - 10}" width="7" height="12" fill="#D7372B"/></g>
+    <g class="walk"><rect class="cursor" x="20" y="${84 - 10}" width="7" height="12" fill="#D7372B"/></g>
 ${petalSvg}
 
-    <path d="M 22 ${H - 36} Q 150 ${H - 39} 270 ${H - 36} T ${W - 22} ${H - 37}" stroke="#D7372B" stroke-width="1.2" fill="none" opacity="0.6"/>
-    <text x="22" y="${H - 15}" font-family="${MONO}" font-size="11" fill="#B8A88F"><tspan font-family="${SERIF}" fill="#D7372B" font-weight="700">巻物</tspan>  no matter how chromed up, never forget why you tinker</text>
+    <path d="M 20 ${H - 36} Q 140 ${H - 39} 260 ${H - 36} T ${W - 20} ${H - 37}" stroke="#D7372B" stroke-width="1.2" fill="none" opacity="0.6"/>
+    <text x="20" y="${H - 15}" font-family="${MONO}" font-size="10.8" fill="#B8A88F"><tspan font-family="${SERIF}" fill="#D7372B" font-weight="700">巻物</tspan>  no matter how chromed up, never forget why you tinker</text>
     <g class="seal">
       <rect x="${W - 38}" y="${H - 32}" width="22" height="22" rx="2" fill="#D7372B"/>
       <text x="${W - 27}" y="${H - 15}" text-anchor="middle" font-family="${SERIF}" font-size="14" font-weight="700" fill="#EDE3D0">侍</text>
@@ -645,130 +664,72 @@ ${petalSvg}
 `;
 }
 
-// ───────────────────────────── cards/sprites_top.svg [Animated Pixel Sprites] ─────────────────────────────
-function gridToRects(rows, pal, ox, oy, px = 3) {
-  let out = "";
-  rows.forEach((row, r) => {
-    [...row].forEach((ch, c) => {
-      const col = pal[ch];
-      if (col) out += `<rect x="${ox + c * px}" y="${oy + r * px}" width="${px}" height="${px}" fill="${col}"/>`;
-    });
-  });
-  return out;
-}
-
-function renderSpritesTop() {
-  const W = 880, H = 74;
-
-  // 1. Shiny White Mega Gengar (white body, lavender crest, pink third eye & grin)
-  const gengar = [
-    "....PP....PP....",
-    "...PWWP..PWWP...",
-    "..PWWWWPPWWWWP..",
-    "..WWWWWWWWWWWW..",
-    ".PWWWWWWMMWWWWP.",
-    ".WWWWWWWWWWWWWW.",
-    "PWWWRRWWWWWRRWWP",
-    "WWWWWWWWWWWWWWWW",
-    "PWW.WWWWWWWW.WWP",
-    ".WW.WPPPPPPW.WW.",
-    ".WW..PPPPPP..WW.",
-    "..WW........WW..",
-    "..PWW......WWP..",
-    "...WW......WW...",
-  ];
-  const gengarPal = { W: "#F5F3FF", P: "#DDD6FE", M: "#EC4899", R: "#FF0055" };
-
-  // 2. Shiny Black Mega Rayquaza (black/obsidian scales, gold & cyan energy)
-  const rayquaza = [
-    "......GGGG......",
-    "....GGKKKKGG....",
-    "..GGKKKKKKKKGG..",
-    ".GKKYKKKKKKYKKG.",
-    "GKKKKKKKKKKKKKKG",
-    "..KKKCCCCCCKKK..",
-    "...KKKKKKKKKK...",
-    "....KKGGGGKK....",
-    "...KKKKKKKKKK...",
-    "..KKKCCCCCCKKK..",
-    ".KKKKKKKKKKKKKK.",
-    "..KKKK....KKKK..",
-  ];
-  const rayPal = { K: "#18181B", G: "#FACC15", C: "#00F0FF", Y: "#EF4444" };
-
-  // 3. Classic Pikachu (yellow, black ear tips, red cheeks, lightning tail)
-  const pikachu = [
-    ".K..........K...",
-    ".KY........YK...",
-    ".YY........YY...",
-    ".YYYYYYYYYYYY...",
-    ".YYKYYYYYYKYY...",
-    ".RRYYYYYYYYRR...",
-    "..YYYYYYYYYY..Y.",
-    "..YYYYYYYYYY.YY.",
-    "..YYYYYYYYYYYY..",
-    "..YYYYYYYYYY....",
-    "...YY....YY.....",
-    "...BB....BB.....",
-  ];
-  const pikaPal = { Y: "#FACC15", K: "#111827", R: "#EF4444", B: "#92400E" };
-
-  // 4. Pixel Spider-Man (red/blue suit, white eyes, hanging from web)
-  const spidey = [
-    "......RRRR......",
-    ".....RRRRRR.....",
-    "....RRWWWRRR....",
-    "....RRWWWRRR....",
-    ".....RRRRRR.....",
-    "....BBRRRRBB....",
-    "...BBBRRRRBBB...",
-    "....BBRRRRBB....",
-    ".....BBRRBB.....",
-    ".....BB..BB.....",
-    "....RR....RR....",
-  ];
-  const spideyPal = { R: "#E11D48", B: "#2563EB", W: "#FFFFFF" };
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" role="img" aria-label="Animated pixel companions: Shiny Mega Gengar, Shiny Mega Rayquaza, Pikachu, Spider-Man">
+// ───────────────────────────── Negative-Space Animated Uploaded Sprites ─────────────────────────────
+function renderSpriteLeft() {
+  const W = 540, H = 108;
+  const spidey = imgB64("sprite_spidey.png");
+  const pikachu = imgB64("sprite_pikachu.png");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pixel Spider-Man and Pikachu">
   <defs>
     <style>
-      .gengar { animation: floatG 2.8s ease-in-out infinite; }
-      .ray { animation: floatR 3.2s ease-in-out infinite; }
-      .pika { animation: hopP 1.6s steps(2, end) infinite; }
-      .spidey { transform-origin: 730px 0px; animation: swingS 3s ease-in-out infinite; }
-      .spark { animation: twinkle 1.8s steps(1, end) infinite; }
-      @keyframes floatG { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-      @keyframes floatR { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
-      @keyframes hopP { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-      @keyframes swingS { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-      @keyframes twinkle { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
+      .spidey { animation: bobS 2.6s ease-in-out infinite; }
+      .pika { animation: hopP 1.7s steps(2, end) infinite; }
+      .spark { animation: tw 1.9s steps(1, end) infinite; }
+      @keyframes bobS { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes hopP { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
     </style>
   </defs>
-  <!-- Ambient stars/pixels in negative space -->
-  <rect class="spark" x="48" y="24" width="3" height="3" fill="${C.cyan}"/>
-  <rect class="spark" x="280" y="16" width="3" height="3" fill="${C.yellow}"/>
-  <rect class="spark" x="580" y="22" width="3" height="3" fill="#EC4899"/>
-  <rect class="spark" x="830" y="30" width="3" height="3" fill="${C.green}"/>
-
-  <!-- Shiny White Mega Gengar -->
-  <g class="gengar">
-    ${gridToRects(gengar, gengarPal, 110, 16, 3)}
-  </g>
-
-  <!-- Shiny Black Mega Rayquaza -->
-  <g class="ray">
-    ${gridToRects(rayquaza, rayPal, 320, 18, 3)}
-  </g>
-
-  <!-- Pikachu -->
-  <g class="pika">
-    ${gridToRects(pikachu, pikaPal, 515, 22, 3)}
-  </g>
-
-  <!-- Pixel Spider-Man swinging on web -->
+  <rect class="spark" x="28" y="30" width="3" height="3" fill="${C.red}"/>
+  <rect class="spark" x="240" y="78" width="3" height="3" fill="${C.cyan}"/>
+  <rect class="spark" x="492" y="22" width="3" height="3" fill="${C.yellow}"/>
   <g class="spidey">
-    <rect x="730" y="0" width="2" height="20" fill="#E2E8F0" opacity="0.7"/>
-    ${gridToRects(spidey, spideyPal, 712, 20, 3)}
+    <image href="${spidey}" x="64" y="10" width="76" height="90" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g class="pika">
+    <image href="${pikachu}" x="356" y="24" width="68" height="68" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+</svg>
+`;
+}
+
+function renderSpriteRightTop() {
+  const W = 400, H = 90;
+  const gengar = imgB64("sprite_gengar.png");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pixel Gengar">
+  <defs>
+    <style>
+      .gengar { animation: floatG 2.9s ease-in-out infinite; }
+      .spark { animation: tw 2.1s steps(1, end) infinite; }
+      @keyframes floatG { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(6px, -7px); } }
+      @keyframes tw { 0%, 60% { opacity: 0.15; } 70%, 100% { opacity: 0.95; } }
+    </style>
+  </defs>
+  <rect class="spark" x="44" y="42" width="3" height="3" fill="${C.purple}"/>
+  <rect class="spark" x="348" y="26" width="3" height="3" fill="${C.cyan}"/>
+  <g class="gengar">
+    <image href="${gengar}" x="220" y="8" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+</svg>
+`;
+}
+
+function renderSpriteRightMid() {
+  const W = 400, H = 86;
+  const f1 = imgB64("sprite_f1.png");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pixel Ferrari F1 Car">
+  <defs>
+    <style>
+      .car { animation: zoomF1 5.5s linear infinite; }
+      .kerb { animation: kerb 0.9s linear infinite; }
+      @keyframes zoomF1 { 0% { transform: translateX(-180px); } 100% { transform: translateX(${W + 20}px); } }
+      @keyframes kerb { 0% { transform: translateX(0); } 100% { transform: translateX(-32px); } }
+    </style>
+  </defs>
+  <!-- Subtle F1 track line -->
+  <line x1="16" y1="68" x2="${W - 16}" y2="68" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
+  <g class="car">
+    <image href="${f1}" x="0" y="10" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
   </g>
 </svg>
 `;
@@ -822,6 +783,98 @@ function renderFooter(s) {
 `;
 }
 
+// ───────────────────────────── Staggered Masonry Columns ─────────────────────────────
+function stripOuterSvg(svgText) {
+  return svgText
+    .replace(/^<svg[^>]*>\s*/i, "")
+    .replace(/\s*<\/svg>\s*$/i, "");
+}
+
+function renderColLeft() {
+  const W = 540, H = 820;
+  const gamesInner = stripOuterSvg(renderGames());
+  const htopInner = stripOuterSvg(renderHtop());
+  const spidey = imgB64("sprite_spidey.png");
+  const pikachu = imgB64("sprite_pikachu.png");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Games rotation, pixel companions, and Netrunner HUD">
+  <defs>
+    <style>
+      .spidey { animation: bobS 2.6s ease-in-out infinite; }
+      .pika { animation: hopP 1.7s steps(2, end) infinite; }
+      .spark { animation: tw 1.9s steps(1, end) infinite; }
+      @keyframes bobS { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes hopP { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
+    </style>
+  </defs>
+  <!-- Top-left: 6-theme Games Card -->
+  <svg x="0" y="0" width="540" height="345" viewBox="0 0 540 345">
+${gamesInner}
+  </svg>
+
+  <!-- Asymmetric negative space: Spider-Man + Pikachu -->
+  <rect class="spark" x="34" y="388" width="3" height="3" fill="${C.red}"/>
+  <rect class="spark" x="488" y="424" width="3" height="3" fill="${C.yellow}"/>
+  <g class="spidey">
+    <image href="${spidey}" x="42" y="362" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g class="pika">
+    <image href="${pikachu}" x="392" y="392" width="70" height="70" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <!-- Bottom-left: Netrunner HUD (offset right/down for organic stagger) -->
+  <svg x="32" y="486" width="380" height="310" viewBox="0 0 380 310">
+${htopInner}
+  </svg>
+</svg>
+`;
+}
+
+function renderColRight(s) {
+  const W = 480, H = 860;
+  const aboutInner = stripOuterSvg(renderAbout(s));
+  const loreInner = stripOuterSvg(renderLore(s));
+  const gengar = imgB64("sprite_gengar.png");
+  const f1 = imgB64("sprite_f1.png");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gengar, F1 Pit Wall, Ferrari F1, and Samurai Lore">
+  <defs>
+    <style>
+      .gengar { animation: floatG 2.9s ease-in-out infinite; }
+      .car { animation: zoomF1 5.2s linear infinite; }
+      .spark { animation: tw2 2.1s steps(1, end) infinite; }
+      @keyframes floatG { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(6px, -7px); } }
+      @keyframes zoomF1 { 0% { transform: translateX(-160px); } 100% { transform: translateX(${W + 20}px); } }
+      @keyframes tw2 { 0%, 60% { opacity: 0.15; } 70%, 100% { opacity: 0.95; } }
+    </style>
+  </defs>
+  <!-- Top-right negative space: Floating Gengar -->
+  <rect class="spark" x="64" y="36" width="3" height="3" fill="${C.purple}"/>
+  <rect class="spark" x="412" y="24" width="3" height="3" fill="${C.cyan}"/>
+  <g class="gengar">
+    <image href="${gengar}" x="256" y="4" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <!-- Staggered F1 Pit Wall Card -->
+  <svg x="40" y="88" width="400" height="355" viewBox="0 0 400 355">
+${aboutInner}
+  </svg>
+
+  <!-- Middle negative space: Zooming Ferrari F1 car -->
+  <line x1="20" y1="516" x2="${W - 20}" y2="516" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
+  <g class="car">
+    <image href="${f1}" x="0" y="458" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <!-- Bottom-right: Samurai Repo & Lore Chronicle -->
+  <svg x="0" y="538" width="480" height="310" viewBox="0 0 480 310">
+${loreInner}
+  </svg>
+</svg>
+`;
+}
+
 // ───────────────────────────── main ─────────────────────────────
 const stats = await getStats();
 mkdirSync(join(ROOT, "cards"), { recursive: true });
@@ -831,8 +884,9 @@ const out = {
   "cards/about.svg": renderAbout(stats),
   "cards/htop.svg": renderHtop(),
   "cards/lore.svg": renderLore(stats),
-  "cards/sprites_top.svg": renderSpritesTop(),
+  "cards/col_left.svg": renderColLeft(),
+  "cards/col_right.svg": renderColRight(stats),
   "cards/footer.svg": renderFooter(stats),
 };
 for (const [file, svg] of Object.entries(out)) writeFileSync(join(ROOT, file), svg, "utf8");
-console.log(`Generated ${Object.keys(out).length} SVGs for ${stats.login}: ${stats.repos} repos, ${stats.stars} stars, recent=${stats.recentRepos.map((r) => r.name).join(", ")}`);
+console.log(`Generated ${Object.keys(out).length} SVGs for ${stats.login}: ${stats.repos} repos, ${stats.stars} stars`);

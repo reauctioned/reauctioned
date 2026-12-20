@@ -1,124 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="355" viewBox="0 0 330 355" role="img" aria-label="About Saurav Khatri">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="355" viewBox="0 0 400 355" role="img" aria-label="Formula 1 Pit Wall: Saurav Khatri">
   <defs>
-    <linearGradient id="cleanBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#161B22"/><stop offset="100%" stop-color="#0D1117"/>
-    </linearGradient>
+    <pattern id="carbon" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#101218"/>
+      <rect width="3" height="3" fill="#161922"/>
+      <rect x="3" y="3" width="3" height="3" fill="#161922"/>
+    </pattern>
+    <clipPath id="f1Clip"><rect x="2" y="2" width="396" height="351" rx="12"/></clipPath>
     <style>
       .tabon, .panel, .pop { animation-duration: 12s; animation-iteration-count: infinite; }
       .tabon { opacity: 0; animation-name: tabon; animation-timing-function: linear; }
       .panel { opacity: 0; animation-name: panel; animation-timing-function: linear; }
       .pop { animation-name: pop; animation-timing-function: ease-out; }
       .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog 4s linear infinite; }
+      .drs { animation: drs 1.4s steps(1, end) infinite; }
       @keyframes tabon { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
-      @keyframes panel { 0% { opacity: 0; transform: translateY(5px); } 3% { opacity: 1; transform: translateY(0); } 32.33% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+      @keyframes panel { 0% { opacity: 0; transform: translateX(-6px); } 3% { opacity: 1; transform: translateX(0); } 32.33% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
       @keyframes pop { 0% { opacity: 0.25; transform: translateY(4px); } 8%, 100% { opacity: 1; transform: translateY(0); } }
       @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+      @keyframes drs { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.35; } }
     </style>
   </defs>
-  <rect x="1.5" y="1.5" width="327" height="352" rx="14" fill="url(#cleanBg)" stroke="#30363D" stroke-width="1.5"/>
-    <rect x="20" y="22" width="60.8" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
-    <text x="50.4" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#8B949E">whoami</text>
+  <g clip-path="url(#f1Clip)">
+    <rect x="2" y="2" width="396" height="351" rx="12" fill="url(#carbon)"/>
+    <!-- Top F1 Red Racing Stripe -->
+    <rect x="0" y="0" width="400" height="28" fill="#181B24"/>
+    <rect x="0" y="0" width="8" height="28" fill="#E10600"/>
+    <text x="18" y="18" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="800" letter-spacing="1.8" fill="#F8FAFC">F1 // PIT WALL · CAR #44</text>
+    <rect class="drs" x="342" y="6" width="44" height="16" rx="3" fill="#22C55E"/>
+    <text x="364" y="17.5" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="9.5" font-weight="800" fill="#090D14">DRS ON</text>
+    <line x1="0" y1="28" x2="400" y2="28" stroke="#E10600" stroke-width="2"/>
+
+    <polygon points="26,38 89.6,38 83.6,60 20,60" fill="#1F242D" stroke="#30363D"/>
+    <text x="54.8" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#9CA3AF">DRIVER</text>
     <g class="tabon" style="animation-delay:0s">
-      <rect x="20" y="22" width="60.8" height="24" rx="12" fill="#6CB6FF"/>
-      <text x="50.4" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0D1117">whoami</text>
+      <polygon points="26,38 89.6,38 83.6,60 20,60" fill="#E10600"/>
+      <text x="54.8" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">DRIVER</text>
     </g>
-    <rect x="88.8" y="22" width="81.19999999999999" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
-    <text x="129.39999999999998" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#8B949E">what i do</text>
+    <polygon points="101.6,38 188,38 182,60 95.6,60" fill="#1F242D" stroke="#30363D"/>
+    <text x="141.79999999999998" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#9CA3AF">TELEMETRY</text>
     <g class="tabon" style="animation-delay:-8s">
-      <rect x="88.8" y="22" width="81.19999999999999" height="24" rx="12" fill="#6CB6FF"/>
-      <text x="129.39999999999998" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0D1117">what i do</text>
+      <polygon points="101.6,38 188,38 182,60 95.6,60" fill="#E10600"/>
+      <text x="141.79999999999998" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">TELEMETRY</text>
     </g>
-    <rect x="178" y="22" width="54" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
-    <text x="205" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#8B949E">stack</text>
+    <polygon points="200,38 263.6,38 257.6,60 194,60" fill="#1F242D" stroke="#30363D"/>
+    <text x="228.8" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#9CA3AF">GARAGE</text>
     <g class="tabon" style="animation-delay:-4s">
-      <rect x="178" y="22" width="54" height="24" rx="12" fill="#6CB6FF"/>
-      <text x="205" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0D1117">stack</text>
+      <polygon points="200,38 263.6,38 257.6,60 194,60" fill="#E10600"/>
+      <text x="228.8" y="53" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">GARAGE</text>
     </g>
 
-  <rect x="20" y="56" width="290" height="1.5" fill="#21262D"/>
-  <rect class="prog" x="20" y="56" width="290" height="1.5" fill="#6CB6FF"/>
+    <rect x="20" y="66" width="360" height="2" fill="#232834"/>
+    <rect class="prog" x="20" y="66" width="360" height="2" fill="#E10600"/>
 
-  <g class="panel" style="animation-delay:0s">
-    <text x="22" y="96" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#F0F6FC">Saurav Khatri</text>
-    <text x="22" y="118" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#6CB6FF">@reauctioned · Lalitpur, Nepal</text>
-    <line x1="22" y1="136" x2="308" y2="136" stroke="#21262D"/>
-    <text x="22" y="168" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Role     <tspan fill="#E6EDF3" font-weight="600">Uni student &amp; tinkerer</tspan></text>
-    <text x="22" y="198" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Focus    <tspan fill="#E6EDF3" font-weight="600">Full-stack, UI/UX &amp; 3D web</tspan></text>
-    <text x="22" y="228" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Quirk    <tspan fill="#E6EDF3" font-weight="600">Automates out of laziness</tspan></text>
-    <text x="22" y="286" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Welcome to my little corner of GitHub.</text>
-  </g>
+    <!-- DRIVER (whoami) -->
+    <g class="panel" style="animation-delay:0s">
+      <text x="22" y="106" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Saurav Khatri</text>
+      <text x="22" y="128" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12" font-weight="700" fill="#E10600">@reauctioned · Lalitpur, Nepal</text>
+      <line x1="22" y1="142" x2="378" y2="142" stroke="#262B38"/>
+      <text x="22" y="172" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12" fill="#9CA3AF">S1  ROLE   <tspan fill="#F8FAFC" font-weight="700">Uni student &amp; tinkerer</tspan></text>
+      <rect x="22" y="179" width="110" height="3" fill="#A855F7"/>
+      <text x="22" y="206" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12" fill="#9CA3AF">S2  FOCUS  <tspan fill="#F8FAFC" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
+      <rect x="22" y="213" width="140" height="3" fill="#22C55E"/>
+      <text x="22" y="240" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="12" fill="#9CA3AF">S3  QUIRK  <tspan fill="#F8FAFC" font-weight="700">Automates out of laziness</tspan></text>
+      <rect x="22" y="247" width="90" height="3" fill="#FACC15"/>
+      <text x="22" y="294" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6B7280">Box box — welcome to my corner of GitHub.</text>
+    </g>
 
-  <g class="panel" style="animation-delay:-8s">
-    <text x="22" y="92" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">WHAT I DO</text>
-    <circle cx="28" cy="126" r="3.5" fill="#6CB6FF"/>
-    <text x="42" y="131" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Build random cool projects</text>
-    <circle cx="28" cy="162" r="3.5" fill="#8DDB8C"/>
-    <text x="42" y="167" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Automate boring stuff</text>
-    <circle cx="28" cy="198" r="3.5" fill="#F69D50"/>
-    <text x="42" y="203" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Web dev, UI/UX &amp; full-stack</text>
-    <circle cx="28" cy="234" r="3.5" fill="#DCBDFB"/>
-    <text x="42" y="239" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Things that didn't need to exist</text>
-    <text x="22" y="286" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Mostly for fun. Occasionally useful.</text>
-  </g>
+    <!-- TELEMETRY (what i do) -->
+    <g class="panel" style="animation-delay:-8s">
+      <text x="22" y="96" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">LAP TELEMETRY // WHAT I DO</text>
+      <rect x="22" y="116" width="26" height="20" rx="3" fill="#A855F7"/>
+      <text x="35" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" fill="#0B0E14">S1</text>
+      <text x="58" y="130" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F3F4F6">Build random cool projects</text>
+      <rect x="22" y="154" width="26" height="20" rx="3" fill="#22C55E"/>
+      <text x="35" y="168" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" fill="#0B0E14">S2</text>
+      <text x="58" y="168" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F3F4F6">Automate boring stuff</text>
+      <rect x="22" y="192" width="26" height="20" rx="3" fill="#FACC15"/>
+      <text x="35" y="206" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" fill="#0B0E14">S3</text>
+      <text x="58" y="206" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F3F4F6">Web dev, UI/UX &amp; full-stack</text>
+      <rect x="22" y="230" width="26" height="20" rx="3" fill="#E10600"/>
+      <text x="35" y="244" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="800" fill="#0B0E14">FL</text>
+      <text x="58" y="244" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F3F4F6">Things that didn't need to exist</text>
+      <text x="22" y="294" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6B7280">Purple sectors only. Mostly for fun.</text>
+    </g>
 
-  <g class="panel" style="animation-delay:-4s">
-    <text x="22" y="90" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">TECH STACK</text>
+    <!-- GARAGE (3x3 tech icon grid) -->
+    <g class="panel" style="animation-delay:-4s">
+      <text x="22" y="92" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">GARAGE // TECH STACK</text>
       <g class="pop" style="animation-delay:-4s">
-        <rect x="22" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="50" y="115" width="32" height="22" rx="6" fill="#F7DF1E"/>
-        <text x="66" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">JS</text>
-        <text x="66" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">JavaScript</text>
+        <rect x="22" y="104" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="22" y="104" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="61" y="112" width="34" height="22" rx="4" fill="#F7DF1E"/>
+        <text x="78" y="127" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">JS</text>
+        <text x="78" y="149" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">JavaScript</text>
       </g>
       <g class="pop" style="animation-delay:-3.92s">
-        <rect x="120" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="148" y="115" width="32" height="22" rx="6" fill="#38BDF8"/>
-        <text x="164" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">≈</text>
-        <text x="164" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Tailwind</text>
+        <rect x="142" y="104" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="142" y="104" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="181" y="112" width="34" height="22" rx="4" fill="#38BDF8"/>
+        <text x="198" y="127" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">≈</text>
+        <text x="198" y="149" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">Tailwind</text>
       </g>
       <g class="pop" style="animation-delay:-3.84s">
-        <rect x="218" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="246" y="115" width="32" height="22" rx="6" fill="#5FA04E"/>
-        <text x="262" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⬢</text>
-        <text x="262" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Node.js</text>
+        <rect x="262" y="104" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="262" y="104" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="301" y="112" width="34" height="22" rx="4" fill="#5FA04E"/>
+        <text x="318" y="127" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⬢</text>
+        <text x="318" y="149" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">Node.js</text>
       </g>
       <g class="pop" style="animation-delay:-3.76s">
-        <rect x="22" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="50" y="179" width="32" height="22" rx="6" fill="#47A248"/>
-        <text x="66" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">🍃</text>
-        <text x="66" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">MongoDB</text>
+        <rect x="22" y="172" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="22" y="172" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="61" y="180" width="34" height="22" rx="4" fill="#47A248"/>
+        <text x="78" y="195" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">🍃</text>
+        <text x="78" y="217" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">MongoDB</text>
       </g>
       <g class="pop" style="animation-delay:-3.68s">
-        <rect x="120" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="148" y="179" width="32" height="22" rx="6" fill="#3ECF8E"/>
-        <text x="164" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">⚡</text>
-        <text x="164" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Supabase</text>
+        <rect x="142" y="172" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="142" y="172" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="181" y="180" width="34" height="22" rx="4" fill="#3ECF8E"/>
+        <text x="198" y="195" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">⚡</text>
+        <text x="198" y="217" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">Supabase</text>
       </g>
       <g class="pop" style="animation-delay:-3.6s">
-        <rect x="218" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="246" y="179" width="32" height="22" rx="6" fill="#3776AB"/>
-        <text x="262" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFD43B">Py</text>
-        <text x="262" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Python</text>
+        <rect x="262" y="172" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="262" y="172" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="301" y="180" width="34" height="22" rx="4" fill="#3776AB"/>
+        <text x="318" y="195" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFD43B">Py</text>
+        <text x="318" y="217" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">Python</text>
       </g>
       <g class="pop" style="animation-delay:-3.52s">
-        <rect x="22" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="50" y="243" width="32" height="22" rx="6" fill="#149ECA"/>
-        <text x="66" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⚛</text>
-        <text x="66" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">React</text>
+        <rect x="22" y="240" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="22" y="240" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="61" y="248" width="34" height="22" rx="4" fill="#149ECA"/>
+        <text x="78" y="263" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⚛</text>
+        <text x="78" y="285" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">React</text>
       </g>
       <g class="pop" style="animation-delay:-3.44s">
-        <rect x="120" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="148" y="243" width="32" height="22" rx="6" fill="#E6EDF3"/>
-        <text x="164" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">△</text>
-        <text x="164" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Three.js</text>
+        <rect x="142" y="240" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="142" y="240" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="181" y="248" width="34" height="22" rx="4" fill="#E6EDF3"/>
+        <text x="198" y="263" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">△</text>
+        <text x="198" y="285" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">Three.js</text>
       </g>
       <g class="pop" style="animation-delay:-3.36s">
-        <rect x="218" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
-        <rect x="246" y="243" width="32" height="22" rx="6" fill="#E34F26"/>
-        <text x="262" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">&lt;/&gt;</text>
-        <text x="262" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">HTML/CSS</text>
+        <rect x="262" y="240" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
+        <rect x="262" y="240" width="3" height="56" rx="1.5" fill="#E10600"/>
+        <rect x="301" y="248" width="34" height="22" rx="4" fill="#E34F26"/>
+        <text x="318" y="263" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">&lt;/&gt;</text>
+        <text x="318" y="285" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#F3F4F6">HTML/CSS</text>
       </g>
-  </g>
+    </g>
 
-  <text x="22" y="337" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">profile.bento</text>
-  <text x="308" y="337" text-anchor="end" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">auto-switching</text>
+    <!-- Bottom Timing Strip -->
+    <rect x="0" y="327" width="400" height="28" fill="#151821"/>
+    <line x1="0" y1="327" x2="400" y2="327" stroke="#262B38"/>
+    <text x="20" y="345" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" font-weight="700" fill="#E10600">SCUDERIA // REAUCTIONED</text>
+    <text x="380" y="345" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="10.5" fill="#9CA3AF">LAP 2026 · SOFT TIRES</text>
+  </g>
+  <rect x="2" y="2" width="396" height="351" rx="12" fill="none" stroke="#E10600" stroke-width="1.6"/>
 </svg>

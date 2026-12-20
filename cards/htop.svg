@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="350" height="310" viewBox="0 0 350 310" role="img" aria-label="Netrunner HUD: currently running">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="310" viewBox="0 0 380 310" role="img" aria-label="Netrunner HUD: currently running">
   <defs>
     <linearGradient id="hudBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#090D14"/><stop offset="100%" stop-color="#101826"/>
@@ -24,39 +24,39 @@
       @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     </style>
   </defs>
-  <path d="M 14 2 L 328 2 L 348 22 L 348 296 L 336 308 L 22 308 L 2 288 L 2 14 Z" fill="url(#hudBg)" stroke="#00F0FF" stroke-width="1.6"/>
+  <path d="M 14 2 L 358 2 L 378 22 L 378 296 L 366 308 L 22 308 L 2 288 L 2 14 Z" fill="url(#hudBg)" stroke="#00F0FF" stroke-width="1.6"/>
   <path d="M 10 28 L 10 10 L 28 10" fill="none" stroke="#FCEE09" stroke-width="2"/>
-  <path d="M 340 282 L 340 300 L 322 300" fill="none" stroke="#FF003C" stroke-width="2"/>
+  <path d="M 370 282 L 370 300 L 352 300" fill="none" stroke="#FF003C" stroke-width="2"/>
   <text x="20" y="30" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#FCEE09">NETRUNNER // SYS_MON</text>
-  <circle class="pulse" cx="318" cy="26" r="4" fill="#00FF9C"/>
-  <line x1="16" y1="40" x2="334" y2="40" stroke="#1E2D3D"/>
+  <circle class="pulse" cx="348" cy="26" r="4" fill="#00FF9C"/>
+  <line x1="16" y1="40" x2="364" y2="40" stroke="#1E2D3D"/>
     <text x="20" y="66" font-size="11" font-weight="700" fill="#00F0FF">UNI</text>
-    <rect x="68" y="57" width="174" height="9" fill="#1C2330"/>
-    <rect class="meter m0" x="68" y="57" width="174" height="9" fill="url(#heat)"/>
-    <text x="250" y="66" font-size="10.5" fill="#8B949E">deadlines</text>
+    <rect x="68" y="57" width="194" height="9" fill="#1C2330"/>
+    <rect class="meter m0" x="68" y="57" width="194" height="9" fill="url(#heat)"/>
+    <text x="272" y="66" font-size="10.5" fill="#8B949E">deadlines</text>
     <text x="20" y="86" font-size="11" font-weight="700" fill="#00F0FF">CODE</text>
-    <rect x="68" y="77" width="174" height="9" fill="#1C2330"/>
-    <rect class="meter m1" x="68" y="77" width="174" height="9" fill="url(#heat)"/>
-    <text x="250" y="86" font-size="10.5" fill="#8B949E">side quests</text>
+    <rect x="68" y="77" width="194" height="9" fill="#1C2330"/>
+    <rect class="meter m1" x="68" y="77" width="194" height="9" fill="url(#heat)"/>
+    <text x="272" y="86" font-size="10.5" fill="#8B949E">side quests</text>
     <text x="20" y="106" font-size="11" font-weight="700" fill="#00F0FF">GAME</text>
-    <rect x="68" y="97" width="174" height="9" fill="#1C2330"/>
-    <rect class="meter m2" x="68" y="97" width="174" height="9" fill="url(#heat)"/>
-    <text x="250" y="106" font-size="10.5" fill="#8B949E">1 more match</text>
+    <rect x="68" y="97" width="194" height="9" fill="#1C2330"/>
+    <rect class="meter m2" x="68" y="97" width="194" height="9" fill="url(#heat)"/>
+    <text x="272" y="106" font-size="10.5" fill="#8B949E">1 more match</text>
     <text x="20" y="126" font-size="11" font-weight="700" fill="#00F0FF">SLEEP</text>
-    <rect x="68" y="117" width="174" height="9" fill="#1C2330"/>
-    <rect class="meter m3" x="68" y="117" width="174" height="9" fill="url(#heat)"/>
-    <text x="250" y="126" font-size="10.5" fill="#8B949E">critical</text>
-  <rect x="16" y="146" width="318" height="18" fill="#00F0FF" opacity="0.16"/>
-  <text y="159" font-size="10.5" font-weight="700" fill="#00F0FF" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="118">PROCESS</tspan></text>
+    <rect x="68" y="117" width="194" height="9" fill="#1C2330"/>
+    <rect class="meter m3" x="68" y="117" width="194" height="9" fill="url(#heat)"/>
+    <text x="272" y="126" font-size="10.5" fill="#8B949E">critical</text>
+  <rect x="16" y="146" width="348" height="18" fill="#00F0FF" opacity="0.16"/>
+  <text y="159" font-size="10.5" font-weight="700" fill="#00F0FF" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
   <g class="sel">
-    <rect x="16" y="164" width="318" height="20" fill="#FCEE09" opacity="0.14"/>
+    <rect x="16" y="164" width="348" height="20" fill="#FCEE09" opacity="0.14"/>
     <rect x="16" y="164" width="3" height="20" fill="#FCEE09"/>
   </g>
-    <text y="178" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">1337</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">97%</tspan><tspan x="118" fill="#00F0FF">uni-assignments.svc</tspan></text>
-    <text y="199" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">2077</tspan><tspan x="60" fill="#FCEE09" font-weight="700">S</tspan><tspan x="80" fill="#E6EDF3">42%</tspan><tspan x="118" fill="#00F0FF">side-quests.daemon</tspan></text>
-    <text y="220" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">4242</tspan><tspan x="60" fill="#FF003C" font-weight="700">D</tspan><tspan x="80" fill="#E6EDF3"> 8%</tspan><tspan x="118" fill="#00F0FF">cyberware-overclock</tspan></text>
-    <text y="241" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">0451</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">99%</tspan><tspan x="118" fill="#00F0FF">coffee.exe</tspan></text>
-  <line x1="16" y1="268" x2="334" y2="268" stroke="#1E2D3D" stroke-dasharray="3 3"/>
+    <text y="178" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">1337</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">97%</tspan><tspan x="120" fill="#00F0FF">uni-assignments.svc</tspan></text>
+    <text y="199" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">2077</tspan><tspan x="60" fill="#FCEE09" font-weight="700">S</tspan><tspan x="80" fill="#E6EDF3">42%</tspan><tspan x="120" fill="#00F0FF">side-quests.daemon</tspan></text>
+    <text y="220" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">4242</tspan><tspan x="60" fill="#FF003C" font-weight="700">D</tspan><tspan x="80" fill="#E6EDF3"> 8%</tspan><tspan x="120" fill="#00F0FF">cyberware-overclock</tspan></text>
+    <text y="241" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">0451</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">99%</tspan><tspan x="120" fill="#00F0FF">coffee.exe</tspan></text>
+  <line x1="16" y1="268" x2="364" y2="268" stroke="#1E2D3D" stroke-dasharray="3 3"/>
     <text class="note" style="animation-delay:0s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 1337</tspan><tspan fill="#E6EDF3"> surviving semester deadlines</tspan></text>
     <text class="note" style="animation-delay:-6s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 2077</tspan><tspan fill="#E6EDF3"> got some plans cooking</tspan></text>
     <text class="note" style="animation-delay:-4s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 4242</tspan><tspan fill="#E6EDF3"> needs more RAM (and coffee)</tspan></text>

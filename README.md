@@ -3,24 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="./cards/sprites_top.svg" alt="pixel companions: Shiny Mega Gengar, Shiny Mega Rayquaza, Pikachu, Spider-Man" width="100%" />
+  <img src="./cards/col_left.svg" alt="games rotation, pixel companions, and netrunner HUD" width="52%" />
+  &nbsp;&nbsp;
+  <img src="./cards/col_right.svg" alt="gengar, F1 pit wall, Ferrari F1, and samurai lore" width="46%" />
 </p>
-
-<p align="center">
-  <img src="./cards/games.svg" alt="game rotation — Marvel Rivals, Cyberpunk 2077, Deadlock, RDR2, CS2, Hades II" width="58%" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./cards/about.svg" alt="about — whoami / what i do / stack" width="36%" />
-</p>
-
-<br />
-
-<p align="center">
-  <img src="./cards/htop.svg" alt="netrunner hud — currently running" width="37%" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./cards/lore.svg" alt="samurai repo & lore chronicle" width="57%" />
-</p>
-
-<br />
 
 <p align="center">
   <img src="./cards/footer.svg" alt="reauctioned@nightcity: ~ — logout" width="100%" />
