@@ -164,5 +164,5 @@
     <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3"/>
   <text x="24" y="476" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan></text>
   <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor"/>
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 15:55 NPT</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 15:58 NPT</text>
 </svg>

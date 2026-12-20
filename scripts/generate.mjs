@@ -382,8 +382,12 @@ function renderGames() {
         let kt, vals;
         if (gi === 0) {
           // Panel 0 stays visible underneath Panel 1's wipe, then resets for the end-of-cycle wrap
-          kt = `0;${r2(tEnd + 0.03)};${r2(tEnd + 0.035)};${r2(1 - 0.03)};${r2(1 - 0.025)}`;
+          kt = `0;${r2(tEnd + 0.03)};${r2(tEnd + 0.035)};0.998;1`;
           vals = `${W};${W};0;0;${W}`;
+        } else if (gi === n - 1) {
+          // Last panel must keep keyTimes <= 1.0 (SMIL rejects keyTimes > 1)
+          kt = `0;${s0};${s1};${s2};${s3};${s4};0.998;1`;
+          vals = `0;${w1};${w2};${w3};${W};${W};0;0`;
         } else {
           kt = `0;${s0};${s1};${s2};${s3};${s4};${r2(tEnd + 0.03)};${r2(tEnd + 0.035)}`;
           vals = `0;${w1};${w2};${w3};${W};${W};0;0`;
