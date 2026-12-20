@@ -70,11 +70,9 @@
 
 ### 🚧 Currently building
 
-I've been working on something called Velorogue 👀
+I've been working on uni stuff 👀
 
-It's got bikes, maps, and some game stuff mixed into it.
-
-Not saying much yet, you'll have to wait and see what I'm cooking up 😋
+I've got some plans though! 😋
 
 ---
 
