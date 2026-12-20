@@ -98,58 +98,58 @@
 
   <!-- Edgerunners Braille Art + Dynamic Cyber-Scramble Layers -->
   <g class="logo-scramble-a">
-    <text x="24" y="88.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▓⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="102.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀▒#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="117.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⣀░⣤⣤⣴▓⣶⣾⣿%⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="131.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠈⢿⣿#⠿⠛▒⠋⠉⠁⢨⣿$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="146.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿░⡀⠀⠀⠀⠀⢸⣿▓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="160.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠙⢿#⡀⠀⠀⣼▒⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="175.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿%⡴⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="189.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠⣴⣿▓⠁⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="204.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⣠⣴⣿░⠉⠀⠀⠀⢰⣿#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="218.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠙⢿⣿▒⡀⠀⠀⠀⢸⣿$⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="233.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠻⣿%⣤⡀⣸⣿▓⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="247.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻⢿⣿#⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="262.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿░⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="276.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿▓⣿⣿⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="291.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿▒⠙⠻⣿#⣷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="305.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿$⠀⠀⠀⠙⠿⣿%⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="320.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⢙⣿░⣶⡄⠀⠀⠀⠀⠀</text>
-    <text x="24" y="334.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿▓⠀⠀⠀⠀⢀⣴⣿#⡿⠛⠁⠀⠀⠀⠀⠀</text>
-    <text x="24" y="349.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿▒⠀⠀⣠⣾⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="363.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠹⣿%⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="378.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠈⠻⣿░⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="392.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠙⢟▓⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="407.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙⢷#⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="421.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑$⡀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="436.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈▒⡀⠀⠀⠀⠀</text>
+    <text x="24" y="88.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="102.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣶⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="117.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠿⣶⣤⣤⠿⠿⣶⣿⣿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="131.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠈⢿⣿⣿▒⠛⠛⠋⠉▒⢨⠿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="146.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤$⠀⠀⠀⠀░⣿░⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="160.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠙▒⣦⠿⠀⠀░⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="175.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶⡴%⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="189.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠿⣴⣿%⠁⠀⣶⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="204.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀▒⣴%▒░⠀⠀⠀$#⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="218.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⣿⢿#⣄⡀⠀⠀⠀⢸⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="233.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠿⣿⣶⣤⡀⣸⣿⣿⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="247.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈$⢿⠿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="262.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="276.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣶@⣿⣿⠿%$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="291.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒#⣿⣶⠙⠻▒⣿⣷▒⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="305.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿▒⡇⠀⠀⠀⣶⠿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="320.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀▒⢙⣿⣿@⡄⠀⠀⠀⠀⠀</text>
+    <text x="24" y="334.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀░░⡇⠀⠀⠀⠀⢀⣴⣿⣿⡿$░⠀⠀⠀⠀⠀</text>
+    <text x="24" y="349.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸▒⠃⠀⠀▓▓⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="363.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣶⠀⠀⠹⣿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="378.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠿⠀⠀⠀⠈⠻#%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="392.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⠀⠀⠀⠀⠀⠙⢟⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="407.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙▒⣄⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="421.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑▓⣶⠀⠀⠀⠀⠀</text>
+    <text x="24" y="436.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳▓⠀⠀⠀⠀</text>
   </g>
   <g class="logo-scramble-b">
-    <text x="24" y="88.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="102.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣸▓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="117.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀⣤#⣴⣶⣾⣿▒⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="131.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠈⢿⣿%⠿⠛⠛⠋░⠁⢨⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="146.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤@⠀⠀⠀⠀⢸⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="160.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠙⢿⣦⡀⠀⠀⣼▓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="175.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿#⡴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="189.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠⣴⣿⠛⠁⠀⣿▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="204.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⣠⣴⣿⠿⠉⠀⠀⠀⢰⣿$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="218.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠙⢿⣿⣄⡀⠀⠀⠀⢸⣿░⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="233.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠻⣿⣶⣤⡀⣸⣿▓⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="247.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻⢿⣿%⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="262.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿#⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="276.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿▒⣿⣿⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="291.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡏⠙⠻⣿░⣷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="305.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠙⠿⣿@⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="320.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿$⠀⠀⠀⠀⠀⠈⢙⣿▓⣶⡄⠀⠀⠀⠀⠀</text>
-    <text x="24" y="334.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⢀⣴⣿#⡿⠛⠁⠀⠀⠀⠀⠀</text>
-    <text x="24" y="349.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠃⠀⠀⣠⣾⣿▒⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="363.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠹⣿⣿$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="378.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠈⠻⣿░⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="392.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠙⢟▓⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="407.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⠀⠀⠀⠀⠀⠀⠀⠙⢷⣄⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="421.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑#⡀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="436.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈░⡀⠀⠀⠀⠀</text>
+    <text x="24" y="88.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="102.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀$%⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="117.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀#@⣴⣿⣶#⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="131.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⣿⢿⠿⣿#⠛⠛▒⠉▒⢨⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="146.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀▒⢿@⡀⠀⠀⠀⠀⠿@▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="160.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀▒⢿⣦⡀⠀⠀⣶#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="175.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀%⣿░⡴⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="189.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠⣴⣿░$⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="204.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀#⠿⠿⠿⠉⠀⠀⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="218.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠙⠿░░⡀⠀⠀⠀⢸#@⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="233.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀@⠻⣿⣶░⣿⣸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="247.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻⣶⣿⣿⠿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="262.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀▓⢿⣶▓░⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="276.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀##⣶⣿@⣿$⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="291.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘%⣿⡏⠙%#⣿⣷⣶⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="305.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀$%▓⠀⠀⠀⠙▓⣿⣿⣦▒⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="320.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⠿$⣿⣶⡄⠀⠀⠀⠀⠀</text>
+    <text x="24" y="334.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸%⡇⠀⠀⠀⠀░$⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀</text>
+    <text x="24" y="349.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⣿⠃⠀⠀▓⣾⣿⠿⠿⠿⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="363.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸▓⠀⠀▒⣿%⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="378.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈#⠀⠀⠀⠈⠻#⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="392.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⠀⠀⠀⠀⠀⠙⢟⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="407.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀%⣿⣿⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="421.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⣶⢧⡀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="436.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⠳⡀⠀⠀⠀⠀</text>
   </g>
   <g filter="url(#neonGlow)" class="logo-main">
     <text x="24" y="88.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
@@ -194,7 +194,7 @@
     <text x="340" y="238" class="info"><tspan fill="#00F0FF" font-weight="700">CPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">26 Public Repos (x86_64)</tspan></text>
     <text x="340" y="260" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">82 Stars Earned // Overclocked</tspan></text>
     <text x="340" y="282" class="info"><tspan fill="#00F0FF" font-weight="700">Memory</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">19 Followers / 23 Following</tspan></text>
-    <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / HTML)</tspan></text>
+    <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / QML)</tspan></text>
     <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Editor</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Neovim + VS Code</tspan></text>
     <text x="340" y="348" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
     <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Cyberpunk / Retro / Indie</tspan></text>
@@ -216,5 +216,5 @@
   <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor" />
 
   <!-- Sync Timestamp -->
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 13:42 NPT</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 13:44 NPT</text>
 </svg>
