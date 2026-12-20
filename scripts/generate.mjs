@@ -108,7 +108,7 @@ function nptNow() {
 
 function imgB64(filename) {
   try {
-    const ext = filename.endsWith(".png") ? "png" : "jpeg";
+    const ext = filename.endsWith(".gif") ? "gif" : filename.endsWith(".png") ? "png" : "jpeg";
     const buf = readFileSync(join(ROOT, "assets", filename));
     return `data:image/${ext};base64,${buf.toString("base64")}`;
   } catch {
@@ -182,6 +182,19 @@ function renderTerminal(s) {
   const info = rows
     .map(([k, v], i) => `    <text x="340" y="${128 + i * 22}" class="info"><tspan fill="${C.cyan}" font-weight="700">${esc(k)}</tspan><tspan fill="${C.mute}">: </tspan><tspan fill="${C.fg}">${esc(v)}</tspan></text>`)
     .join("\n");
+
+  // Independent random-time micro-glitches on specific text chunks (never all at once)
+  const textGlitches = [
+    { cls: "tg0", x: 340, y: 96, txt: `${s.login}@nightcity`, clsName: "header", col: C.cyan },
+    { cls: "tg1", x: 340, y: 150, txt: "OS: Windows 11 x86_64 // Night City", clsName: "info", col: C.red },
+    { cls: "tg2", x: 340, y: 194, txt: `Kernel: NT 10.0 // uni-grind-${now.kernel}`, clsName: "info", col: C.cyan },
+    { cls: "tg3", x: 340, y: 348, txt: "Quirk: Automating stuff out of pure laziness", clsName: "info", col: C.red },
+    { cls: "tg4", x: 340, y: 370, txt: "Playing: Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II", clsName: "info", col: C.yellow },
+  ];
+  const glitchOverlay = textGlitches
+    .map((g) => `  <text x="${g.x}" y="${g.y}" class="${g.clsName} ${g.cls}" fill="${g.col}">${esc(g.txt)}</text>`)
+    .join("\n");
+
   const swatches = [C.bg0, C.red, C.green, C.yellow, C.cyan, C.purple, C.orange, C.fg]
     .map((c, i) => `    <rect x="${340 + i * 28}" y="402" width="24" height="14" rx="2" fill="${c}"/>`)
     .join("\n");
@@ -211,10 +224,17 @@ function renderTerminal(s) {
       .logo-main { animation: mainFlicker 3.6s steps(1, end) infinite; }
       .logo-a { opacity: 0; animation: scrA 3.6s steps(1, end) infinite; }
       .logo-b { opacity: 0; animation: scrB 3.6s steps(1, end) infinite; }
+      .tg0 { opacity: 0; animation: tgA 4.3s steps(1, end) -1.2s infinite; }
+      .tg1 { opacity: 0; animation: tgB 5.9s steps(1, end) -3.4s infinite; }
+      .tg2 { opacity: 0; animation: tgA 7.1s steps(1, end) -0.7s infinite; }
+      .tg3 { opacity: 0; animation: tgB 6.7s steps(1, end) -4.9s infinite; }
+      .tg4 { opacity: 0; animation: tgA 8.3s steps(1, end) -2.1s infinite; }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes mainFlicker { 0%, 84%, 92%, 100% { opacity: 1; } 85%, 91% { opacity: 0.25; } }
       @keyframes scrA { 0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); } 85%, 87% { opacity: 0.9; transform: translate(-3px, 0); } }
       @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }
+      @keyframes tgA { 0%, 94%, 98%, 100% { opacity: 0; transform: translate(0, 0); } 95% { opacity: 0.85; transform: translate(3px, -1px); } 97% { opacity: 0.6; transform: translate(-2px, 0); } }
+      @keyframes tgB { 0%, 93%, 97%, 100% { opacity: 0; transform: translate(0, 0); } 94% { opacity: 0.85; transform: translate(-3px, 1px); } 96% { opacity: 0.65; transform: translate(2px, 0); } }
     </style>
   </defs>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
@@ -231,6 +251,7 @@ ${logo("logo-main", (i) => (i < 13 ? C.yellow : C.cyan), (l) => l)}
   <text x="340" y="96" class="header"><tspan fill="${C.yellow}">${esc(s.login)}</tspan><tspan fill="${C.mute}">@</tspan><tspan fill="${C.red}">nightcity</tspan></text>
   <text x="340" y="110" class="info" fill="${C.line}">─────────────────────────────</text>
 ${info}
+${glitchOverlay}
 ${swatches}
 ${promptLine(476)}
   <rect x="228" y="463" width="9" height="16" fill="${C.yellow}" class="cursor"/>
@@ -374,22 +395,22 @@ ${tabsSvg}
 
 // ───────────────────────────── cards/about.svg [Formula 1 Pit Wall / Telemetry] ─────────────────────────────
 function renderAbout(s) {
-  const W = 400, H = 355;
+  const W = 420, H = 385;
   const tabs = ["DRIVER", "TELEMETRY", "GARAGE"];
   const slot = 4, T = tabs.length * slot, end = r2(100 / tabs.length);
   const delays = [0, -(T - slot), -(T - 2 * slot)];
-  const f1Red = "#E10600", f1Purple = "#A855F7", f1Green = "#22C55E", f1Yellow = "#FACC15";
+  const f1Red = "#E10600", f1Coral = "#FF5A52", f1Purple = "#C084FC", f1Green = "#4ADE80", f1Yellow = "#FACC15";
 
-  let tx = 20, tabsSvg = "";
+  let tx = 26, tabsSvg = "";
   tabs.forEach((nm, i) => {
-    const tw = nm.length * 7.6 + 24;
-    tabsSvg += `    <polygon points="${tx + 6},38 ${tx + tw},38 ${tx + tw - 6},60 ${tx},60" fill="#1F242D" stroke="#30363D"/>
-    <text x="${tx + tw / 2}" y="53" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#9CA3AF">${esc(nm)}</text>
+    const tw = nm.length * 8 + 26;
+    tabsSvg += `    <polygon points="${tx + 6},42 ${tx + tw},42 ${tx + tw - 6},66 ${tx},66" fill="#1F242D" stroke="#374151"/>
+    <text x="${tx + tw / 2}" y="58" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="#D1D5DB">${esc(nm)}</text>
     <g class="tabon" style="animation-delay:${delays[i]}s">
-      <polygon points="${tx + 6},38 ${tx + tw},38 ${tx + tw - 6},60 ${tx},60" fill="${f1Red}"/>
-      <text x="${tx + tw / 2}" y="53" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">${esc(nm)}</text>
+      <polygon points="${tx + 6},42 ${tx + tw},42 ${tx + tw - 6},66 ${tx},66" fill="${f1Red}"/>
+      <text x="${tx + tw / 2}" y="58" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" letter-spacing="0.8" fill="#FFFFFF">${esc(nm)}</text>
     </g>\n`;
-    tx += tw + 6;
+    tx += tw + 8;
   });
 
   const tech = [
@@ -408,15 +429,15 @@ function renderAbout(s) {
     .map((t, i) => {
       const col = i % 3;
       const row = Math.floor(i / 3);
-      const x = 22 + col * 120;
-      const y = 104 + row * 68;
+      const x = 26 + col * 124;
+      const y = 114 + row * 72;
       const popDelay = r2(delays[2] + i * 0.08);
       return `      <g class="pop" style="animation-delay:${popDelay}s">
-        <rect x="${x}" y="${y}" width="110" height="56" rx="6" fill="#151821" stroke="#2D3340"/>
-        <rect x="${x}" y="${y}" width="3" height="56" rx="1.5" fill="${f1Red}"/>
-        <rect x="${x + 39}" y="${y + 8}" width="34" height="22" rx="4" fill="${t.bg}"/>
-        <text x="${x + 56}" y="${y + 23}" text-anchor="middle" font-family="${MONO}" font-size="11.5" font-weight="800" fill="${t.fg}">${esc(t.sym)}</text>
-        <text x="${x + 56}" y="${y + 45}" text-anchor="middle" font-family="${SANS}" font-size="10.5" font-weight="600" fill="#F3F4F6">${esc(t.label)}</text>
+        <rect x="${x}" y="${y}" width="114" height="60" rx="6" fill="#171B24" stroke="#303645"/>
+        <rect x="${x}" y="${y}" width="3.5" height="60" rx="1.5" fill="${f1Red}"/>
+        <rect x="${x + 40}" y="${y + 8}" width="36" height="24" rx="5" fill="${t.bg}"/>
+        <text x="${x + 58}" y="${y + 24.5}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="800" fill="${t.fg}">${esc(t.sym)}</text>
+        <text x="${x + 58}" y="${y + 49}" text-anchor="middle" font-family="${SANS}" font-size="11.5" font-weight="600" fill="#F9FAFB">${esc(t.label)}</text>
       </g>`;
     })
     .join("\n");
@@ -424,9 +445,9 @@ function renderAbout(s) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Formula 1 Pit Wall: Saurav Khatri">
   <defs>
     <pattern id="carbon" width="6" height="6" patternUnits="userSpaceOnUse">
-      <rect width="6" height="6" fill="#101218"/>
-      <rect width="3" height="3" fill="#161922"/>
-      <rect x="3" y="3" width="3" height="3" fill="#161922"/>
+      <rect width="6" height="6" fill="#11131A"/>
+      <rect width="3" height="3" fill="#171A24"/>
+      <rect x="3" y="3" width="3" height="3" fill="#171A24"/>
     </pattern>
     <clipPath id="f1Clip"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12"/></clipPath>
     <style>
@@ -445,59 +466,57 @@ function renderAbout(s) {
   </defs>
   <g clip-path="url(#f1Clip)">
     <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#carbon)"/>
-    <!-- Top F1 Red Racing Stripe -->
-    <rect x="0" y="0" width="${W}" height="28" fill="#181B24"/>
-    <rect x="0" y="0" width="8" height="28" fill="${f1Red}"/>
-    <text x="18" y="18" font-family="${MONO}" font-size="11" font-weight="800" letter-spacing="1.8" fill="#F8FAFC">F1 // PIT WALL · CAR #44</text>
-    <rect class="drs" x="${W - 58}" y="6" width="44" height="16" rx="3" fill="${f1Green}"/>
-    <text x="${W - 36}" y="17.5" text-anchor="middle" font-family="${MONO}" font-size="9.5" font-weight="800" fill="#090D14">DRS ON</text>
-    <line x1="0" y1="28" x2="${W}" y2="28" stroke="${f1Red}" stroke-width="2"/>
+    <rect x="0" y="0" width="${W}" height="32" fill="#181B24"/>
+    <rect x="0" y="0" width="9" height="32" fill="${f1Red}"/>
+    <text x="22" y="20.5" font-family="${MONO}" font-size="12" font-weight="800" letter-spacing="1.6" fill="#F8FAFC">F1 // PIT WALL · CAR #44</text>
+    <rect class="drs" x="${W - 64}" y="7" width="48" height="18" rx="3" fill="${f1Green}"/>
+    <text x="${W - 40}" y="19.5" text-anchor="middle" font-family="${MONO}" font-size="10" font-weight="800" fill="#090D14">DRS ON</text>
+    <line x1="0" y1="32" x2="${W}" y2="32" stroke="${f1Red}" stroke-width="2"/>
 
 ${tabsSvg}
-    <rect x="20" y="66" width="${W - 40}" height="2" fill="#232834"/>
-    <rect class="prog" x="20" y="66" width="${W - 40}" height="2" fill="${f1Red}"/>
+    <rect x="26" y="73" width="${W - 52}" height="2" fill="#232834"/>
+    <rect class="prog" x="26" y="73" width="${W - 52}" height="2" fill="${f1Red}"/>
 
     <!-- DRIVER (whoami) -->
     <g class="panel" style="animation-delay:${delays[0]}s">
-      <text x="22" y="106" font-family="${SANS}" font-size="24" font-weight="800" fill="#FFFFFF">${esc(s.name)}</text>
-      <text x="22" y="128" font-family="${MONO}" font-size="12" font-weight="700" fill="${f1Red}">@${esc(s.login)} · ${esc(s.location)}</text>
-      <line x1="22" y1="142" x2="${W - 22}" y2="142" stroke="#262B38"/>
-      <text x="22" y="172" font-family="${MONO}" font-size="12" fill="#9CA3AF">S1  ROLE   <tspan fill="#F8FAFC" font-weight="700">Uni student &amp; tinkerer</tspan></text>
-      <rect x="22" y="179" width="110" height="3" fill="${f1Purple}"/>
-      <text x="22" y="206" font-family="${MONO}" font-size="12" fill="#9CA3AF">S2  FOCUS  <tspan fill="#F8FAFC" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
-      <rect x="22" y="213" width="140" height="3" fill="${f1Green}"/>
-      <text x="22" y="240" font-family="${MONO}" font-size="12" fill="#9CA3AF">S3  QUIRK  <tspan fill="#F8FAFC" font-weight="700">Automates out of laziness</tspan></text>
-      <rect x="22" y="247" width="90" height="3" fill="${f1Yellow}"/>
-      <text x="22" y="294" font-family="${SANS}" font-size="12" font-style="italic" fill="#6B7280">Box box — welcome to my corner of GitHub.</text>
+      <text x="26" y="116" font-family="${SANS}" font-size="26" font-weight="800" fill="#FFFFFF">${esc(s.name)}</text>
+      <text x="26" y="140" font-family="${MONO}" font-size="13.5" font-weight="700" fill="${f1Coral}">@${esc(s.login)} · ${esc(s.location)}</text>
+      <line x1="26" y1="156" x2="${W - 26}" y2="156" stroke="#2D3342"/>
+      <text x="26" y="188" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S1  ROLE   <tspan fill="#FFFFFF" font-weight="700">Uni student &amp; tinkerer</tspan></text>
+      <rect x="26" y="196" width="130" height="3.5" rx="1.5" fill="${f1Purple}"/>
+      <text x="26" y="226" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S2  FOCUS  <tspan fill="#FFFFFF" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
+      <rect x="26" y="234" width="165" height="3.5" rx="1.5" fill="${f1Green}"/>
+      <text x="26" y="264" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S3  QUIRK  <tspan fill="#FFFFFF" font-weight="700">Automates out of laziness</tspan></text>
+      <rect x="26" y="272" width="110" height="3.5" rx="1.5" fill="${f1Yellow}"/>
+      <text x="26" y="320" font-family="${SANS}" font-size="13" font-style="italic" fill="#9CA3AF">Box box — welcome to my corner of GitHub.</text>
     </g>
 
     <!-- TELEMETRY (what i do) -->
     <g class="panel" style="animation-delay:${delays[1]}s">
-      <text x="22" y="96" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">LAP TELEMETRY // WHAT I DO</text>
+      <text x="26" y="106" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.4" fill="#CBD5E1">LAP TELEMETRY // WHAT I DO</text>
 ${[
   ["S1", f1Purple, "Build random cool projects"],
   ["S2", f1Green, "Automate boring stuff"],
   ["S3", f1Yellow, "Web dev, UI/UX &amp; full-stack"],
   ["FL", f1Red, "Things that didn't need to exist"],
 ]
-  .map(([tag, col, txt], i) => `      <rect x="22" y="${116 + i * 38}" width="26" height="20" rx="3" fill="${col}"/>
-      <text x="35" y="${130 + i * 38}" text-anchor="middle" font-family="${MONO}" font-size="10.5" font-weight="800" fill="#0B0E14">${tag}</text>
-      <text x="58" y="${130 + i * 38}" font-family="${SANS}" font-size="13" font-weight="600" fill="#F3F4F6">${txt}</text>`)
+  .map(([tag, col, txt], i) => `      <rect x="26" y="${126 + i * 42}" width="30" height="22" rx="4" fill="${col}"/>
+      <text x="41" y="${141 + i * 42}" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="800" fill="#0B0E14">${tag}</text>
+      <text x="68" y="${142 + i * 42}" font-family="${SANS}" font-size="14" font-weight="600" fill="#F9FAFB">${txt}</text>`)
   .join("\n")}
-      <text x="22" y="294" font-family="${SANS}" font-size="12" font-style="italic" fill="#6B7280">Purple sectors only. Mostly for fun.</text>
+      <text x="26" y="320" font-family="${SANS}" font-size="13" font-style="italic" fill="#9CA3AF">Purple sectors only. Mostly for fun.</text>
     </g>
 
     <!-- GARAGE (3x3 tech icon grid) -->
     <g class="panel" style="animation-delay:${delays[2]}s">
-      <text x="22" y="92" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9CA3AF">GARAGE // TECH STACK</text>
+      <text x="26" y="102" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.4" fill="#CBD5E1">GARAGE // TECH STACK</text>
 ${iconGrid}
     </g>
 
-    <!-- Bottom Timing Strip -->
-    <rect x="0" y="${H - 28}" width="${W}" height="28" fill="#151821"/>
-    <line x1="0" y1="${H - 28}" x2="${W}" y2="${H - 28}" stroke="#262B38"/>
-    <text x="20" y="${H - 10}" font-family="${MONO}" font-size="10.5" font-weight="700" fill="${f1Red}">SCUDERIA // REAUCTIONED</text>
-    <text x="${W - 20}" y="${H - 10}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="#9CA3AF">LAP 2026 · SOFT TIRES</text>
+    <rect x="0" y="${H - 32}" width="${W}" height="32" fill="#151821"/>
+    <line x1="0" y1="${H - 32}" x2="${W}" y2="${H - 32}" stroke="#262B38"/>
+    <text x="26" y="${H - 11.5}" font-family="${MONO}" font-size="11" font-weight="700" fill="${f1Coral}">SCUDERIA // REAUCTIONED</text>
+    <text x="${W - 26}" y="${H - 11.5}" text-anchor="end" font-family="${MONO}" font-size="11" fill="#D1D5DB">LAP 2026 · SOFT TIRES</text>
   </g>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="none" stroke="${f1Red}" stroke-width="1.6"/>
 </svg>
@@ -794,8 +813,8 @@ function renderColLeft() {
   const W = 540, H = 820;
   const gamesInner = stripOuterSvg(renderGames());
   const htopInner = stripOuterSvg(renderHtop());
-  const spidey = imgB64("sprite_spidey.png");
-  const pikachu = imgB64("sprite_pikachu.png");
+  const spidey = imgB64("sprite_spidey.gif");
+  const pikachu = imgB64("sprite_pikachu.gif");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Games rotation, pixel companions, and Netrunner HUD">
   <defs>
@@ -808,12 +827,10 @@ function renderColLeft() {
       @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
     </style>
   </defs>
-  <!-- Top-left: 6-theme Games Card -->
   <svg x="0" y="0" width="540" height="345" viewBox="0 0 540 345">
 ${gamesInner}
   </svg>
 
-  <!-- Asymmetric negative space: Spider-Man + Pikachu -->
   <rect class="spark" x="34" y="388" width="3" height="3" fill="${C.red}"/>
   <rect class="spark" x="488" y="424" width="3" height="3" fill="${C.yellow}"/>
   <g class="spidey">
@@ -823,7 +840,6 @@ ${gamesInner}
     <image href="${pikachu}" x="392" y="392" width="70" height="70" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Bottom-left: Netrunner HUD (offset right/down for organic stagger) -->
   <svg x="32" y="486" width="380" height="310" viewBox="0 0 380 310">
 ${htopInner}
   </svg>
@@ -832,11 +848,11 @@ ${htopInner}
 }
 
 function renderColRight(s) {
-  const W = 480, H = 860;
+  const W = 480, H = 890;
   const aboutInner = stripOuterSvg(renderAbout(s));
   const loreInner = stripOuterSvg(renderLore(s));
-  const gengar = imgB64("sprite_gengar.png");
-  const f1 = imgB64("sprite_f1.png");
+  const gengar = imgB64("sprite_gengar.gif");
+  const f1 = imgB64("sprite_f1.gif");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gengar, F1 Pit Wall, Ferrari F1, and Samurai Lore">
   <defs>
@@ -849,26 +865,22 @@ function renderColRight(s) {
       @keyframes tw2 { 0%, 60% { opacity: 0.15; } 70%, 100% { opacity: 0.95; } }
     </style>
   </defs>
-  <!-- Top-right negative space: Floating Gengar -->
   <rect class="spark" x="64" y="36" width="3" height="3" fill="${C.purple}"/>
   <rect class="spark" x="412" y="24" width="3" height="3" fill="${C.cyan}"/>
   <g class="gengar">
     <image href="${gengar}" x="256" y="4" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Staggered F1 Pit Wall Card -->
-  <svg x="40" y="88" width="400" height="355" viewBox="0 0 400 355">
+  <svg x="30" y="88" width="420" height="385" viewBox="0 0 420 385">
 ${aboutInner}
   </svg>
 
-  <!-- Middle negative space: Zooming Ferrari F1 car -->
-  <line x1="20" y1="516" x2="${W - 20}" y2="516" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
+  <line x1="20" y1="546" x2="${W - 20}" y2="546" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
   <g class="car">
-    <image href="${f1}" x="0" y="458" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${f1}" x="0" y="488" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Bottom-right: Samurai Repo & Lore Chronicle -->
-  <svg x="0" y="538" width="480" height="310" viewBox="0 0 480 310">
+  <svg x="0" y="568" width="480" height="310" viewBox="0 0 480 310">
 ${loreInner}
   </svg>
 </svg>
