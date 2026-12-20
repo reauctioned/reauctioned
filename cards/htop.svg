@@ -25,15 +25,11 @@
     </style>
   </defs>
   <path d="M 14 2 L 328 2 L 348 22 L 348 296 L 336 308 L 22 308 L 2 288 L 2 14 Z" fill="url(#hudBg)" stroke="#00F0FF" stroke-width="1.6"/>
-  <!-- Corner HUD brackets -->
   <path d="M 10 28 L 10 10 L 28 10" fill="none" stroke="#FCEE09" stroke-width="2"/>
   <path d="M 340 282 L 340 300 L 322 300" fill="none" stroke="#FF003C" stroke-width="2"/>
-
-  <!-- HUD Header (no terminal traffic lights) -->
   <text x="20" y="30" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#FCEE09">NETRUNNER // SYS_MON</text>
   <circle class="pulse" cx="318" cy="26" r="4" fill="#00FF9C"/>
   <line x1="16" y1="40" x2="334" y2="40" stroke="#1E2D3D"/>
-
     <text x="20" y="66" font-size="11" font-weight="700" fill="#00F0FF">UNI</text>
     <rect x="68" y="57" width="174" height="9" fill="#1C2330"/>
     <rect class="meter m0" x="68" y="57" width="174" height="9" fill="url(#heat)"/>
@@ -50,7 +46,6 @@
     <rect x="68" y="117" width="174" height="9" fill="#1C2330"/>
     <rect class="meter m3" x="68" y="117" width="174" height="9" fill="url(#heat)"/>
     <text x="250" y="126" font-size="10.5" fill="#8B949E">critical</text>
-
   <rect x="16" y="146" width="318" height="18" fill="#00F0FF" opacity="0.16"/>
   <text y="159" font-size="10.5" font-weight="700" fill="#00F0FF" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="118">PROCESS</tspan></text>
   <g class="sel">

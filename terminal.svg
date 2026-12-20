@@ -129,7 +129,7 @@
     <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">pwsh 7.4 (JavaScript / Python / QML)</tspan></text>
     <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Terminal</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Windows Terminal // neon theme</tspan></text>
     <text x="340" y="348" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
-    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Marvel Rivals / Cyberpunk 2077 / Deadlock</tspan></text>
+    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II</tspan></text>
     <rect x="340" y="402" width="24" height="14" rx="2" fill="#0B0E14"/>
     <rect x="368" y="402" width="24" height="14" rx="2" fill="#FF003C"/>
     <rect x="396" y="402" width="24" height="14" rx="2" fill="#00FF9C"/>
@@ -140,5 +140,5 @@
     <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3"/>
   <text x="24" y="476" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan></text>
   <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor"/>
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 14:05 NPT</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 14:19 NPT</text>
 </svg>

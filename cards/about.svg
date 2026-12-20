@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="330" height="340" viewBox="0 0 330 340" role="img" aria-label="About Saurav Khatri">
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="355" viewBox="0 0 330 355" role="img" aria-label="About Saurav Khatri">
   <defs>
     <linearGradient id="cleanBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#161B22"/><stop offset="100%" stop-color="#0D1117"/>
     </linearGradient>
     <style>
-      .tabon, .panel, .grow { animation-duration: 12s; animation-iteration-count: infinite; }
+      .tabon, .panel, .pop { animation-duration: 12s; animation-iteration-count: infinite; }
       .tabon { opacity: 0; animation-name: tabon; animation-timing-function: linear; }
       .panel { opacity: 0; animation-name: panel; animation-timing-function: linear; }
-      .grow { transform-box: fill-box; transform-origin: 0 50%; animation-name: grow; animation-timing-function: ease-out; }
+      .pop { animation-name: pop; animation-timing-function: ease-out; }
       .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog 4s linear infinite; }
       @keyframes tabon { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
       @keyframes panel { 0% { opacity: 0; transform: translateY(5px); } 3% { opacity: 1; transform: translateY(0); } 32.33% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
-      @keyframes grow { 0% { transform: scaleX(0); } 8.33%, 100% { transform: scaleX(1); } }
+      @keyframes pop { 0% { opacity: 0.25; transform: translateY(4px); } 8%, 100% { opacity: 1; transform: translateY(0); } }
       @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
     </style>
   </defs>
-  <rect x="1.5" y="1.5" width="327" height="337" rx="14" fill="url(#cleanBg)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="327" height="352" rx="14" fill="url(#cleanBg)" stroke="#30363D" stroke-width="1.5"/>
     <rect x="20" y="22" width="60.8" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
     <text x="50.4" y="38" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#8B949E">whoami</text>
     <g class="tabon" style="animation-delay:0s">
@@ -42,46 +42,83 @@
     <text x="22" y="96" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#F0F6FC">Saurav Khatri</text>
     <text x="22" y="118" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#6CB6FF">@reauctioned · Lalitpur, Nepal</text>
     <line x1="22" y1="136" x2="308" y2="136" stroke="#21262D"/>
-    <text x="22" y="164" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Role   <tspan fill="#E6EDF3" font-weight="600">Uni student &amp; tinkerer</tspan></text>
-    <text x="22" y="192" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Motto  <tspan fill="#E6EDF3" font-weight="600">Build it. Break it. Fix it.</tspan></text>
-    <text x="22" y="220" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Quirk  <tspan fill="#E6EDF3" font-weight="600">Automates out of laziness</tspan></text>
-    <text x="22" y="274" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Welcome to my little corner of GitHub.</text>
+    <text x="22" y="168" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Role     <tspan fill="#E6EDF3" font-weight="600">Uni student &amp; tinkerer</tspan></text>
+    <text x="22" y="198" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Focus    <tspan fill="#E6EDF3" font-weight="600">Full-stack, UI/UX &amp; 3D web</tspan></text>
+    <text x="22" y="228" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#8B949E">Quirk    <tspan fill="#E6EDF3" font-weight="600">Automates out of laziness</tspan></text>
+    <text x="22" y="286" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Welcome to my little corner of GitHub.</text>
   </g>
 
   <g class="panel" style="animation-delay:-8s">
     <text x="22" y="92" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">WHAT I DO</text>
-    <circle cx="28" cy="122" r="3.5" fill="#6CB6FF"/>
-    <text x="42" y="127" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Build random cool projects</text>
-    <circle cx="28" cy="156" r="3.5" fill="#8DDB8C"/>
-    <text x="42" y="161" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Automate boring stuff</text>
-    <circle cx="28" cy="190" r="3.5" fill="#F69D50"/>
-    <text x="42" y="195" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Web dev, UI/UX &amp; full-stack</text>
-    <circle cx="28" cy="224" r="3.5" fill="#DCBDFB"/>
-    <text x="42" y="229" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Things that didn't need to exist</text>
-    <text x="22" y="274" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Mostly for fun. Occasionally useful.</text>
+    <circle cx="28" cy="126" r="3.5" fill="#6CB6FF"/>
+    <text x="42" y="131" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Build random cool projects</text>
+    <circle cx="28" cy="162" r="3.5" fill="#8DDB8C"/>
+    <text x="42" y="167" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Automate boring stuff</text>
+    <circle cx="28" cy="198" r="3.5" fill="#F69D50"/>
+    <text x="42" y="203" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Web dev, UI/UX &amp; full-stack</text>
+    <circle cx="28" cy="234" r="3.5" fill="#DCBDFB"/>
+    <text x="42" y="239" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#E6EDF3">Things that didn't need to exist</text>
+    <text x="22" y="286" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-style="italic" fill="#6E7681">Mostly for fun. Occasionally useful.</text>
   </g>
 
   <g class="panel" style="animation-delay:-4s">
-    <text x="22" y="92" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">TOP LANGUAGES</text>
-      <text x="22" y="134" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#E6EDF3">JavaScript</text>
-      <text x="308" y="134" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" fill="#8B949E">65%</text>
-      <rect x="22" y="141" width="286" height="6" rx="3" fill="#21262D"/>
-      <rect class="grow" style="animation-delay:-4s" x="22" y="141" width="185.9" height="6" rx="3" fill="#6CB6FF"/>
-      <text x="22" y="166" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#E6EDF3">Python</text>
-      <text x="308" y="166" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" fill="#8B949E">20%</text>
-      <rect x="22" y="173" width="286" height="6" rx="3" fill="#21262D"/>
-      <rect class="grow" style="animation-delay:-4s" x="22" y="173" width="57.2" height="6" rx="3" fill="#8DDB8C"/>
-      <text x="22" y="198" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#E6EDF3">QML</text>
-      <text x="308" y="198" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" fill="#8B949E">5%</text>
-      <rect x="22" y="205" width="286" height="6" rx="3" fill="#21262D"/>
-      <rect class="grow" style="animation-delay:-4s" x="22" y="205" width="14.3" height="6" rx="3" fill="#F69D50"/>
-      <text x="22" y="230" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#E6EDF3">CSS</text>
-      <text x="308" y="230" text-anchor="end" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" fill="#8B949E">5%</text>
-      <rect x="22" y="237" width="286" height="6" rx="3" fill="#21262D"/>
-      <rect class="grow" style="animation-delay:-4s" x="22" y="237" width="14.3" height="6" rx="3" fill="#DCBDFB"/>
-    <text x="22" y="274" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#8B949E">Tools: <tspan fill="#E6EDF3">VS Code · Git · Windows Terminal</tspan></text>
+    <text x="22" y="90" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">TECH STACK</text>
+      <g class="pop" style="animation-delay:-4s">
+        <rect x="22" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="50" y="115" width="32" height="22" rx="6" fill="#F7DF1E"/>
+        <text x="66" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">JS</text>
+        <text x="66" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">JavaScript</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.92s">
+        <rect x="120" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="148" y="115" width="32" height="22" rx="6" fill="#38BDF8"/>
+        <text x="164" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">≈</text>
+        <text x="164" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Tailwind</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.84s">
+        <rect x="218" y="108" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="246" y="115" width="32" height="22" rx="6" fill="#5FA04E"/>
+        <text x="262" y="130" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⬢</text>
+        <text x="262" y="151" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Node.js</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.76s">
+        <rect x="22" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="50" y="179" width="32" height="22" rx="6" fill="#47A248"/>
+        <text x="66" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">🍃</text>
+        <text x="66" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">MongoDB</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.68s">
+        <rect x="120" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="148" y="179" width="32" height="22" rx="6" fill="#3ECF8E"/>
+        <text x="164" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">⚡</text>
+        <text x="164" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Supabase</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.6s">
+        <rect x="218" y="172" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="246" y="179" width="32" height="22" rx="6" fill="#3776AB"/>
+        <text x="262" y="194" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFD43B">Py</text>
+        <text x="262" y="215" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Python</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.52s">
+        <rect x="22" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="50" y="243" width="32" height="22" rx="6" fill="#149ECA"/>
+        <text x="66" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">⚛</text>
+        <text x="66" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">React</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.44s">
+        <rect x="120" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="148" y="243" width="32" height="22" rx="6" fill="#E6EDF3"/>
+        <text x="164" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#0D1117">△</text>
+        <text x="164" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">Three.js</text>
+      </g>
+      <g class="pop" style="animation-delay:-3.36s">
+        <rect x="218" y="236" width="88" height="52" rx="10" fill="#161B22" stroke="#30363D"/>
+        <rect x="246" y="243" width="32" height="22" rx="6" fill="#E34F26"/>
+        <text x="262" y="258" text-anchor="middle" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11.5" font-weight="800" fill="#FFFFFF">&lt;/&gt;</text>
+        <text x="262" y="279" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="600" fill="#E6EDF3">HTML/CSS</text>
+      </g>
   </g>
 
-  <text x="22" y="322" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">profile.bento</text>
-  <text x="308" y="322" text-anchor="end" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">auto-switching</text>
+  <text x="22" y="337" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">profile.bento</text>
+  <text x="308" y="337" text-anchor="end" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#6E7681">auto-switching</text>
 </svg>
