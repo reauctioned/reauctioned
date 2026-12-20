@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="310" viewBox="0 0 380 310" role="img" aria-label="Netrunner HUD: currently running">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="310" viewBox="0 0 380 310" role="img" aria-label="Capri Netrunner HUD: currently running">
   <defs>
-    <linearGradient id="hudBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#090D14"/><stop offset="100%" stop-color="#101826"/>
+    <linearGradient id="capriBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050408"/><stop offset="65%" stop-color="#0D050D"/><stop offset="100%" stop-color="#1A0412"/>
     </linearGradient>
-    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00FF9C"/><stop offset="55%" stop-color="#FCEE09"/><stop offset="100%" stop-color="#FF003C"/>
+    <linearGradient id="capriHeat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1AFF6B"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#FF004C"/>
     </linearGradient>
+    <pattern id="capriSpeck" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.8" fill="#FFFFFF" opacity="0.28"/>
+      <circle cx="11" cy="12" r="0.6" fill="#FFFFFF" opacity="0.22"/>
+      <circle cx="14" cy="3" r="0.5" fill="#1AFF6B" opacity="0.2"/>
+    </pattern>
+    <clipPath id="capriClip"><path d="M 16 2 L 356 2 L 378 24 L 378 294 L 364 308 L 24 308 L 2 286 L 2 16 Z"/></clipPath>
     <style>
       text { font-family: 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace; }
       .m0 { transform-box: fill-box; transform-origin: 0 50%; animation: m0 2.3s ease-in-out infinite alternate; }
@@ -20,45 +26,75 @@
       @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(21px); } 50% { transform: translateY(42px); } 75% { transform: translateY(63px); } }
       .note { opacity: 0; animation: note 8s linear infinite; }
       @keyframes note { 0% { opacity: 0; } 1% { opacity: 1; } 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
-      .pulse { animation: pulse 1.4s steps(1, end) infinite; }
-      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .cg1 { opacity: 0; animation: cg1 3.4s steps(1, end) infinite; }
+      .cg2 { opacity: 0; animation: cg2 4.7s steps(1, end) -1.3s infinite; }
+      .shard1 { opacity: 0; animation: sh1 3.9s steps(1, end) infinite; }
+      .shard2 { opacity: 0; animation: sh2 5.3s steps(1, end) -2.1s infinite; }
+      @keyframes cg1 { 0%, 88%, 94%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.9; transform: translate(-4px, -1px); } }
+      @keyframes cg2 { 0%, 91%, 96%, 100% { opacity: 0; transform: translate(0, 0); } 92%, 94% { opacity: 0.85; transform: translate(4px, 1px); } }
+      @keyframes sh1 { 0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); } 90%, 92% { opacity: 0.8; transform: translateX(-10px); } }
+      @keyframes sh2 { 0%, 92%, 96%, 100% { opacity: 0; transform: translateX(0); } 93%, 95% { opacity: 0.75; transform: translateX(12px); } }
     </style>
   </defs>
-  <path d="M 14 2 L 358 2 L 378 22 L 378 296 L 366 308 L 22 308 L 2 288 L 2 14 Z" fill="url(#hudBg)" stroke="#00F0FF" stroke-width="1.6"/>
-  <path d="M 10 28 L 10 10 L 28 10" fill="none" stroke="#FCEE09" stroke-width="2"/>
-  <path d="M 370 282 L 370 300 L 352 300" fill="none" stroke="#FF003C" stroke-width="2"/>
-  <text x="20" y="30" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#FCEE09">NETRUNNER // SYS_MON</text>
-  <circle class="pulse" cx="348" cy="26" r="4" fill="#00FF9C"/>
-  <line x1="16" y1="40" x2="364" y2="40" stroke="#1E2D3D"/>
-    <text x="20" y="66" font-size="11" font-weight="700" fill="#00F0FF">UNI</text>
-    <rect x="68" y="57" width="194" height="9" fill="#1C2330"/>
-    <rect class="meter m0" x="68" y="57" width="194" height="9" fill="url(#heat)"/>
-    <text x="272" y="66" font-size="10.5" fill="#8B949E">deadlines</text>
-    <text x="20" y="86" font-size="11" font-weight="700" fill="#00F0FF">CODE</text>
-    <rect x="68" y="77" width="194" height="9" fill="#1C2330"/>
-    <rect class="meter m1" x="68" y="77" width="194" height="9" fill="url(#heat)"/>
-    <text x="272" y="86" font-size="10.5" fill="#8B949E">side quests</text>
-    <text x="20" y="106" font-size="11" font-weight="700" fill="#00F0FF">GAME</text>
-    <rect x="68" y="97" width="194" height="9" fill="#1C2330"/>
-    <rect class="meter m2" x="68" y="97" width="194" height="9" fill="url(#heat)"/>
-    <text x="272" y="106" font-size="10.5" fill="#8B949E">1 more match</text>
-    <text x="20" y="126" font-size="11" font-weight="700" fill="#00F0FF">SLEEP</text>
-    <rect x="68" y="117" width="194" height="9" fill="#1C2330"/>
-    <rect class="meter m3" x="68" y="117" width="194" height="9" fill="url(#heat)"/>
-    <text x="272" y="126" font-size="10.5" fill="#8B949E">critical</text>
-  <rect x="16" y="146" width="348" height="18" fill="#00F0FF" opacity="0.16"/>
-  <text y="159" font-size="10.5" font-weight="700" fill="#00F0FF" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
-  <g class="sel">
-    <rect x="16" y="164" width="348" height="20" fill="#FCEE09" opacity="0.14"/>
-    <rect x="16" y="164" width="3" height="20" fill="#FCEE09"/>
+  <g clip-path="url(#capriClip)">
+    <rect width="380" height="310" fill="url(#capriBg)"/>
+    <!-- Capri jagged crimson-magenta spikes & paint-speckle texture -->
+    <polygon points="0,0 110,0 44,44 0,62" fill="#FF004C" opacity="0.28"/>
+    <polygon points="380,310 240,310 325,268 380,226" fill="#FF004C" opacity="0.32"/>
+    <polygon points="380,0 325,0 380,48" fill="#1AFF6B" opacity="0.16"/>
+    <rect width="380" height="310" fill="url(#capriSpeck)"/>
+
+    <!-- Capri acid-green visor eye motif (top right) -->
+    <polygon points="306,16 356,16 350,34 312,34" fill="#1AFF6B"/>
+    <circle cx="324" cy="25" r="5" fill="#050408"/>
+    <circle cx="324" cy="25" r="2.5" fill="#3B82F6"/>
+    <circle cx="342" cy="25" r="5" fill="#050408"/>
+    <circle cx="342" cy="25" r="2.5" fill="#3B82F6"/>
+
+    <!-- Header with Capri chromatic glitch -->
+    <text x="20" y="30" class="cg1" font-size="12" font-weight="800" letter-spacing="1.5" fill="#1AFF6B">NETRUNNER // SYS_MON</text>
+    <text x="20" y="30" class="cg2" font-size="12" font-weight="800" letter-spacing="1.5" fill="#3B82F6">NETRUNNER // SYS_MON</text>
+    <text x="20" y="30" font-size="12" font-weight="800" letter-spacing="1.5" fill="#FF004C">NETRUNNER // <tspan fill="#1AFF6B">SYS_MON</tspan></text>
+    <line x1="16" y1="42" x2="364" y2="42" stroke="#FF004C" stroke-width="1.2" opacity="0.65"/>
+
+    <text x="20" y="72" font-size="11" font-weight="800" fill="#1AFF6B">UNI</text>
+    <rect x="68" y="63" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
+    <rect class="meter m0" x="68" y="63" width="194" height="9" fill="url(#capriHeat)"/>
+    <text x="272" y="72" font-size="10.5" fill="#F9A8D4">deadlines</text>
+    <text x="20" y="92" font-size="11" font-weight="800" fill="#1AFF6B">CODE</text>
+    <rect x="68" y="83" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
+    <rect class="meter m1" x="68" y="83" width="194" height="9" fill="url(#capriHeat)"/>
+    <text x="272" y="92" font-size="10.5" fill="#F9A8D4">side quests</text>
+    <text x="20" y="112" font-size="11" font-weight="800" fill="#1AFF6B">GAME</text>
+    <rect x="68" y="103" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
+    <rect class="meter m2" x="68" y="103" width="194" height="9" fill="url(#capriHeat)"/>
+    <text x="272" y="112" font-size="10.5" fill="#F9A8D4">1 more match</text>
+    <text x="20" y="132" font-size="11" font-weight="800" fill="#1AFF6B">SLEEP</text>
+    <rect x="68" y="123" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
+    <rect class="meter m3" x="68" y="123" width="194" height="9" fill="url(#capriHeat)"/>
+    <text x="272" y="132" font-size="10.5" fill="#F9A8D4">critical</text>
+
+    <rect x="16" y="150" width="348" height="18" fill="#FF004C" opacity="0.22"/>
+    <text y="163" font-size="10.5" font-weight="800" fill="#1AFF6B" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
+    <g class="sel">
+      <rect x="16" y="168" width="348" height="20" fill="#1AFF6B" opacity="0.14"/>
+      <rect x="16" y="168" width="3.5" height="20" fill="#1AFF6B"/>
+    </g>
+    <text y="182" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">1337</tspan><tspan x="60" fill="#1AFF6B" font-weight="800">R</tspan><tspan x="80" fill="#F8FAFC">97%</tspan><tspan x="120" fill="#1AFF6B">uni-assignments.svc</tspan></text>
+    <text y="203" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">2077</tspan><tspan x="60" fill="#3B82F6" font-weight="800">S</tspan><tspan x="80" fill="#F8FAFC">42%</tspan><tspan x="120" fill="#1AFF6B">side-quests.daemon</tspan></text>
+    <text y="224" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">4242</tspan><tspan x="60" fill="#FF004C" font-weight="800">D</tspan><tspan x="80" fill="#F8FAFC"> 8%</tspan><tspan x="120" fill="#1AFF6B">cyberware-overclock</tspan></text>
+    <text y="245" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">0451</tspan><tspan x="60" fill="#1AFF6B" font-weight="800">R</tspan><tspan x="80" fill="#F8FAFC">99%</tspan><tspan x="120" fill="#1AFF6B">coffee.exe</tspan></text>
+    <line x1="16" y1="270" x2="364" y2="270" stroke="#FF004C" stroke-dasharray="4 3" opacity="0.55"/>
+    <text class="note" style="animation-delay:0s" x="20" y="290" font-size="11"><tspan fill="#FF004C" font-weight="800">&gt; 1337</tspan><tspan fill="#F8FAFC"> surviving semester deadlines</tspan></text>
+    <text class="note" style="animation-delay:-6s" x="20" y="290" font-size="11"><tspan fill="#FF004C" font-weight="800">&gt; 2077</tspan><tspan fill="#F8FAFC"> got some plans cooking</tspan></text>
+    <text class="note" style="animation-delay:-4s" x="20" y="290" font-size="11"><tspan fill="#FF004C" font-weight="800">&gt; 4242</tspan><tspan fill="#F8FAFC"> needs more RAM (and coffee)</tspan></text>
+    <text class="note" style="animation-delay:-2s" x="20" y="290" font-size="11"><tspan fill="#FF004C" font-weight="800">&gt; 0451</tspan><tspan fill="#F8FAFC"> critical. do not kill.</tspan></text>
+
+    <!-- Capri jagged glitch shards -->
+    <polygon class="shard1" points="0,118 220,112 204,120 0,124" fill="#FF004C"/>
+    <polygon class="shard2" points="140,214 380,208 380,216 155,220" fill="#1AFF6B"/>
   </g>
-    <text y="178" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">1337</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">97%</tspan><tspan x="120" fill="#00F0FF">uni-assignments.svc</tspan></text>
-    <text y="199" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">2077</tspan><tspan x="60" fill="#FCEE09" font-weight="700">S</tspan><tspan x="80" fill="#E6EDF3">42%</tspan><tspan x="120" fill="#00F0FF">side-quests.daemon</tspan></text>
-    <text y="220" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">4242</tspan><tspan x="60" fill="#FF003C" font-weight="700">D</tspan><tspan x="80" fill="#E6EDF3"> 8%</tspan><tspan x="120" fill="#00F0FF">cyberware-overclock</tspan></text>
-    <text y="241" font-size="11" xml:space="preserve"><tspan x="20" fill="#8B949E">0451</tspan><tspan x="60" fill="#00FF9C" font-weight="700">R</tspan><tspan x="80" fill="#E6EDF3">99%</tspan><tspan x="120" fill="#00F0FF">coffee.exe</tspan></text>
-  <line x1="16" y1="268" x2="364" y2="268" stroke="#1E2D3D" stroke-dasharray="3 3"/>
-    <text class="note" style="animation-delay:0s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 1337</tspan><tspan fill="#E6EDF3"> surviving semester deadlines</tspan></text>
-    <text class="note" style="animation-delay:-6s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 2077</tspan><tspan fill="#E6EDF3"> got some plans cooking</tspan></text>
-    <text class="note" style="animation-delay:-4s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 4242</tspan><tspan fill="#E6EDF3"> needs more RAM (and coffee)</tspan></text>
-    <text class="note" style="animation-delay:-2s" x="20" y="288" font-size="11"><tspan fill="#FCEE09" font-weight="700">&gt; 0451</tspan><tspan fill="#E6EDF3"> critical. do not kill.</tspan></text>
+  <path d="M 16 2 L 356 2 L 378 24 L 378 294 L 364 308 L 24 308 L 2 286 L 2 16 Z" fill="none" stroke="#FF004C" stroke-width="1.8"/>
+  <path d="M 10 30 L 10 10 L 30 10" fill="none" stroke="#1AFF6B" stroke-width="2.2"/>
+  <path d="M 370 280 L 370 300 L 350 300" fill="none" stroke="#3B82F6" stroke-width="2.2"/>
 </svg>

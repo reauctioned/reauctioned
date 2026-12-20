@@ -523,9 +523,13 @@ ${iconGrid}
 `;
 }
 
-// ───────────────────────────── cards/htop.svg [Cyberpunk Netrunner HUD] ─────────────────────────────
+// ───────────────────────────── cards/htop.svg [Capri — Cyberpunk: Edgerunners 2 Style] ─────────────────────────────
 function renderHtop() {
   const W = 380, H = 310;
+  const capriRed = "#FF004C";
+  const capriGreen = "#1AFF6B";
+  const capriBlue = "#3B82F6";
+
   const meters = [
     ["UNI", 0.78, 0.97, 2.3, "deadlines"],
     ["CODE", 0.35, 0.82, 1.7, "side quests"],
@@ -534,26 +538,26 @@ function renderHtop() {
   ];
   const meterSvg = meters
     .map(([name, , , , note], i) => {
-      const y = 66 + i * 20;
-      return `    <text x="20" y="${y}" font-size="11" font-weight="700" fill="${C.cyan}">${name}</text>
-    <rect x="68" y="${y - 9}" width="194" height="9" fill="#1C2330"/>
-    <rect class="meter m${i}" x="68" y="${y - 9}" width="194" height="9" fill="url(#heat)"/>
-    <text x="272" y="${y}" font-size="10.5" fill="${C.dim}">${esc(note)}</text>`;
+      const y = 72 + i * 20;
+      return `    <text x="20" y="${y}" font-size="11" font-weight="800" fill="${capriGreen}">${name}</text>
+    <rect x="68" y="${y - 9}" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
+    <rect class="meter m${i}" x="68" y="${y - 9}" width="194" height="9" fill="url(#capriHeat)"/>
+    <text x="272" y="${y}" font-size="10.5" fill="#F9A8D4">${esc(note)}</text>`;
     })
     .join("\n");
 
   const procs = [
-    ["1337", "R", C.green, "97%", "uni-assignments.svc", "surviving semester deadlines"],
-    ["2077", "S", C.yellow, "42%", "side-quests.daemon", "got some plans cooking"],
-    ["4242", "D", C.red, " 8%", "cyberware-overclock", "needs more RAM (and coffee)"],
-    ["0451", "R", C.green, "99%", "coffee.exe", "critical. do not kill."],
+    ["1337", "R", capriGreen, "97%", "uni-assignments.svc", "surviving semester deadlines"],
+    ["2077", "S", capriBlue, "42%", "side-quests.daemon", "got some plans cooking"],
+    ["4242", "D", capriRed, " 8%", "cyberware-overclock", "needs more RAM (and coffee)"],
+    ["0451", "R", capriGreen, "99%", "coffee.exe", "critical. do not kill."],
   ];
-  const rowY = (i) => 178 + i * 21;
+  const rowY = (i) => 182 + i * 21;
   const procSvg = procs
-    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="${C.dim}">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="700">${st}</tspan><tspan x="80" fill="${C.fg}">${cpu}</tspan><tspan x="120" fill="${C.cyan}">${esc(cmd)}</tspan></text>`)
+    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="800">${st}</tspan><tspan x="80" fill="#F8FAFC">${cpu}</tspan><tspan x="120" fill="${capriGreen}">${esc(cmd)}</tspan></text>`)
     .join("\n");
   const notes = procs
-    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="20" y="${H - 22}" font-size="11"><tspan fill="${C.yellow}" font-weight="700">&gt; ${p[0]}</tspan><tspan fill="${C.fg}"> ${esc(p[5])}</tspan></text>`)
+    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="20" y="${H - 20}" font-size="11"><tspan fill="${capriRed}" font-weight="800">&gt; ${p[0]}</tspan><tspan fill="#F8FAFC"> ${esc(p[5])}</tspan></text>`)
     .join("\n");
 
   const css = meters
@@ -561,16 +565,23 @@ function renderHtop() {
       @keyframes m${i} { 0% { transform: scaleX(${a}); } 40% { transform: scaleX(${r2((a + b) / 2 + 0.05)}); } 100% { transform: scaleX(${b}); } }`)
     .join("\n");
 
-  const hudPath = `M 14 2 L ${W - 22} 2 L ${W - 2} 22 L ${W - 2} ${H - 14} L ${W - 14} ${H - 2} L 22 ${H - 2} L 2 ${H - 22} L 2 14 Z`;
+  // Jagged Capri Edgerunners 2 shard frame
+  const hudPath = `M 16 2 L ${W - 24} 2 L ${W - 2} 24 L ${W - 2} ${H - 16} L ${W - 16} ${H - 2} L 24 ${H - 2} L 2 ${H - 24} L 2 16 Z`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Netrunner HUD: currently running">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Capri Netrunner HUD: currently running">
   <defs>
-    <linearGradient id="hudBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#090D14"/><stop offset="100%" stop-color="#101826"/>
+    <linearGradient id="capriBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050408"/><stop offset="65%" stop-color="#0D050D"/><stop offset="100%" stop-color="#1A0412"/>
     </linearGradient>
-    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${C.green}"/><stop offset="55%" stop-color="${C.yellow}"/><stop offset="100%" stop-color="${C.red}"/>
+    <linearGradient id="capriHeat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${capriGreen}"/><stop offset="55%" stop-color="${capriBlue}"/><stop offset="100%" stop-color="${capriRed}"/>
     </linearGradient>
+    <pattern id="capriSpeck" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.8" fill="#FFFFFF" opacity="0.28"/>
+      <circle cx="11" cy="12" r="0.6" fill="#FFFFFF" opacity="0.22"/>
+      <circle cx="14" cy="3" r="0.5" fill="${capriGreen}" opacity="0.2"/>
+    </pattern>
+    <clipPath id="capriClip"><path d="${hudPath}"/></clipPath>
     <style>
       text { font-family: ${MONO}; }
 ${css}
@@ -578,26 +589,56 @@ ${css}
       @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(21px); } 50% { transform: translateY(42px); } 75% { transform: translateY(63px); } }
       .note { opacity: 0; animation: note 8s linear infinite; }
       @keyframes note { 0% { opacity: 0; } 1% { opacity: 1; } 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
-      .pulse { animation: pulse 1.4s steps(1, end) infinite; }
-      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .cg1 { opacity: 0; animation: cg1 3.4s steps(1, end) infinite; }
+      .cg2 { opacity: 0; animation: cg2 4.7s steps(1, end) -1.3s infinite; }
+      .shard1 { opacity: 0; animation: sh1 3.9s steps(1, end) infinite; }
+      .shard2 { opacity: 0; animation: sh2 5.3s steps(1, end) -2.1s infinite; }
+      @keyframes cg1 { 0%, 88%, 94%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.9; transform: translate(-4px, -1px); } }
+      @keyframes cg2 { 0%, 91%, 96%, 100% { opacity: 0; transform: translate(0, 0); } 92%, 94% { opacity: 0.85; transform: translate(4px, 1px); } }
+      @keyframes sh1 { 0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); } 90%, 92% { opacity: 0.8; transform: translateX(-10px); } }
+      @keyframes sh2 { 0%, 92%, 96%, 100% { opacity: 0; transform: translateX(0); } 93%, 95% { opacity: 0.75; transform: translateX(12px); } }
     </style>
   </defs>
-  <path d="${hudPath}" fill="url(#hudBg)" stroke="${C.cyan}" stroke-width="1.6"/>
-  <path d="M 10 28 L 10 10 L 28 10" fill="none" stroke="${C.yellow}" stroke-width="2"/>
-  <path d="M ${W - 10} ${H - 28} L ${W - 10} ${H - 10} L ${W - 28} ${H - 10}" fill="none" stroke="${C.red}" stroke-width="2"/>
-  <text x="20" y="30" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="${C.yellow}">NETRUNNER // SYS_MON</text>
-  <circle class="pulse" cx="${W - 32}" cy="26" r="4" fill="${C.green}"/>
-  <line x1="16" y1="40" x2="${W - 16}" y2="40" stroke="#1E2D3D"/>
+  <g clip-path="url(#capriClip)">
+    <rect width="${W}" height="${H}" fill="url(#capriBg)"/>
+    <!-- Capri jagged crimson-magenta spikes & paint-speckle texture -->
+    <polygon points="0,0 110,0 44,44 0,62" fill="${capriRed}" opacity="0.28"/>
+    <polygon points="${W},${H} ${W - 140},${H} ${W - 55},${H - 42} ${W},${H - 84}" fill="${capriRed}" opacity="0.32"/>
+    <polygon points="${W},0 ${W - 55},0 ${W},48" fill="${capriGreen}" opacity="0.16"/>
+    <rect width="${W}" height="${H}" fill="url(#capriSpeck)"/>
+
+    <!-- Capri acid-green visor eye motif (top right) -->
+    <polygon points="${W - 74},16 ${W - 24},16 ${W - 30},34 ${W - 68},34" fill="${capriGreen}"/>
+    <circle cx="${W - 56}" cy="25" r="5" fill="#050408"/>
+    <circle cx="${W - 56}" cy="25" r="2.5" fill="${capriBlue}"/>
+    <circle cx="${W - 38}" cy="25" r="5" fill="#050408"/>
+    <circle cx="${W - 38}" cy="25" r="2.5" fill="${capriBlue}"/>
+
+    <!-- Header with Capri chromatic glitch -->
+    <text x="20" y="30" class="cg1" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriGreen}">NETRUNNER // SYS_MON</text>
+    <text x="20" y="30" class="cg2" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriBlue}">NETRUNNER // SYS_MON</text>
+    <text x="20" y="30" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriRed}">NETRUNNER // <tspan fill="${capriGreen}">SYS_MON</tspan></text>
+    <line x1="16" y1="42" x2="${W - 16}" y2="42" stroke="${capriRed}" stroke-width="1.2" opacity="0.65"/>
+
 ${meterSvg}
-  <rect x="16" y="146" width="${W - 32}" height="18" fill="${C.cyan}" opacity="0.16"/>
-  <text y="159" font-size="10.5" font-weight="700" fill="${C.cyan}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
-  <g class="sel">
-    <rect x="16" y="${rowY(0) - 14}" width="${W - 32}" height="20" fill="${C.yellow}" opacity="0.14"/>
-    <rect x="16" y="${rowY(0) - 14}" width="3" height="20" fill="${C.yellow}"/>
-  </g>
+
+    <rect x="16" y="150" width="${W - 32}" height="18" fill="${capriRed}" opacity="0.22"/>
+    <text y="163" font-size="10.5" font-weight="800" fill="${capriGreen}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
+    <g class="sel">
+      <rect x="16" y="${rowY(0) - 14}" width="${W - 32}" height="20" fill="${capriGreen}" opacity="0.14"/>
+      <rect x="16" y="${rowY(0) - 14}" width="3.5" height="20" fill="${capriGreen}"/>
+    </g>
 ${procSvg}
-  <line x1="16" y1="${H - 42}" x2="${W - 16}" y2="${H - 42}" stroke="#1E2D3D" stroke-dasharray="3 3"/>
+    <line x1="16" y1="${H - 40}" x2="${W - 16}" y2="${H - 40}" stroke="${capriRed}" stroke-dasharray="4 3" opacity="0.55"/>
 ${notes}
+
+    <!-- Capri jagged glitch shards -->
+    <polygon class="shard1" points="0,118 220,112 204,120 0,124" fill="${capriRed}"/>
+    <polygon class="shard2" points="140,214 380,208 380,216 155,220" fill="${capriGreen}"/>
+  </g>
+  <path d="${hudPath}" fill="none" stroke="${capriRed}" stroke-width="1.8"/>
+  <path d="M 10 30 L 10 10 L 30 10" fill="none" stroke="${capriGreen}" stroke-width="2.2"/>
+  <path d="M ${W - 10} ${H - 30} L ${W - 10} ${H - 10} L ${W - 30} ${H - 10}" fill="none" stroke="${capriBlue}" stroke-width="2.2"/>
 </svg>
 `;
 }
@@ -815,15 +856,23 @@ function renderColLeft() {
   const htopInner = stripOuterSvg(renderHtop());
   const spidey = imgB64("sprite_spidey.gif");
   const pikachu = imgB64("sprite_pikachu.gif");
+  const lucy = imgB64("dfpjppc-5b93dfc7-28b6-4d8d-8381-5c8e3536402f.gif");
+  const rogue = imgB64("9df9d8370ba1bc851b73a7c8ad1b606f.gif");
+  const gambit = imgB64("x.gif");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Games rotation, pixel companions, and Netrunner HUD">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Games rotation, pixel companions, and Capri Netrunner HUD">
   <defs>
     <style>
       .spidey { animation: bobS 2.6s ease-in-out infinite; }
       .pika { animation: hopP 1.7s steps(2, end) infinite; }
+      .lucy { animation: floatL 3.1s ease-in-out infinite; }
+      .rogue { animation: bobR 2.8s ease-in-out -0.8s infinite; }
+      .gambit { animation: bobS 2.4s ease-in-out -1.4s infinite; }
       .spark { animation: tw 1.9s steps(1, end) infinite; }
       @keyframes bobS { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
       @keyframes hopP { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes floatL { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-4px, -6px); } }
+      @keyframes bobR { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
       @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
     </style>
   </defs>
@@ -831,18 +880,29 @@ function renderColLeft() {
 ${gamesInner}
   </svg>
 
-  <rect class="spark" x="34" y="388" width="3" height="3" fill="${C.red}"/>
-  <rect class="spark" x="488" y="424" width="3" height="3" fill="${C.yellow}"/>
+  <!-- Asymmetric negative space: Spider-Man, Lucy (Edgerunners), Pikachu -->
+  <rect class="spark" x="28" y="388" width="3" height="3" fill="${C.red}"/>
+  <rect class="spark" x="498" y="424" width="3" height="3" fill="${C.yellow}"/>
   <g class="spidey">
-    <image href="${spidey}" x="42" y="362" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${spidey}" x="24" y="362" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g class="lucy">
+    <image href="${lucy}" x="218" y="354" width="110" height="110" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g class="pika">
-    <image href="${pikachu}" x="392" y="392" width="70" height="70" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${pikachu}" x="424" y="390" width="70" height="70" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <svg x="32" y="486" width="380" height="310" viewBox="0 0 380 310">
+  <!-- Bottom-left: Capri Netrunner HUD + Gambit & Rogue in right negative space -->
+  <svg x="12" y="486" width="380" height="310" viewBox="0 0 380 310">
 ${htopInner}
   </svg>
+  <g class="gambit">
+    <image href="${gambit}" x="412" y="514" width="108" height="96" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g class="rogue">
+    <image href="${rogue}" x="420" y="654" width="104" height="104" preserveAspectRatio="xMidYMid meet"/>
+  </g>
 </svg>
 `;
 }
@@ -852,23 +912,29 @@ function renderColRight(s) {
   const aboutInner = stripOuterSvg(renderAbout(s));
   const loreInner = stripOuterSvg(renderLore(s));
   const gengar = imgB64("sprite_gengar.gif");
+  const magneto = imgB64("capcom-marvel.gif");
   const f1 = imgB64("sprite_f1.gif");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gengar, F1 Pit Wall, Ferrari F1, and Samurai Lore">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gengar, Magneto, F1 Pit Wall, Ferrari F1, and Samurai Lore">
   <defs>
     <style>
       .gengar { animation: floatG 2.9s ease-in-out infinite; }
+      .magneto { animation: floatM 3.2s ease-in-out -1.1s infinite; }
       .car { animation: zoomF1 5.2s linear infinite; }
       .spark { animation: tw2 2.1s steps(1, end) infinite; }
       @keyframes floatG { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(6px, -7px); } }
+      @keyframes floatM { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-5px, -8px); } }
       @keyframes zoomF1 { 0% { transform: translateX(-160px); } 100% { transform: translateX(${W + 20}px); } }
       @keyframes tw2 { 0%, 60% { opacity: 0.15; } 70%, 100% { opacity: 0.95; } }
     </style>
   </defs>
-  <rect class="spark" x="64" y="36" width="3" height="3" fill="${C.purple}"/>
-  <rect class="spark" x="412" y="24" width="3" height="3" fill="${C.cyan}"/>
+  <rect class="spark" x="48" y="36" width="3" height="3" fill="${C.purple}"/>
+  <rect class="spark" x="424" y="24" width="3" height="3" fill="${C.cyan}"/>
+  <g class="magneto">
+    <image href="${magneto}" x="76" y="0" width="96" height="84" preserveAspectRatio="xMidYMid meet"/>
+  </g>
   <g class="gengar">
-    <image href="${gengar}" x="256" y="4" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${gengar}" x="296" y="6" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
   <svg x="30" y="88" width="420" height="385" viewBox="0 0 420 385">
