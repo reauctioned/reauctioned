@@ -51,24 +51,24 @@ EDGERUNNERS_ASCII = [
     "        *@@+    =@@*            ",
 ]
 
-# Crisp jagged Edgerunners E+R lightning glyph (28 chars wide)
+# Crisp jagged Edgerunners E+R lightning stencil (no circle, pure Sandevistan/Edgerunners vibe)
 EDGERUNNERS_GLYPH = [
-    "        ▄▄▄████████▄▄       ",
-    "     ▄██▀▀▀        ▀▀██▄    ",
-    "    ██▀   ▄████████▄  ▀██   ",
-    "   ██▌   ▐███▀▀▀▀▀     ▐██  ",
-    "   ██    ███▌           ██  ",
-    "   ██    ▀████████▄    ██   ",
-    "   ▀██▄      ▀▀▀▀███▄ ██▀   ",
-    "    ▀███▄         ▀████▀    ",
-    "      ▀▀████▄▄▄▄▄████▀      ",
-    "         ▄▄████████▀        ",
-    "        ███▀  ▀███▄         ",
-    "       ███▌    ▀███▄        ",
-    "      ████      ▀███▄       ",
-    "     ███▀        ▀███▄      ",
-    "    ███▀          ▀███      ",
-    "   ▀▀▀              ▀▀▀     ",
+    "       /###############/    ",
+    "      /##############/      ",
+    "     /####/                 ",
+    "    /##############/        ",
+    "   /##############/         ",
+    "            /####/          ",
+    "  /#############/           ",
+    " /#############/            ",
+    "      |######\\\\             ",
+    "      |##|  \\\\#\\\\           ",
+    "      |##|   |##|           ",
+    "      |######//             ",
+    "      |##|\\\\#\\\\             ",
+    "      |##| \\\\#\\\\            ",
+    "     /##/   \\\\#\\\\           ",
+    "    /__/     \\\\__\\\\         ",
 ]
 
 
@@ -138,17 +138,28 @@ def render_svg(stats: dict) -> str:
     location = escape(str(stats["location"]))
     langs = escape(" / ".join(stats["top_langs"]))
 
-    # Build ASCII art <tspan> lines
-    ascii_lines = []
-    start_y = 92
+    # Build ASCII art <text> lines (main neon yellow + cyan/magenta Sandevistan glitch layers)
+    ascii_main_lines = []
+    ascii_cyan_lines = []
+    ascii_mag_lines = []
+    start_y = 98
     line_height = 20
     for idx, line in enumerate(EDGERUNNERS_GLYPH):
         y = start_y + idx * line_height
-        color = "#FCEE09" if idx < 9 else "#00F0FF"
-        ascii_lines.append(
-            f'    <text x="28" y="{y}" fill="{color}" class="ascii" xml:space="preserve">{escape(line)}</text>'
+        esc_line = escape(line)
+        color = "#FCEE09" if idx < 8 else "#00F0FF"
+        ascii_main_lines.append(
+            f'    <text x="32" y="{y}" fill="{color}" class="ascii" xml:space="preserve">{esc_line}</text>'
         )
-    ascii_svg = "\n".join(ascii_lines)
+        ascii_cyan_lines.append(
+            f'    <text x="32" y="{y}" fill="#00F0FF" class="ascii" xml:space="preserve">{esc_line}</text>'
+        )
+        ascii_mag_lines.append(
+            f'    <text x="32" y="{y}" fill="#FF003C" class="ascii" xml:space="preserve">{esc_line}</text>'
+        )
+    ascii_svg = "\n".join(ascii_main_lines)
+    ascii_cyan_svg = "\n".join(ascii_cyan_lines)
+    ascii_mag_svg = "\n".join(ascii_mag_lines)
 
     # Neofetch key-value rows on the right side
     info_rows = [
@@ -245,9 +256,36 @@ def render_svg(stats: dict) -> str:
       .cursor {{
         animation: blink 1.1s steps(1, end) infinite;
       }}
+      .glitch-cyan {{
+        opacity: 0;
+        animation: glitchCyan 4.5s infinite;
+      }}
+      .glitch-mag {{
+        opacity: 0;
+        animation: glitchMag 4.5s infinite;
+      }}
+      .logo-pulse {{
+        animation: pulseGlow 3s ease-in-out infinite;
+      }}
       @keyframes blink {{
         0%, 49% {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
+      }}
+      @keyframes glitchCyan {{
+        0%, 88%, 94%, 100% {{ opacity: 0; transform: translate(0, 0); }}
+        89% {{ opacity: 0.75; transform: translate(-4px, -1px); }}
+        91% {{ opacity: 0.6; transform: translate(3px, 1px); }}
+        93% {{ opacity: 0.8; transform: translate(-2px, 0); }}
+      }}
+      @keyframes glitchMag {{
+        0%, 88%, 94%, 100% {{ opacity: 0; transform: translate(0, 0); }}
+        89% {{ opacity: 0.75; transform: translate(4px, 1px); }}
+        91% {{ opacity: 0.6; transform: translate(-3px, -1px); }}
+        93% {{ opacity: 0.8; transform: translate(2px, 0); }}
+      }}
+      @keyframes pulseGlow {{
+        0%, 100% {{ opacity: 0.95; }}
+        50% {{ opacity: 1; }}
       }}
     </style>
   </defs>
@@ -270,8 +308,14 @@ def render_svg(stats: dict) -> str:
     <tspan fill="#FCEE09" font-weight="700">{login}</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan> <tspan fill="#E6EDF3">fastfetch --logo edgerunners</tspan>
   </text>
 
-  <!-- Edgerunners ASCII Art -->
-  <g filter="url(#neonGlow)">
+  <!-- Edgerunners ASCII Art (Sandevistan Glitch + Neon Glow) -->
+  <g class="glitch-cyan">
+{ascii_cyan_svg}
+  </g>
+  <g class="glitch-mag">
+{ascii_mag_svg}
+  </g>
+  <g filter="url(#neonGlow)" class="logo-pulse">
 {ascii_svg}
   </g>
 

@@ -48,9 +48,36 @@
       .cursor {
         animation: blink 1.1s steps(1, end) infinite;
       }
+      .glitch-cyan {
+        opacity: 0;
+        animation: glitchCyan 4.5s infinite;
+      }
+      .glitch-mag {
+        opacity: 0;
+        animation: glitchMag 4.5s infinite;
+      }
+      .logo-pulse {
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
       @keyframes blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
+      }
+      @keyframes glitchCyan {
+        0%, 88%, 94%, 100% { opacity: 0; transform: translate(0, 0); }
+        89% { opacity: 0.75; transform: translate(-4px, -1px); }
+        91% { opacity: 0.6; transform: translate(3px, 1px); }
+        93% { opacity: 0.8; transform: translate(-2px, 0); }
+      }
+      @keyframes glitchMag {
+        0%, 88%, 94%, 100% { opacity: 0; transform: translate(0, 0); }
+        89% { opacity: 0.75; transform: translate(4px, 1px); }
+        91% { opacity: 0.6; transform: translate(-3px, -1px); }
+        93% { opacity: 0.8; transform: translate(2px, 0); }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 1; }
       }
     </style>
   </defs>
@@ -73,24 +100,60 @@
     <tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan> <tspan fill="#E6EDF3">fastfetch --logo edgerunners</tspan>
   </text>
 
-  <!-- Edgerunners ASCII Art -->
-  <g filter="url(#neonGlow)">
-    <text x="28" y="92" fill="#FCEE09" class="ascii" xml:space="preserve">        ▄▄▄████████▄▄       </text>
-    <text x="28" y="112" fill="#FCEE09" class="ascii" xml:space="preserve">     ▄██▀▀▀        ▀▀██▄    </text>
-    <text x="28" y="132" fill="#FCEE09" class="ascii" xml:space="preserve">    ██▀   ▄████████▄  ▀██   </text>
-    <text x="28" y="152" fill="#FCEE09" class="ascii" xml:space="preserve">   ██▌   ▐███▀▀▀▀▀     ▐██  </text>
-    <text x="28" y="172" fill="#FCEE09" class="ascii" xml:space="preserve">   ██    ███▌           ██  </text>
-    <text x="28" y="192" fill="#FCEE09" class="ascii" xml:space="preserve">   ██    ▀████████▄    ██   </text>
-    <text x="28" y="212" fill="#FCEE09" class="ascii" xml:space="preserve">   ▀██▄      ▀▀▀▀███▄ ██▀   </text>
-    <text x="28" y="232" fill="#FCEE09" class="ascii" xml:space="preserve">    ▀███▄         ▀████▀    </text>
-    <text x="28" y="252" fill="#FCEE09" class="ascii" xml:space="preserve">      ▀▀████▄▄▄▄▄████▀      </text>
-    <text x="28" y="272" fill="#00F0FF" class="ascii" xml:space="preserve">         ▄▄████████▀        </text>
-    <text x="28" y="292" fill="#00F0FF" class="ascii" xml:space="preserve">        ███▀  ▀███▄         </text>
-    <text x="28" y="312" fill="#00F0FF" class="ascii" xml:space="preserve">       ███▌    ▀███▄        </text>
-    <text x="28" y="332" fill="#00F0FF" class="ascii" xml:space="preserve">      ████      ▀███▄       </text>
-    <text x="28" y="352" fill="#00F0FF" class="ascii" xml:space="preserve">     ███▀        ▀███▄      </text>
-    <text x="28" y="372" fill="#00F0FF" class="ascii" xml:space="preserve">    ███▀          ▀███      </text>
-    <text x="28" y="392" fill="#00F0FF" class="ascii" xml:space="preserve">   ▀▀▀              ▀▀▀     </text>
+  <!-- Edgerunners ASCII Art (Sandevistan Glitch + Neon Glow) -->
+  <g class="glitch-cyan">
+    <text x="32" y="98" fill="#00F0FF" class="ascii" xml:space="preserve">       /###############/    </text>
+    <text x="32" y="118" fill="#00F0FF" class="ascii" xml:space="preserve">      /##############/      </text>
+    <text x="32" y="138" fill="#00F0FF" class="ascii" xml:space="preserve">     /####/                 </text>
+    <text x="32" y="158" fill="#00F0FF" class="ascii" xml:space="preserve">    /##############/        </text>
+    <text x="32" y="178" fill="#00F0FF" class="ascii" xml:space="preserve">   /##############/         </text>
+    <text x="32" y="198" fill="#00F0FF" class="ascii" xml:space="preserve">            /####/          </text>
+    <text x="32" y="218" fill="#00F0FF" class="ascii" xml:space="preserve">  /#############/           </text>
+    <text x="32" y="238" fill="#00F0FF" class="ascii" xml:space="preserve"> /#############/            </text>
+    <text x="32" y="258" fill="#00F0FF" class="ascii" xml:space="preserve">      |######\\             </text>
+    <text x="32" y="278" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|  \\#\\           </text>
+    <text x="32" y="298" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|   |##|           </text>
+    <text x="32" y="318" fill="#00F0FF" class="ascii" xml:space="preserve">      |######//             </text>
+    <text x="32" y="338" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|\\#\\             </text>
+    <text x="32" y="358" fill="#00F0FF" class="ascii" xml:space="preserve">      |##| \\#\\            </text>
+    <text x="32" y="378" fill="#00F0FF" class="ascii" xml:space="preserve">     /##/   \\#\\           </text>
+    <text x="32" y="398" fill="#00F0FF" class="ascii" xml:space="preserve">    /__/     \\__\\         </text>
+  </g>
+  <g class="glitch-mag">
+    <text x="32" y="98" fill="#FF003C" class="ascii" xml:space="preserve">       /###############/    </text>
+    <text x="32" y="118" fill="#FF003C" class="ascii" xml:space="preserve">      /##############/      </text>
+    <text x="32" y="138" fill="#FF003C" class="ascii" xml:space="preserve">     /####/                 </text>
+    <text x="32" y="158" fill="#FF003C" class="ascii" xml:space="preserve">    /##############/        </text>
+    <text x="32" y="178" fill="#FF003C" class="ascii" xml:space="preserve">   /##############/         </text>
+    <text x="32" y="198" fill="#FF003C" class="ascii" xml:space="preserve">            /####/          </text>
+    <text x="32" y="218" fill="#FF003C" class="ascii" xml:space="preserve">  /#############/           </text>
+    <text x="32" y="238" fill="#FF003C" class="ascii" xml:space="preserve"> /#############/            </text>
+    <text x="32" y="258" fill="#FF003C" class="ascii" xml:space="preserve">      |######\\             </text>
+    <text x="32" y="278" fill="#FF003C" class="ascii" xml:space="preserve">      |##|  \\#\\           </text>
+    <text x="32" y="298" fill="#FF003C" class="ascii" xml:space="preserve">      |##|   |##|           </text>
+    <text x="32" y="318" fill="#FF003C" class="ascii" xml:space="preserve">      |######//             </text>
+    <text x="32" y="338" fill="#FF003C" class="ascii" xml:space="preserve">      |##|\\#\\             </text>
+    <text x="32" y="358" fill="#FF003C" class="ascii" xml:space="preserve">      |##| \\#\\            </text>
+    <text x="32" y="378" fill="#FF003C" class="ascii" xml:space="preserve">     /##/   \\#\\           </text>
+    <text x="32" y="398" fill="#FF003C" class="ascii" xml:space="preserve">    /__/     \\__\\         </text>
+  </g>
+  <g filter="url(#neonGlow)" class="logo-pulse">
+    <text x="32" y="98" fill="#FCEE09" class="ascii" xml:space="preserve">       /###############/    </text>
+    <text x="32" y="118" fill="#FCEE09" class="ascii" xml:space="preserve">      /##############/      </text>
+    <text x="32" y="138" fill="#FCEE09" class="ascii" xml:space="preserve">     /####/                 </text>
+    <text x="32" y="158" fill="#FCEE09" class="ascii" xml:space="preserve">    /##############/        </text>
+    <text x="32" y="178" fill="#FCEE09" class="ascii" xml:space="preserve">   /##############/         </text>
+    <text x="32" y="198" fill="#FCEE09" class="ascii" xml:space="preserve">            /####/          </text>
+    <text x="32" y="218" fill="#FCEE09" class="ascii" xml:space="preserve">  /#############/           </text>
+    <text x="32" y="238" fill="#FCEE09" class="ascii" xml:space="preserve"> /#############/            </text>
+    <text x="32" y="258" fill="#00F0FF" class="ascii" xml:space="preserve">      |######\\             </text>
+    <text x="32" y="278" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|  \\#\\           </text>
+    <text x="32" y="298" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|   |##|           </text>
+    <text x="32" y="318" fill="#00F0FF" class="ascii" xml:space="preserve">      |######//             </text>
+    <text x="32" y="338" fill="#00F0FF" class="ascii" xml:space="preserve">      |##|\\#\\             </text>
+    <text x="32" y="358" fill="#00F0FF" class="ascii" xml:space="preserve">      |##| \\#\\            </text>
+    <text x="32" y="378" fill="#00F0FF" class="ascii" xml:space="preserve">     /##/   \\#\\           </text>
+    <text x="32" y="398" fill="#00F0FF" class="ascii" xml:space="preserve">    /__/     \\__\\         </text>
   </g>
 
   <!-- Right Column Header -->
@@ -130,5 +193,5 @@
   <rect x="228" y="427" width="9" height="16" fill="#FCEE09" class="cursor" />
 
   <!-- Sync Timestamp -->
-  <text x="856" y="440" text-anchor="end" class="meta">sync: 2026-12-20 13:31 NPT</text>
+  <text x="856" y="440" text-anchor="end" class="meta">sync: 2026-12-20 13:34 NPT</text>
 </svg>
