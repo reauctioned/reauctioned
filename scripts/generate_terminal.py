@@ -19,37 +19,13 @@ OUTPUT_PATH = Path(__file__).resolve().parent.parent / "terminal.svg"
 DEFAULT_STATS = {
     "name": "Saurav Khatri",
     "login": "reauctioned",
-    "public_repos": 18,
+    "public_repos": 26,
     "followers": 19,
     "following": 23,
-    "stars": 12,
-    "top_langs": ["TypeScript", "Python", "JavaScript"],
+    "stars": 82,
+    "top_langs": ["JavaScript", "Python", "HTML"],
     "location": "Lalitpur, Nepal (UTC +05:45)",
 }
-
-# Iconic Cyberpunk: Edgerunners lightning-bolt ER monogram in ASCII
-EDGERUNNERS_ASCII = [
-    "          .:+******+:.          ",
-    "       .+#%@@@@@@@@@@%#+.       ",
-    "      +%@@@@#*+==+*#%@@@@%+     ",
-    "     %@@@#-          -#@@@@%    ",
-    "    %@@@+   :+####+:   +@@@@%   ",
-    "   =@@@+   *@@@@@@@@*   +@@@@=  ",
-    "   %@@%   .%@@@@@@@@%.   %@@@%  ",
-    "   @@@%    *@@@@@@@@*    %@@@@  ",
-    "   %@@@-    :+####+:    -@@@@%  ",
-    "   =@@@%:              :%@@@@=  ",
-    "    %@@@@#-          -#@@@@@%   ",
-    "     %@@@@@@#*++++*#@@@@@@@@    ",
-    "      +%@@@@@@@@@@@%##%@@@%+    ",
-    "        :=*#%@@@@@%=  +@@*      ",
-    "            -@@@@%   =@@*       ",
-    "           +@@@@*   +@@*        ",
-    "          *@@@@+   +@@*         ",
-    "         #@@@%:   =@@*          ",
-    "        =@@@*    +@@*           ",
-    "        *@@+    =@@*            ",
-]
 
 # Crisp jagged Edgerunners E+R lightning stencil (no circle, pure Sandevistan/Edgerunners vibe)
 EDGERUNNERS_GLYPH = [
