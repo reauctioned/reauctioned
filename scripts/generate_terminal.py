@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -27,25 +28,48 @@ DEFAULT_STATS = {
     "location": "Lalitpur, Nepal (UTC +05:45)",
 }
 
-# Crisp jagged Edgerunners E+R lightning stencil (no circle, pure Sandevistan/Edgerunners vibe)
-EDGERUNNERS_GLYPH = [
-    "       /###############/    ",
-    "      /##############/      ",
-    "     /####/                 ",
-    "    /##############/        ",
-    "   /##############/         ",
-    "            /####/          ",
-    "  /#############/           ",
-    " /#############/            ",
-    "      |######\\\\             ",
-    "      |##|  \\\\#\\\\           ",
-    "      |##|   |##|           ",
-    "      |######//             ",
-    "      |##|\\\\#\\\\             ",
-    "      |##| \\\\#\\\\            ",
-    "     /##/   \\\\#\\\\           ",
-    "    /__/     \\\\__\\\\         ",
+# Exact Cyberpunk: Edgerunners Braille logo
+EDGERUNNERS_BRAILLE = [
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⣀⣀⣤⣤⣴⣶⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠈⢿⣿⣿⠿⠛⠛⠋⠉⠁⢨⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠙⢿⣤⡀⠀⠀⠀⠀⢸⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠙⢿⣦⡀⠀⠀⣼⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶⡴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⣠⣴⣿⠛⠁⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⣠⣴⣿⠿⠉⠀⠀⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠙⢿⣿⣄⡀⠀⠀⠀⢸⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠉⠻⣿⣶⣤⡀⣸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠈⠻⢿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡏⠙⠻⣿⣿⣷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠙⠿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⢙⣿⣿⣶⡄⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⢀⣴⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠃⠀⠀⣠⣾⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠹⣿⣿⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠈⠻⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠙⢟⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙⢷⣄⠀⠀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢧⡀⠀⠀⠀⠀⠀",
+    "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⡀⠀⠀⠀⠀",
 ]
+
+GLITCH_CHARS = ("▓", "▒", "░", "#", "%", "$", "@", "⣿", "⣶", "⠿")
+
+
+def scramble_braille_line(line: str, seed: int) -> str:
+    """Replace non-blank Braille cells with cyber-glitch block/ASCII characters."""
+    rng = random.Random(seed)
+    out = []
+    for ch in line:
+        if ch != "⠀" and rng.random() < 0.45:
+            out.append(rng.choice(GLITCH_CHARS))
+        else:
+            out.append(ch)
+    return "".join(out)
 
 
 def fetch_github_json(url: str) -> dict | list | None:
@@ -114,28 +138,30 @@ def render_svg(stats: dict) -> str:
     location = escape(str(stats["location"]))
     langs = escape(" / ".join(stats["top_langs"]))
 
-    # Build ASCII art <text> lines (main neon yellow + cyan/magenta Sandevistan glitch layers)
-    ascii_main_lines = []
-    ascii_cyan_lines = []
-    ascii_mag_lines = []
-    start_y = 98
-    line_height = 20
-    for idx, line in enumerate(EDGERUNNERS_GLYPH):
-        y = start_y + idx * line_height
-        esc_line = escape(line)
-        color = "#FCEE09" if idx < 8 else "#00F0FF"
-        ascii_main_lines.append(
-            f'    <text x="32" y="{y}" fill="{color}" class="ascii" xml:space="preserve">{esc_line}</text>'
+    # Build main Braille art + 2 cyber-glitch/scramble layers
+    main_lines = []
+    glitch_a_lines = []
+    glitch_b_lines = []
+    start_y = 88
+    line_height = 14.5
+    for idx, line in enumerate(EDGERUNNERS_BRAILLE):
+        y = f"{start_y + idx * line_height:.1f}"
+        color = "#FCEE09" if idx < 13 else "#00F0FF"
+        main_lines.append(
+            f'    <text x="24" y="{y}" fill="{color}" class="ascii" xml:space="preserve">{escape(line)}</text>'
         )
-        ascii_cyan_lines.append(
-            f'    <text x="32" y="{y}" fill="#00F0FF" class="ascii" xml:space="preserve">{esc_line}</text>'
+        glitch_a = scramble_braille_line(line, seed=100 + idx)
+        glitch_b = scramble_braille_line(line, seed=200 + idx)
+        glitch_a_lines.append(
+            f'    <text x="24" y="{y}" fill="#00F0FF" class="ascii" xml:space="preserve">{escape(glitch_a)}</text>'
         )
-        ascii_mag_lines.append(
-            f'    <text x="32" y="{y}" fill="#FF003C" class="ascii" xml:space="preserve">{esc_line}</text>'
+        glitch_b_lines.append(
+            f'    <text x="24" y="{y}" fill="#FF003C" class="ascii" xml:space="preserve">{escape(glitch_b)}</text>'
         )
-    ascii_svg = "\n".join(ascii_main_lines)
-    ascii_cyan_svg = "\n".join(ascii_cyan_lines)
-    ascii_mag_svg = "\n".join(ascii_mag_lines)
+
+    ascii_svg = "\n".join(main_lines)
+    glitch_a_svg = "\n".join(glitch_a_lines)
+    glitch_b_svg = "\n".join(glitch_b_lines)
 
     # Neofetch key-value rows on the right side
     info_rows = [
@@ -155,7 +181,7 @@ def render_svg(stats: dict) -> str:
 
     info_svg_lines = []
     info_x = 340
-    info_start_y = 122
+    info_start_y = 128
     info_step = 22
     for idx, (key, val) in enumerate(info_rows):
         y = info_start_y + idx * info_step
@@ -174,7 +200,7 @@ def render_svg(stats: dict) -> str:
         "#00F0FF", "#BD00FF", "#FF6B00", "#E6EDF3",
     ]
     swatches = []
-    swatch_y = info_start_y + len(info_rows) * info_step + 8
+    swatch_y = info_start_y + len(info_rows) * info_step + 10
     for idx, hex_color in enumerate(palette_colors):
         sx = info_x + idx * 28
         swatches.append(
@@ -182,7 +208,7 @@ def render_svg(stats: dict) -> str:
         )
     swatches_svg = "\n".join(swatches)
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="465" viewBox="0 0 880 465" role="img" aria-label="{login} Linux Terminal Profile">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="{login} Linux Terminal Profile">
   <defs>
     <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FCEE09" />
@@ -194,7 +220,7 @@ def render_svg(stats: dict) -> str:
       <stop offset="100%" stop-color="#111622" />
     </linearGradient>
     <filter id="neonGlow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feGaussianBlur stdDeviation="1.4" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -212,7 +238,7 @@ def render_svg(stats: dict) -> str:
       }}
       .ascii {{
         font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 700;
       }}
       .header {{
@@ -232,42 +258,38 @@ def render_svg(stats: dict) -> str:
       .cursor {{
         animation: blink 1.1s steps(1, end) infinite;
       }}
-      .glitch-cyan {{
-        opacity: 0;
-        animation: glitchCyan 4.5s infinite;
+      .logo-main {{
+        animation: mainFlicker 3.6s steps(1, end) infinite;
       }}
-      .glitch-mag {{
+      .logo-scramble-a {{
         opacity: 0;
-        animation: glitchMag 4.5s infinite;
+        animation: scrambleA 3.6s steps(1, end) infinite;
       }}
-      .logo-pulse {{
-        animation: pulseGlow 3s ease-in-out infinite;
+      .logo-scramble-b {{
+        opacity: 0;
+        animation: scrambleB 3.6s steps(1, end) infinite;
       }}
       @keyframes blink {{
         0%, 49% {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
       }}
-      @keyframes glitchCyan {{
-        0%, 88%, 94%, 100% {{ opacity: 0; transform: translate(0, 0); }}
-        89% {{ opacity: 0.75; transform: translate(-4px, -1px); }}
-        91% {{ opacity: 0.6; transform: translate(3px, 1px); }}
-        93% {{ opacity: 0.8; transform: translate(-2px, 0); }}
+      @keyframes mainFlicker {{
+        0%, 84%, 92%, 100% {{ opacity: 1; }}
+        85%, 91% {{ opacity: 0.25; }}
       }}
-      @keyframes glitchMag {{
-        0%, 88%, 94%, 100% {{ opacity: 0; transform: translate(0, 0); }}
-        89% {{ opacity: 0.75; transform: translate(4px, 1px); }}
-        91% {{ opacity: 0.6; transform: translate(-3px, -1px); }}
-        93% {{ opacity: 0.8; transform: translate(2px, 0); }}
+      @keyframes scrambleA {{
+        0%, 84%, 88%, 100% {{ opacity: 0; transform: translate(0, 0); }}
+        85%, 87% {{ opacity: 0.9; transform: translate(-3px, 0); }}
       }}
-      @keyframes pulseGlow {{
-        0%, 100% {{ opacity: 0.95; }}
-        50% {{ opacity: 1; }}
+      @keyframes scrambleB {{
+        0%, 88%, 92%, 100% {{ opacity: 0; transform: translate(0, 0); }}
+        89%, 91% {{ opacity: 0.85; transform: translate(3px, 1px); }}
       }}
     </style>
   </defs>
 
   <!-- Outer Terminal Frame -->
-  <rect x="2" y="2" width="876" height="461" rx="12" fill="url(#bgGrad)" stroke="url(#cyberBorder)" stroke-width="2" />
+  <rect x="2" y="2" width="876" height="496" rx="12" fill="url(#bgGrad)" stroke="url(#cyberBorder)" stroke-width="2" />
 
   <!-- Terminal Titlebar -->
   <path d="M2 14 Q2 2 14 2 L866 2 Q878 2 878 14 L878 36 L2 36 Z" fill="#161B22" />
@@ -284,22 +306,22 @@ def render_svg(stats: dict) -> str:
     <tspan fill="#FCEE09" font-weight="700">{login}</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan> <tspan fill="#E6EDF3">fastfetch --logo edgerunners</tspan>
   </text>
 
-  <!-- Edgerunners ASCII Art (Sandevistan Glitch + Neon Glow) -->
-  <g class="glitch-cyan">
-{ascii_cyan_svg}
+  <!-- Edgerunners Braille Art + Dynamic Cyber-Scramble Layers -->
+  <g class="logo-scramble-a">
+{glitch_a_svg}
   </g>
-  <g class="glitch-mag">
-{ascii_mag_svg}
+  <g class="logo-scramble-b">
+{glitch_b_svg}
   </g>
-  <g filter="url(#neonGlow)" class="logo-pulse">
+  <g filter="url(#neonGlow)" class="logo-main">
 {ascii_svg}
   </g>
 
   <!-- Right Column Header -->
-  <text x="340" y="92" class="header">
+  <text x="340" y="96" class="header">
     <tspan fill="#FCEE09">{login}</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#FF003C">nightcity</tspan>
   </text>
-  <text x="340" y="106" class="info" fill="#30363D">─────────────────────────────</text>
+  <text x="340" y="110" class="info" fill="#30363D">─────────────────────────────</text>
 
   <!-- System / Profile Specs -->
 {info_svg}
@@ -308,13 +330,13 @@ def render_svg(stats: dict) -> str:
 {swatches_svg}
 
   <!-- Bottom Active Prompt + Blinking Cursor -->
-  <text x="24" y="440" class="prompt">
+  <text x="24" y="476" class="prompt">
     <tspan fill="#FCEE09" font-weight="700">{login}</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan>
   </text>
-  <rect x="228" y="427" width="9" height="16" fill="#FCEE09" class="cursor" />
+  <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor" />
 
   <!-- Sync Timestamp -->
-  <text x="856" y="440" text-anchor="end" class="meta">sync: {escape(now_str)}</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: {escape(now_str)}</text>
 </svg>
 '''
 
