@@ -2,7 +2,7 @@ name: Update Terminal SVG
 
 on:
   schedule:
-    # Runs every 12 hours to keep repo count, stars, and followers fresh
+    # Runs every 12 hours to keep repo count, stars, followers, and stack fresh
     - cron: "0 */12 * * *"
   workflow_dispatch:
   push:
@@ -10,6 +10,7 @@ on:
       - main
     paths-ignore:
       - "terminal.svg"
+      - "cards/**"
 
 permissions:
   contents: write
@@ -21,25 +22,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "20"
 
-      - name: Generate terminal.svg
+      - name: Generate profile SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_terminal.py
+        run: node scripts/generate.mjs
 
-      - name: Commit updated terminal.svg
+      - name: Commit updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add terminal.svg
+          git add terminal.svg cards/
           if git diff --cached --quiet; then
-            echo "No changes to terminal.svg"
+            echo "No changes to SVGs"
           else
-            git commit -m "chore: update terminal.svg stats"
+            git commit -m "chore: update terminal SVGs"
             git push
           fi

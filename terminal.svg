@@ -1,220 +1,164 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="reauctioned Linux Terminal Profile">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="reauctioned fastfetch terminal">
   <defs>
-    <linearGradient id="cyberBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FCEE09" />
-      <stop offset="50%" stop-color="#00F0FF" />
-      <stop offset="100%" stop-color="#FF003C" />
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCEE09"/><stop offset="50%" stop-color="#00F0FF"/><stop offset="100%" stop-color="#FF003C"/>
     </linearGradient>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0B0E14" />
-      <stop offset="100%" stop-color="#111622" />
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0E14"/><stop offset="100%" stop-color="#111622"/>
     </linearGradient>
-    <filter id="neonGlow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/><stop offset="50%" stop-color="#00F0FF" stop-opacity="0.05"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00FF9C"/><stop offset="55%" stop-color="#FCEE09"/><stop offset="100%" stop-color="#FF003C"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#FFFFFF" opacity="0.025"/></pattern>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <clipPath id="frame"><rect x="2" y="2" width="876" height="496" rx="12"/></clipPath>
+
     <style>
-      .title {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 12px;
-        fill: #8B949E;
-      }
-      .prompt {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 13.5px;
-      }
-      .ascii {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .header {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 15px;
-        font-weight: 700;
-      }
-      .info {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 13px;
-      }
-      .meta {
-        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
-        font-size: 11px;
-        fill: #6E7681;
-      }
-      .cursor {
-        animation: blink 1.1s steps(1, end) infinite;
-      }
-      .logo-main {
-        animation: mainFlicker 3.6s steps(1, end) infinite;
-      }
-      .logo-scramble-a {
-        opacity: 0;
-        animation: scrambleA 3.6s steps(1, end) infinite;
-      }
-      .logo-scramble-b {
-        opacity: 0;
-        animation: scrambleB 3.6s steps(1, end) infinite;
-      }
-      @keyframes blink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @keyframes mainFlicker {
-        0%, 84%, 92%, 100% { opacity: 1; }
-        85%, 91% { opacity: 0.25; }
-      }
-      @keyframes scrambleA {
-        0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
-        85%, 87% { opacity: 0.9; transform: translate(-3px, 0); }
-      }
-      @keyframes scrambleB {
-        0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); }
-        89%, 91% { opacity: 0.85; transform: translate(3px, 1px); }
-      }
+      text { font-family: 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace; }
+      .title { font-size: 12px; fill: #8B949E; font-family: 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace; }
+      .tf { font-family: 'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace; }
+      .cursor { animation: blink 1.1s steps(1, end) infinite; }
+      .sweep { animation: sweep 7s linear infinite; }
+      .grow, .meter, .prog, .fillbar { transform-box: fill-box; transform-origin: 0 50%; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes sweep { 0% { transform: translateY(-140px); } 100% { transform: translateY(640px); } }
+
+      .prompt { font-size: 13.5px; }
+      .ascii { font-size: 13px; font-weight: 700; }
+      .header { font-size: 15px; font-weight: 700; }
+      .info { font-size: 13px; }
+      .meta { font-size: 11px; fill: #6E7681; }
+      .logo-main { animation: mainFlicker 3.6s steps(1, end) infinite; }
+      .logo-a { opacity: 0; animation: scrA 3.6s steps(1, end) infinite; }
+      .logo-b { opacity: 0; animation: scrB 3.6s steps(1, end) infinite; }
+      @keyframes mainFlicker { 0%, 84%, 92%, 100% { opacity: 1; } 85%, 91% { opacity: 0.25; } }
+      @keyframes scrA { 0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); } 85%, 87% { opacity: 0.9; transform: translate(-3px, 0); } }
+      @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }
     </style>
   </defs>
-
-  <!-- Outer Terminal Frame -->
-  <rect x="2" y="2" width="876" height="496" rx="12" fill="url(#bgGrad)" stroke="url(#cyberBorder)" stroke-width="2" />
-
-  <!-- Terminal Titlebar -->
-  <path d="M2 14 Q2 2 14 2 L866 2 Q878 2 878 14 L878 36 L2 36 Z" fill="#161B22" />
-  <line x1="2" y1="36" x2="878" y2="36" stroke="#30363D" stroke-width="1" />
-
-  <!-- Window Controls -->
-  <circle cx="22" cy="19" r="6" fill="#FF5F56" />
-  <circle cx="42" cy="19" r="6" fill="#FFBD2E" />
-  <circle cx="62" cy="19" r="6" fill="#27C93F" />
-  <text x="440" y="23" text-anchor="middle" class="title">reauctioned@nightcity: ~ — fastfetch</text>
-
-  <!-- Top Command Prompt -->
-  <text x="24" y="64" class="prompt">
-    <tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan> <tspan fill="#E6EDF3">fastfetch --logo edgerunners</tspan>
-  </text>
-
-  <!-- Edgerunners Braille Art + Dynamic Cyber-Scramble Layers -->
-  <g class="logo-scramble-a">
-    <text x="24" y="88.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="102.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣶⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="117.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠿⣶⣤⣤⠿⠿⣶⣿⣿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="131.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠈⢿⣿⣿▒⠛⠛⠋⠉▒⢨⠿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="146.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤$⠀⠀⠀⠀░⣿░⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="160.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠙▒⣦⠿⠀⠀░⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="175.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶⡴%⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="189.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠿⣴⣿%⠁⠀⣶⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="204.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀▒⣴%▒░⠀⠀⠀$#⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="218.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⣿⢿#⣄⡀⠀⠀⠀⢸⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="233.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠿⣿⣶⣤⡀⣸⣿⣿⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="247.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈$⢿⠿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="262.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="276.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣶@⣿⣿⠿%$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="291.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒#⣿⣶⠙⠻▒⣿⣷▒⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="305.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿▒⡇⠀⠀⠀⣶⠿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="320.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀▒⢙⣿⣿@⡄⠀⠀⠀⠀⠀</text>
-    <text x="24" y="334.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀░░⡇⠀⠀⠀⠀⢀⣴⣿⣿⡿$░⠀⠀⠀⠀⠀</text>
-    <text x="24" y="349.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸▒⠃⠀⠀▓▓⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="363.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣶⠀⠀⠹⣿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="378.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠿⠀⠀⠀⠈⠻#%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="392.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⠀⠀⠀⠀⠀⠙⢟⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="407.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙▒⣄⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="421.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑▓⣶⠀⠀⠀⠀⠀</text>
-    <text x="24" y="436.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳▓⠀⠀⠀⠀</text>
+  <rect x="2" y="2" width="876" height="496" rx="12" fill="url(#bg)"/>
+  <g clip-path="url(#frame)">
+    <rect x="0" y="0" width="880" height="36" fill="#161B22"/>
+    <line x1="0" y1="36" x2="880" y2="36" stroke="#30363D"/>
+  <text x="24" y="64" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan> <tspan fill="#E6EDF3">fastfetch --logo edgerunners</tspan></text>
+  <g class="logo-a">
+    <text x="24" y="88" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="102.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="117" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀⣤⣤⣴⣶⣾⣿⣿$⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="131.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠿⣶░⣿⣿▓░⠋▓@⢨⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="146" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤%⠀⠀⠀⠀⣶⣿▓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="160.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀#⢿⣦⡀⠀⠀⣶⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="175" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀@⣿$⡴⣿▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="189.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠@⣿⠛▒⠀⣿#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="204" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀#⣴⣿⠿%⠀⠀⠀▓⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="218.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠙⢿⣿#⡀⠀⠀⠀⢸%⣿▓⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="233" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⣿⠻⣿#⣤⣶⣸⠿⣶⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="247.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻%⣿⣿%$⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="262" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿▒⣷⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="276.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿%%⣿⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="291" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣿⣿⡏⠙⠻⣿⣿%⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="305.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⣿$⠀⠀⠀⠙%⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="320" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⠀⠀⠀⠀⠀⠈⣿⣿⣿⣶⡄⠀⠀⠀⠀⠀</text>
+    <text x="24" y="334.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿@⠀⠀⠀⠀⢀⣴⣿⣿$⠛⠁⠀⠀⠀⠀⠀</text>
+    <text x="24" y="349" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⣶▒⠀⠀⣠░#⣿▒⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="363.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠿⣶⣿$⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="378" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈%⠀⠀⠀⠿⠻%⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="392.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⠀⠀⠀⠀⠀⠙░░⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="407" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⣿⢷⣄⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="421.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀%#⡀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="436" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈#⡀⠀⠀⠀⠀</text>
   </g>
-  <g class="logo-scramble-b">
-    <text x="24" y="88.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="102.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀$%⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="117.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀#@⣴⣿⣶#⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="131.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⣿⢿⠿⣿#⠛⠛▒⠉▒⢨⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="146.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀▒⢿@⡀⠀⠀⠀⠀⠿@▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="160.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀▒⢿⣦⡀⠀⠀⣶#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="175.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀%⣿░⡴⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="189.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠⣴⣿░$⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="204.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀#⠿⠿⠿⠉⠀⠀⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="218.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠙⠿░░⡀⠀⠀⠀⢸#@⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="233.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀@⠻⣿⣶░⣿⣸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="247.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻⣶⣿⣿⠿⣿@⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="262.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀▓⢿⣶▓░⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="276.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀##⣶⣿@⣿$⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="291.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘%⣿⡏⠙%#⣿⣷⣶⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="305.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀$%▓⠀⠀⠀⠙▓⣿⣿⣦▒⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="320.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⠿$⣿⣶⡄⠀⠀⠀⠀⠀</text>
-    <text x="24" y="334.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸%⡇⠀⠀⠀⠀░$⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀</text>
-    <text x="24" y="349.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⣿⠃⠀⠀▓⣾⣿⠿⠿⠿⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="363.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸▓⠀⠀▒⣿%⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="378.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈#⠀⠀⠀⠈⠻#⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="392.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀▒⠀⠀⠀⠀⠀⠙⢟⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="407.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀%⣿⣿⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="421.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⣶⢧⡀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="436.0" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⠳⡀⠀⠀⠀⠀</text>
+  <g class="logo-b">
+    <text x="24" y="88" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀@⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="102.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣶▒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="117" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠿%░⣤░▒⣾⣿⣿$⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="131.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠈#@⣿⠿⠛⠛⠋⠉⠁░⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="146" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿░⣿⠀⠀⠀⠀⠿⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="160.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠿⢿⣦%⠀⠀⣼⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="175" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶@⣿⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="189.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠿⣴⣿⠿⠁⠀%⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="204" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⣿⣴⣿⠿@⠀⠀⠀▒⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="218.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠿⢿#░⡀⠀⠀⠀⢸⠿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="233" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉▓⣿⣶░#⣸⣿▓#⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="247.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀#⠻$⣶⣿⣿⣿%⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="262" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="276.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿@#⣶⣿░⣦⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="291" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀$⣿⣿▒▓%⣿@▓⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="305.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⣶░⣿%#⠿⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="320" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀#⣿░⠀⠀⠀⠀⠀⠈⣿⣿⣿░⡄⠀⠀⠀⠀⠀</text>
+    <text x="24" y="334.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣿⣿⠀⠀⠀⠀⢀⣴░⣿$@⠁⠀⠀⠀⠀⠀</text>
+    <text x="24" y="349" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀@$⠃⠀⠀⣠⣾░▓⠋▓⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="363.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%#⠀⠀░⣿#⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="378" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⣶⠀⠀⠀⣿░⣿⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="392.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀%#@⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="407" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀@⠀⠀⠀⠀⠀⠀⠀⠙$⣄⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="421.5" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢧⡀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="436" fill="#FF003C" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀%⣶⡀⠀⠀⠀⠀</text>
   </g>
-  <g filter="url(#neonGlow)" class="logo-main">
-    <text x="24" y="88.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+  <g filter="url(#glow)">
+  <g class="logo-main">
+    <text x="24" y="88" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="102.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="117.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀⣤⣤⣴⣶⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="117" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⣀⣀⣤⣤⣴⣶⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="131.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠈⢿⣿⣿⠿⠛⠛⠋⠉⠁⢨⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="146.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤⡀⠀⠀⠀⠀⢸⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="146" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠙⢿⣤⡀⠀⠀⠀⠀⢸⣿⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="160.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠙⢿⣦⡀⠀⠀⣼⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="175.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶⡴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="175" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⢉⣿⣶⡴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="189.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⣠⣴⣿⠛⠁⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="204.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⣠⣴⣿⠿⠉⠀⠀⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="204" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⣠⣴⣿⠿⠉⠀⠀⠀⢰⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="218.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠙⢿⣿⣄⡀⠀⠀⠀⢸⣿⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="233.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠻⣿⣶⣤⡀⣸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="233" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠉⠻⣿⣶⣤⡀⣸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="247.5" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠈⠻⢿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="262.0" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="262" fill="#FCEE09" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣷⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="276.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣦⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="291.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡏⠙⠻⣿⣿⣷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="291" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡏⠙⠻⣿⣿⣷⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="305.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠙⠿⣿⣿⣦⡀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="320.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⢙⣿⣿⣶⡄⠀⠀⠀⠀⠀</text>
+    <text x="24" y="320" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀⠈⢙⣿⣿⣶⡄⠀⠀⠀⠀⠀</text>
     <text x="24" y="334.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⢀⣴⣿⣿⡿⠛⠁⠀⠀⠀⠀⠀</text>
-    <text x="24" y="349.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠃⠀⠀⣠⣾⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="349" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠃⠀⠀⣠⣾⣿⠿⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="363.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⠀⠀⠹⣿⣿⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="378.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠈⠻⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="378" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⠀⠀⠀⠈⠻⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="392.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠙⢟⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="407.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙⢷⣄⠀⠀⠀⠀⠀⠀⠀</text>
+    <text x="24" y="407" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠙⢷⣄⠀⠀⠀⠀⠀⠀⠀</text>
     <text x="24" y="421.5" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⢧⡀⠀⠀⠀⠀⠀</text>
-    <text x="24" y="436.0" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⡀⠀⠀⠀⠀</text>
+    <text x="24" y="436" fill="#00F0FF" class="ascii" xml:space="preserve">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠳⡀⠀⠀⠀⠀</text>
   </g>
-
-  <!-- Right Column Header -->
-  <text x="340" y="96" class="header">
-    <tspan fill="#FCEE09">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#FF003C">nightcity</tspan>
-  </text>
+  </g>
+  <text x="340" y="96" class="header"><tspan fill="#FCEE09">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#FF003C">nightcity</tspan></text>
   <text x="340" y="110" class="info" fill="#30363D">─────────────────────────────</text>
-
-  <!-- System / Profile Specs -->
     <text x="340" y="128" class="info"><tspan fill="#00F0FF" font-weight="700">Name</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Saurav Khatri (reauctioned)</tspan></text>
-    <text x="340" y="150" class="info"><tspan fill="#00F0FF" font-weight="700">OS</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Arch Linux x86_64 // Night City</tspan></text>
+    <text x="340" y="150" class="info"><tspan fill="#00F0FF" font-weight="700">OS</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Windows 11 x86_64 // Night City</tspan></text>
     <text x="340" y="172" class="info"><tspan fill="#00F0FF" font-weight="700">Host</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Lalitpur, Nepal (UTC +05:45)</tspan></text>
-    <text x="340" y="194" class="info"><tspan fill="#00F0FF" font-weight="700">Kernel</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">uni-grind-2026.12-lts</tspan></text>
-    <text x="340" y="216" class="info"><tspan fill="#00F0FF" font-weight="700">Uptime</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">coffee-powered, 24/7</tspan></text>
+    <text x="340" y="194" class="info"><tspan fill="#00F0FF" font-weight="700">Kernel</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">NT 10.0 // uni-grind-2026.12</tspan></text>
+    <text x="340" y="216" class="info"><tspan fill="#00F0FF" font-weight="700">Uptime</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">5y 221d // coffee-powered</tspan></text>
     <text x="340" y="238" class="info"><tspan fill="#00F0FF" font-weight="700">CPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">26 Public Repos (x86_64)</tspan></text>
     <text x="340" y="260" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">82 Stars Earned // Overclocked</tspan></text>
     <text x="340" y="282" class="info"><tspan fill="#00F0FF" font-weight="700">Memory</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">19 Followers / 23 Following</tspan></text>
-    <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / QML)</tspan></text>
-    <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Editor</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Neovim + VS Code</tspan></text>
+    <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">pwsh 7.4 (JavaScript / Python / QML)</tspan></text>
+    <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Terminal</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Windows Terminal // neon theme</tspan></text>
     <text x="340" y="348" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
-    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Cyberpunk / Retro / Indie</tspan></text>
+    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Marvel Rivals / Cyberpunk 2077 / Deadlock</tspan></text>
+    <rect x="340" y="402" width="24" height="14" rx="2" fill="#0B0E14"/>
+    <rect x="368" y="402" width="24" height="14" rx="2" fill="#FF003C"/>
+    <rect x="396" y="402" width="24" height="14" rx="2" fill="#00FF9C"/>
+    <rect x="424" y="402" width="24" height="14" rx="2" fill="#FCEE09"/>
+    <rect x="452" y="402" width="24" height="14" rx="2" fill="#00F0FF"/>
+    <rect x="480" y="402" width="24" height="14" rx="2" fill="#BD00FF"/>
+    <rect x="508" y="402" width="24" height="14" rx="2" fill="#FF6B00"/>
+    <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3"/>
+  <text x="24" y="476" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan></text>
+  <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor"/>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 13:57 NPT</text>
+    <rect width="880" height="500" fill="url(#scan)"/>
+    <rect class="sweep" x="0" y="0" width="880" height="110" fill="url(#sweepGrad)"/>
 
-  <!-- Color Palette Swatches -->
-    <rect x="340" y="402" width="24" height="14" rx="2" fill="#0D1117" />
-    <rect x="368" y="402" width="24" height="14" rx="2" fill="#FF003C" />
-    <rect x="396" y="402" width="24" height="14" rx="2" fill="#00FF9C" />
-    <rect x="424" y="402" width="24" height="14" rx="2" fill="#FCEE09" />
-    <rect x="452" y="402" width="24" height="14" rx="2" fill="#00F0FF" />
-    <rect x="480" y="402" width="24" height="14" rx="2" fill="#BD00FF" />
-    <rect x="508" y="402" width="24" height="14" rx="2" fill="#FF6B00" />
-    <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3" />
-
-  <!-- Bottom Active Prompt + Blinking Cursor -->
-  <text x="24" y="476" class="prompt">
-    <tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan>
-  </text>
-  <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor" />
-
-  <!-- Sync Timestamp -->
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 13:44 NPT</text>
+  </g>
+  <circle cx="22" cy="19" r="6" fill="#FF5F56"/><circle cx="42" cy="19" r="6" fill="#FFBD2E"/><circle cx="62" cy="19" r="6" fill="#27C93F"/>
+  <text x="440" y="23" text-anchor="middle" class="title">reauctioned@nightcity: ~ — fastfetch</text>
+  <rect x="2" y="2" width="876" height="496" rx="12" fill="none" stroke="url(#border)" stroke-width="2"/>
 </svg>
