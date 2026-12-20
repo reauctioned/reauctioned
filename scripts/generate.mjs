@@ -183,15 +183,15 @@ function renderTerminal(s) {
 
   const rows = [
     ["Name", `${s.name} (${s.login})`],
-    ["OS", "Windows 11 x86_64 // Night City"],
+    ["OS", "Arch Linux x86_64 // Hyprland"],
     ["Host", `${s.location} (UTC +05:45)`],
-    ["Kernel", `NT 10.0 // Comp Sci (${now.kernel})`],
+    ["Kernel", `Linux 6.12 // Comp Sci (${now.kernel})`],
     ["Uptime", uptime(s.createdAt)],
     ["CPU", `${s.repos} Public Repos (x86_64)`],
     ["GPU", `${s.stars} Stars Earned // Overclocked`],
     ["Memory", `${s.followers} Followers / ${s.following} Following`],
-    ["Shell", `pwsh 7.4 (${s.langs.slice(0, 3).map((l) => l[0]).join(" / ")})`],
-    ["Terminal", "Windows Terminal // neon theme"],
+    ["Shell", `zsh 5.9 (${s.langs.slice(0, 3).map((l) => l[0]).join(" / ")})`],
+    ["Terminal", "kitty // Night City"],
     ["Quirk", "Automating stuff out of pure laziness"],
     ["Listening", "Oasis - Don't Look Back in Anger"],
   ];
@@ -202,8 +202,8 @@ function renderTerminal(s) {
   // Independent random-time micro-glitches on specific text chunks (never all at once)
   const textGlitches = [
     { cls: "tg0", x: 340, y: 96, txt: `${s.login}@nightcity`, clsName: "header", col: C.cyan },
-    { cls: "tg1", x: 340, y: 150, txt: "OS: Windows 11 x86_64 // Night City", clsName: "info", col: C.red },
-    { cls: "tg2", x: 340, y: 194, txt: `Kernel: NT 10.0 // Comp Sci (${now.kernel})`, clsName: "info", col: C.cyan },
+    { cls: "tg1", x: 340, y: 150, txt: "OS: Arch Linux x86_64 // Hyprland", clsName: "info", col: C.red },
+    { cls: "tg2", x: 340, y: 194, txt: `Kernel: Linux 6.12 // Comp Sci (${now.kernel})`, clsName: "info", col: C.cyan },
     { cls: "tg3", x: 340, y: 348, txt: "Quirk: Automating stuff out of pure laziness", clsName: "info", col: C.red },
     { cls: "tg4", x: 340, y: 370, txt: "Listening: Oasis - Don't Look Back in Anger", clsName: "info", col: C.yellow },
   ];
@@ -886,7 +886,7 @@ function stripOuterSvg(svgText) {
 }
 
 function renderColLeft() {
-  const W = 540, H = 890;
+  const W = 540, H = 900;
   const gamesInner = stripOuterSvg(renderGames());
   const htopInner = stripOuterSvg(renderHtop());
   const spidey = imgB64("sprite_spidey.gif");
@@ -911,49 +911,49 @@ function renderColLeft() {
       @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
     </style>
   </defs>
-  <!-- Top-left negative space (between terminal.svg and games.svg): Lucy + Pikachu -->
-  <rect class="spark" x="48" y="28" width="3" height="3" fill="${C.cyan}"/>
-  <rect class="spark" x="466" y="34" width="3" height="3" fill="${C.yellow}"/>
+  <!-- Top-left negative space: Lucy + Pikachu staggered -->
+  <rect class="spark" x="48" y="22" width="3" height="3" fill="${C.cyan}"/>
+  <rect class="spark" x="466" y="42" width="3" height="3" fill="${C.yellow}"/>
   <g class="lucy">
-    <image href="${lucy}" x="108" y="-4" width="94" height="94" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${lucy}" x="82" y="-6" width="94" height="94" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g class="pika">
-    <image href="${pikachu}" x="356" y="10" width="66" height="66" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${pikachu}" x="382" y="16" width="66" height="66" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- 6-theme Games Card -->
-  <svg x="0" y="88" width="540" height="345" viewBox="0 0 540 345">
+  <!-- 6-theme Games Card (higher on left) -->
+  <svg x="0" y="76" width="540" height="345" viewBox="0 0 540 345">
 ${gamesInner}
   </svg>
 
-  <!-- Middle negative space: Spider-Man + Gambit -->
+  <!-- Middle negative space: Spider-Man + Gambit staggered -->
   <g class="spidey">
-    <image href="${spidey}" x="48" y="452" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${spidey}" x="38" y="446" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g class="gambit">
-    <image href="${gambit}" x="358" y="456" width="108" height="96" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${gambit}" x="374" y="468" width="108" height="96" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
   <!-- Bottom-left: Capri Netrunner HUD + Rogue in right negative space -->
-  <svg x="12" y="572" width="380" height="310" viewBox="0 0 380 310">
+  <svg x="10" y="576" width="380" height="310" viewBox="0 0 380 310">
 ${htopInner}
   </svg>
   <g class="rogue">
-    <image href="${rogue}" x="418" y="672" width="106" height="106" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${rogue}" x="418" y="712" width="106" height="106" preserveAspectRatio="xMidYMid meet"/>
   </g>
 </svg>
 `;
 }
 
 function renderColRight(s) {
-  const W = 480, H = 890;
+  const W = 480, H = 980;
   const aboutInner = stripOuterSvg(renderAbout(s));
   const loreInner = stripOuterSvg(renderLore(s));
   const gengar = imgB64("sprite_gengar.gif");
   const magneto = imgB64("capcom-marvel.gif");
   const f1 = imgB64("sprite_f1.gif");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gengar, Magneto, F1 Pit Wall, Ferrari F1, and Samurai Lore">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Magneto, Gengar, F1 Pit Wall, Ferrari F1, and Samurai Lore">
   <defs>
     <style>
       .gengar { animation: floatG 2.9s ease-in-out infinite; }
@@ -966,56 +966,31 @@ function renderColRight(s) {
       @keyframes tw2 { 0%, 60% { opacity: 0.15; } 70%, 100% { opacity: 0.95; } }
     </style>
   </defs>
-  <rect class="spark" x="48" y="36" width="3" height="3" fill="${C.purple}"/>
-  <rect class="spark" x="424" y="24" width="3" height="3" fill="${C.cyan}"/>
+  <!-- Deep top-right negative space: Magneto high, Gengar lower-right so right column breaks alignment -->
+  <rect class="spark" x="48" y="42" width="3" height="3" fill="${C.purple}"/>
+  <rect class="spark" x="424" y="132" width="3" height="3" fill="${C.cyan}"/>
   <g class="magneto">
-    <image href="${magneto}" x="76" y="0" width="96" height="84" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${magneto}" x="56" y="18" width="96" height="84" preserveAspectRatio="xMidYMid meet"/>
   </g>
   <g class="gengar">
-    <image href="${gengar}" x="296" y="6" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${gengar}" x="320" y="96" width="76" height="76" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <svg x="30" y="88" width="420" height="385" viewBox="0 0 420 385">
+  <!-- F1 Pit Wall Card pushed way down (y=194 vs games y=76) -->
+  <svg x="30" y="194" width="420" height="385" viewBox="0 0 420 385">
 ${aboutInner}
   </svg>
 
-  <line x1="20" y1="546" x2="${W - 20}" y2="546" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
+  <!-- Middle negative space: Zooming Ferrari F1 car -->
+  <line x1="20" y1="646" x2="${W - 20}" y2="646" stroke="#30363D" stroke-width="1.5" stroke-dasharray="10 6"/>
   <g class="car">
-    <image href="${f1}" x="0" y="488" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${f1}" x="0" y="588" width="150" height="62" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <svg x="0" y="568" width="480" height="310" viewBox="0 0 480 310">
+  <!-- Bottom-right: Samurai Repo & Lore Chronicle pushed down to y=668 -->
+  <svg x="0" y="668" width="480" height="310" viewBox="0 0 480 310">
 ${loreInner}
   </svg>
-</svg>
-`;
-}
-
-// ───────────────────────────── cards/proj_*.svg [Featured Pinned Projects] ─────────────────────────────
-function renderProjectCard(repo, idx) {
-  const W = 282, H = 114;
-  const accents = [C.yellow, C.cyan, C.red];
-  const langCols = { JavaScript: "#F7DF1E", Python: "#3776AB", QML: "#41CD52", HTML: "#E34F26", Misc: C.dim };
-  const acc = accents[idx % accents.length];
-  const lcol = langCols[repo.lang] || C.cyan;
-  const title = trunc(repo.name, 26);
-  const desc = trunc(repo.desc, 38);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pinned project ${esc(repo.name)}">
-  <defs>
-    <linearGradient id="pbg${idx}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#151B26"/>
-    </linearGradient>
-  </defs>
-  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="10" fill="url(#pbg${idx})" stroke="${acc}" stroke-width="1.4" stroke-opacity="0.75"/>
-  <rect x="1.5" y="16" width="3.5" height="24" rx="1.5" fill="${acc}"/>
-  <text x="16" y="26" font-family="${MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="${acc}">PINNED // 0${idx + 1}</text>
-  <text x="${W - 14}" y="26" text-anchor="end" font-family="${MONO}" font-size="11" font-weight="700" fill="#FACC15">★ ${repo.stars}</text>
-  <text x="16" y="50" font-family="${SANS}" font-size="14" font-weight="700" fill="#F8FAFC">${esc(title)}</text>
-  <text x="16" y="72" font-family="${SANS}" font-size="11.5" fill="#9CA3AF">${esc(desc)}</text>
-  <circle cx="21" cy="${H - 18}" r="4" fill="${lcol}"/>
-  <text x="31" y="${H - 14}" font-family="${MONO}" font-size="11" fill="#CBD5E1">${esc(repo.lang)}</text>
-  <text x="${W - 14}" y="${H - 14}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${acc}">open repo ↗</text>
 </svg>
 `;
 }
@@ -1031,9 +1006,6 @@ const out = {
   "cards/lore.svg": renderLore(stats),
   "cards/col_left.svg": renderColLeft(),
   "cards/col_right.svg": renderColRight(stats),
-  "cards/proj_0.svg": renderProjectCard(stats.topRepos[0], 0),
-  "cards/proj_1.svg": renderProjectCard(stats.topRepos[1], 1),
-  "cards/proj_2.svg": renderProjectCard(stats.topRepos[2], 2),
   "cards/footer.svg": renderFooter(stats),
 };
 for (const [file, svg] of Object.entries(out)) writeFileSync(join(ROOT, file), svg, "utf8");
