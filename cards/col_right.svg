@@ -247,7 +247,7 @@
     <path d="M 20 46 Q 140 43 260 46 T 460 45" stroke="#D7372B" stroke-width="1.5" fill="none" opacity="0.75"/>
 
     <g class="l0">
-      <text y="84" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" xml:space="preserve"><tspan x="20" font-family="Georgia,'Times New Roman',serif" font-size="13" fill="#C9A24B" font-weight="700">蔵</tspan><tspan x="38" fill="#C9A24B" font-weight="700">REPO </tspan><tspan x="84" fill="#EDE3D0">relaython             [JavaScript] ★1</tspan></text>
+      <text y="84" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" xml:space="preserve"><tspan x="20" font-family="Georgia,'Times New Roman',serif" font-size="13" fill="#C9A24B" font-weight="700">蔵</tspan><tspan x="38" fill="#C9A24B" font-weight="700">REPO </tspan><tspan x="84" fill="#EDE3D0">relaython             [JavaScript] ★2</tspan></text>
     </g>
     <g class="l1">
       <text y="106" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="11" xml:space="preserve"><tspan x="20" font-family="Georgia,'Times New Roman',serif" font-size="13" fill="#C9A24B" font-weight="700">蔵</tspan><tspan x="38" fill="#C9A24B" font-weight="700">REPO </tspan><tspan x="84" fill="#EDE3D0">techspire-python      [Misc] ★0</tspan></text>

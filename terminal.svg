@@ -136,8 +136,8 @@
     <text x="340" y="194" class="info"><tspan fill="#00F0FF" font-weight="700">Kernel</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Linux 6.12 // Comp Sci (2026.12)</tspan></text>
     <text x="340" y="216" class="info"><tspan fill="#00F0FF" font-weight="700">Uptime</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">5y 221d // coffee-powered</tspan></text>
     <text x="340" y="238" class="info"><tspan fill="#00F0FF" font-weight="700">CPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">26 Public Repos (x86_64)</tspan></text>
-    <text x="340" y="260" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">82 Stars Earned // Overclocked</tspan></text>
-    <text x="340" y="282" class="info"><tspan fill="#00F0FF" font-weight="700">Memory</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">19 Followers / 23 Following</tspan></text>
+    <text x="340" y="260" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">83 Stars Earned // Overclocked</tspan></text>
+    <text x="340" y="282" class="info"><tspan fill="#00F0FF" font-weight="700">Memory</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">20 Followers / 24 Following</tspan></text>
     <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">zsh 5.9 (JavaScript / Python / QML)</tspan></text>
     <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Terminal</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">kitty // Night City</tspan></text>
     <text x="340" y="348" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
@@ -164,5 +164,5 @@
     <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3"/>
   <text x="24" y="476" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan></text>
   <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor"/>
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 16:00 NPT</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 22:53 NPT</text>
 </svg>
