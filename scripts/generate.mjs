@@ -527,8 +527,9 @@ ${iconGrid}
 function renderHtop() {
   const W = 380, H = 310;
   const capriRed = "#FF004C";
+  const capriPurple = "#9333EA";
   const capriGreen = "#1AFF6B";
-  const capriBlue = "#3B82F6";
+  const capriBlue = "#1D7AFC";
 
   const meters = [
     ["UNI", 0.78, 0.97, 2.3, "deadlines"],
@@ -538,11 +539,11 @@ function renderHtop() {
   ];
   const meterSvg = meters
     .map(([name, , , , note], i) => {
-      const y = 72 + i * 20;
-      return `    <text x="20" y="${y}" font-size="11" font-weight="800" fill="${capriGreen}">${name}</text>
-    <rect x="68" y="${y - 9}" width="194" height="9" fill="#160B12" stroke="#3B0D22" stroke-width="0.7"/>
-    <rect class="meter m${i}" x="68" y="${y - 9}" width="194" height="9" fill="url(#capriHeat)"/>
-    <text x="272" y="${y}" font-size="10.5" fill="#F9A8D4">${esc(note)}</text>`;
+      const y = 76 + i * 20;
+      return `    <text x="24" y="${y}" font-size="11" font-weight="800" fill="${capriGreen}">${name}</text>
+    <rect x="72" y="${y - 9}" width="188" height="9" fill="#140710" stroke="#4A0A28" stroke-width="0.8"/>
+    <rect class="meter m${i}" x="72" y="${y - 9}" width="188" height="9" fill="url(#capriHeat)"/>
+    <text x="270" y="${y}" font-size="10.5" fill="#FBCFE8">${esc(note)}</text>`;
     })
     .join("\n");
 
@@ -552,12 +553,12 @@ function renderHtop() {
     ["4242", "D", capriRed, " 8%", "cyberware-overclock", "needs more RAM (and coffee)"],
     ["0451", "R", capriGreen, "99%", "coffee.exe", "critical. do not kill."],
   ];
-  const rowY = (i) => 182 + i * 21;
+  const rowY = (i) => 186 + i * 20;
   const procSvg = procs
-    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="#9D4EDD">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="800">${st}</tspan><tspan x="80" fill="#F8FAFC">${cpu}</tspan><tspan x="120" fill="${capriGreen}">${esc(cmd)}</tspan></text>`)
+    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="24" fill="#A855F7">${pid}</tspan><tspan x="64" fill="${stc}" font-weight="800">${st}</tspan><tspan x="84" fill="#F8FAFC">${cpu}</tspan><tspan x="124" fill="${capriGreen}">${esc(cmd)}</tspan></text>`)
     .join("\n");
   const notes = procs
-    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="20" y="${H - 20}" font-size="11"><tspan fill="${capriRed}" font-weight="800">&gt; ${p[0]}</tspan><tspan fill="#F8FAFC"> ${esc(p[5])}</tspan></text>`)
+    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="24" y="${H - 22}" font-size="11"><tspan fill="${capriRed}" font-weight="800">&gt; ${p[0]}</tspan><tspan fill="#F8FAFC"> ${esc(p[5])}</tspan></text>`)
     .join("\n");
 
   const css = meters
@@ -565,80 +566,98 @@ function renderHtop() {
       @keyframes m${i} { 0% { transform: scaleX(${a}); } 40% { transform: scaleX(${r2((a + b) / 2 + 0.05)}); } 100% { transform: scaleX(${b}); } }`)
     .join("\n");
 
-  // Jagged Capri Edgerunners 2 shard frame
-  const hudPath = `M 16 2 L ${W - 24} 2 L ${W - 2} 24 L ${W - 2} ${H - 16} L ${W - 16} ${H - 2} L 24 ${H - 2} L 2 ${H - 24} L 2 16 Z`;
+  // Chaotic spiky Capri outer border (asymmetrical jagged shards, NOT a plain box)
+  const jaggedOuter = `M 14 10 L 82 6 L 96 13 L 210 7 L 238 14 L 336 6 L 372 16 L 368 78 L 376 96 L 370 218 L 376 254 L 362 302 L 268 296 L 244 304 L 112 298 L 88 305 L 12 296 L 8 230 L 14 206 L 6 94 L 12 68 Z`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Capri Netrunner HUD: currently running">
   <defs>
     <linearGradient id="capriBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#050408"/><stop offset="65%" stop-color="#0D050D"/><stop offset="100%" stop-color="#1A0412"/>
+      <stop offset="0%" stop-color="#050408"/><stop offset="60%" stop-color="#0C040E"/><stop offset="100%" stop-color="#1A0414"/>
     </linearGradient>
     <linearGradient id="capriHeat" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${capriGreen}"/><stop offset="55%" stop-color="${capriBlue}"/><stop offset="100%" stop-color="${capriRed}"/>
     </linearGradient>
-    <pattern id="capriSpeck" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="4" r="0.8" fill="#FFFFFF" opacity="0.28"/>
-      <circle cx="11" cy="12" r="0.6" fill="#FFFFFF" opacity="0.22"/>
-      <circle cx="14" cy="3" r="0.5" fill="${capriGreen}" opacity="0.2"/>
+    <pattern id="capriSpeck" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r="0.85" fill="#FFFFFF" opacity="0.34"/>
+      <circle cx="9" cy="10" r="0.7" fill="#FFFFFF" opacity="0.28"/>
+      <circle cx="12" cy="2" r="0.55" fill="${capriGreen}" opacity="0.22"/>
     </pattern>
-    <clipPath id="capriClip"><path d="${hudPath}"/></clipPath>
+    <clipPath id="capriClip"><path d="${jaggedOuter}"/></clipPath>
     <style>
       text { font-family: ${MONO}; }
 ${css}
       .sel { animation: sel 8s steps(1, end) infinite; }
-      @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(21px); } 50% { transform: translateY(42px); } 75% { transform: translateY(63px); } }
+      @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(20px); } 50% { transform: translateY(40px); } 75% { transform: translateY(60px); } }
       .note { opacity: 0; animation: note 8s linear infinite; }
       @keyframes note { 0% { opacity: 0; } 1% { opacity: 1; } 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
-      .cg1 { opacity: 0; animation: cg1 3.4s steps(1, end) infinite; }
-      .cg2 { opacity: 0; animation: cg2 4.7s steps(1, end) -1.3s infinite; }
-      .shard1 { opacity: 0; animation: sh1 3.9s steps(1, end) infinite; }
-      .shard2 { opacity: 0; animation: sh2 5.3s steps(1, end) -2.1s infinite; }
+      .cg1 { opacity: 0; animation: cg1 3.1s steps(1, end) infinite; }
+      .cg2 { opacity: 0; animation: cg2 4.3s steps(1, end) -1.3s infinite; }
+      .shard1 { opacity: 0; animation: sh1 3.7s steps(1, end) infinite; }
+      .shard2 { opacity: 0; animation: sh2 4.9s steps(1, end) -2.1s infinite; }
       @keyframes cg1 { 0%, 88%, 94%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.9; transform: translate(-4px, -1px); } }
       @keyframes cg2 { 0%, 91%, 96%, 100% { opacity: 0; transform: translate(0, 0); } 92%, 94% { opacity: 0.85; transform: translate(4px, 1px); } }
-      @keyframes sh1 { 0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); } 90%, 92% { opacity: 0.8; transform: translateX(-10px); } }
-      @keyframes sh2 { 0%, 92%, 96%, 100% { opacity: 0; transform: translateX(0); } 93%, 95% { opacity: 0.75; transform: translateX(12px); } }
+      @keyframes sh1 { 0%, 89%, 93%, 100% { opacity: 0; transform: translateX(0); } 90%, 92% { opacity: 0.85; transform: translateX(-10px); } }
+      @keyframes sh2 { 0%, 92%, 96%, 100% { opacity: 0; transform: translateX(0); } 93%, 95% { opacity: 0.8; transform: translateX(12px); } }
     </style>
   </defs>
+
+  <!-- Purple rim shadow spikes behind border -->
+  <path d="${jaggedOuter}" fill="none" stroke="${capriPurple}" stroke-width="3.2" opacity="0.65" transform="translate(2, 2)"/>
+
   <g clip-path="url(#capriClip)">
     <rect width="${W}" height="${H}" fill="url(#capriBg)"/>
-    <!-- Capri jagged crimson-magenta spikes & paint-speckle texture -->
-    <polygon points="0,0 110,0 44,44 0,62" fill="${capriRed}" opacity="0.28"/>
-    <polygon points="${W},${H} ${W - 140},${H} ${W - 55},${H - 42} ${W},${H - 84}" fill="${capriRed}" opacity="0.32"/>
-    <polygon points="${W},0 ${W - 55},0 ${W},48" fill="${capriGreen}" opacity="0.16"/>
+
+    <!-- Chaotic Capri jagged crimson-magenta bursts & purple rim outlines -->
+    <polygon points="0,196 36,162 24,208 68,184 44,232 94,218 58,274 114,264 76,310 0,310" fill="${capriRed}" stroke="${capriPurple}" stroke-width="1.2" opacity="0.32"/>
+    <polygon points="282,0 380,0 380,92 346,62 362,108 320,82 332,36 296,44" fill="${capriRed}" stroke="${capriPurple}" stroke-width="1.2" opacity="0.28"/>
+    <!-- Acid-green jagged lightning streaks (left & bottom-right) -->
+    <polygon points="10,132 24,158 14,162 28,196 12,172 18,166" fill="${capriGreen}" opacity="0.72"/>
+    <polygon points="348,242 366,268 354,272 372,302 350,280 356,274" fill="${capriGreen}" opacity="0.65"/>
     <rect width="${W}" height="${H}" fill="url(#capriSpeck)"/>
 
-    <!-- Capri acid-green visor eye motif (top right) -->
-    <polygon points="${W - 74},16 ${W - 24},16 ${W - 30},34 ${W - 68},34" fill="${capriGreen}"/>
-    <circle cx="${W - 56}" cy="25" r="5" fill="#050408"/>
-    <circle cx="${W - 56}" cy="25" r="2.5" fill="${capriBlue}"/>
-    <circle cx="${W - 38}" cy="25" r="5" fill="#050408"/>
-    <circle cx="${W - 38}" cy="25" r="2.5" fill="${capriBlue}"/>
+    <!-- Exact 2nd-Reference Capri Visor + Eyes (top-right) -->
+    <g transform="translate(274, 14) scale(0.95)">
+      <!-- Slanted neon-green trapezoid visor -->
+      <polygon points="0,2 84,8 80,34 6,36" fill="${capriGreen}"/>
+      <!-- Left eye: jagged black horned shape + green ring + cobalt-blue iris + white pupil -->
+      <path d="M 8,6 L 26,10 L 34,3 L 28,14 L 33,28 L 16,32 L 10,27 L 7,31 L 11,24 L 6,16 Z" fill="#050408"/>
+      <circle cx="20" cy="19" r="8.2" fill="none" stroke="${capriGreen}" stroke-width="1.6"/>
+      <circle cx="20" cy="19" r="6.4" fill="${capriBlue}"/>
+      <circle cx="20" cy="19" r="3.4" fill="#FFFFFF" stroke="#050408" stroke-width="0.9"/>
+      <!-- Right eye: black winking/slashed X-curve -->
+      <path d="M 46,29 Q 60,12 77,22 Q 61,19 46,29 Z" fill="#050408"/>
+      <path d="M 52,11 L 68,29 L 64,29 L 50,13 Z" fill="#050408"/>
+    </g>
 
     <!-- Header with Capri chromatic glitch -->
-    <text x="20" y="30" class="cg1" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriGreen}">NETRUNNER // SYS_MON</text>
-    <text x="20" y="30" class="cg2" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriBlue}">NETRUNNER // SYS_MON</text>
-    <text x="20" y="30" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriRed}">NETRUNNER // <tspan fill="${capriGreen}">SYS_MON</tspan></text>
-    <line x1="16" y1="42" x2="${W - 16}" y2="42" stroke="${capriRed}" stroke-width="1.2" opacity="0.65"/>
+    <text x="24" y="34" class="cg1" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriGreen}">NETRUNNER // SYS_MON</text>
+    <text x="24" y="34" class="cg2" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriBlue}">NETRUNNER // SYS_MON</text>
+    <text x="24" y="34" font-size="12" font-weight="800" letter-spacing="1.5" fill="${capriRed}">NETRUNNER // <tspan fill="${capriGreen}">SYS_MON</tspan></text>
+    <polygon points="22,44 260,42 252,46 22,47" fill="${capriRed}" opacity="0.75"/>
 
 ${meterSvg}
 
-    <rect x="16" y="150" width="${W - 32}" height="18" fill="${capriRed}" opacity="0.22"/>
-    <text y="163" font-size="10.5" font-weight="800" fill="${capriGreen}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="120">PROCESS</tspan></text>
+    <rect x="20" y="154" width="${W - 40}" height="18" fill="${capriRed}" opacity="0.22"/>
+    <text y="167" font-size="10.5" font-weight="800" fill="${capriGreen}" xml:space="preserve"><tspan x="24">PID</tspan><tspan x="64">S</tspan><tspan x="84">CPU</tspan><tspan x="124">PROCESS</tspan></text>
     <g class="sel">
-      <rect x="16" y="${rowY(0) - 14}" width="${W - 32}" height="20" fill="${capriGreen}" opacity="0.14"/>
-      <rect x="16" y="${rowY(0) - 14}" width="3.5" height="20" fill="${capriGreen}"/>
+      <rect x="20" y="${rowY(0) - 14}" width="${W - 40}" height="20" fill="${capriGreen}" opacity="0.14"/>
+      <rect x="20" y="${rowY(0) - 14}" width="3.5" height="20" fill="${capriGreen}"/>
     </g>
 ${procSvg}
-    <line x1="16" y1="${H - 40}" x2="${W - 16}" y2="${H - 40}" stroke="${capriRed}" stroke-dasharray="4 3" opacity="0.55"/>
+    <line x1="20" y1="${H - 42}" x2="${W - 20}" y2="${H - 42}" stroke="${capriRed}" stroke-dasharray="4 3" opacity="0.55"/>
 ${notes}
 
     <!-- Capri jagged glitch shards -->
-    <polygon class="shard1" points="0,118 220,112 204,120 0,124" fill="${capriRed}"/>
-    <polygon class="shard2" points="140,214 380,208 380,216 155,220" fill="${capriGreen}"/>
+    <polygon class="shard1" points="0,122 220,116 204,124 0,128" fill="${capriRed}"/>
+    <polygon class="shard2" points="140,218 380,212 380,220 155,224" fill="${capriGreen}"/>
   </g>
-  <path d="${hudPath}" fill="none" stroke="${capriRed}" stroke-width="1.8"/>
-  <path d="M 10 30 L 10 10 L 30 10" fill="none" stroke="${capriGreen}" stroke-width="2.2"/>
-  <path d="M ${W - 10} ${H - 30} L ${W - 10} ${H - 10} L ${W - 30} ${H - 10}" fill="none" stroke="${capriBlue}" stroke-width="2.2"/>
+
+  <!-- Chaotic spiky Capri outer border + protruding lightning spikes -->
+  <path d="${jaggedOuter}" fill="none" stroke="${capriRed}" stroke-width="2"/>
+  <polygon points="24,8 46,1 38,9" fill="${capriRed}" stroke="${capriPurple}" stroke-width="0.8"/>
+  <polygon points="354,4 378,2 366,14" fill="${capriGreen}"/>
+  <polygon points="4,244 16,258 2,268" fill="${capriRed}" stroke="${capriPurple}" stroke-width="0.8"/>
+  <polygon points="376,274 364,292 378,298" fill="${capriGreen}"/>
 </svg>
 `;
 }
@@ -851,7 +870,7 @@ function stripOuterSvg(svgText) {
 }
 
 function renderColLeft() {
-  const W = 540, H = 820;
+  const W = 540, H = 890;
   const gamesInner = stripOuterSvg(renderGames());
   const htopInner = stripOuterSvg(renderHtop());
   const spidey = imgB64("sprite_spidey.gif");
@@ -860,7 +879,7 @@ function renderColLeft() {
   const rogue = imgB64("9df9d8370ba1bc851b73a7c8ad1b606f.gif");
   const gambit = imgB64("x.gif");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Games rotation, pixel companions, and Capri Netrunner HUD">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lucy, Games rotation, pixel companions, and Capri Netrunner HUD">
   <defs>
     <style>
       .spidey { animation: bobS 2.6s ease-in-out infinite; }
@@ -876,32 +895,35 @@ function renderColLeft() {
       @keyframes tw { 0%, 60% { opacity: 0.2; } 70%, 100% { opacity: 1; } }
     </style>
   </defs>
-  <svg x="0" y="0" width="540" height="345" viewBox="0 0 540 345">
+  <!-- Top-left negative space (between terminal.svg and games.svg): Lucy + Pikachu -->
+  <rect class="spark" x="48" y="28" width="3" height="3" fill="${C.cyan}"/>
+  <rect class="spark" x="466" y="34" width="3" height="3" fill="${C.yellow}"/>
+  <g class="lucy">
+    <image href="${lucy}" x="108" y="-4" width="94" height="94" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g class="pika">
+    <image href="${pikachu}" x="356" y="10" width="66" height="66" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <!-- 6-theme Games Card -->
+  <svg x="0" y="88" width="540" height="345" viewBox="0 0 540 345">
 ${gamesInner}
   </svg>
 
-  <!-- Asymmetric negative space: Spider-Man, Lucy (Edgerunners), Pikachu -->
-  <rect class="spark" x="28" y="388" width="3" height="3" fill="${C.red}"/>
-  <rect class="spark" x="498" y="424" width="3" height="3" fill="${C.yellow}"/>
+  <!-- Middle negative space: Spider-Man + Gambit -->
   <g class="spidey">
-    <image href="${spidey}" x="24" y="362" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${spidey}" x="48" y="452" width="84" height="98" preserveAspectRatio="xMidYMid meet"/>
   </g>
-  <g class="lucy">
-    <image href="${lucy}" x="218" y="354" width="110" height="110" preserveAspectRatio="xMidYMid meet"/>
-  </g>
-  <g class="pika">
-    <image href="${pikachu}" x="424" y="390" width="70" height="70" preserveAspectRatio="xMidYMid meet"/>
+  <g class="gambit">
+    <image href="${gambit}" x="358" y="456" width="108" height="96" preserveAspectRatio="xMidYMid meet"/>
   </g>
 
-  <!-- Bottom-left: Capri Netrunner HUD + Gambit & Rogue in right negative space -->
-  <svg x="12" y="486" width="380" height="310" viewBox="0 0 380 310">
+  <!-- Bottom-left: Capri Netrunner HUD + Rogue in right negative space -->
+  <svg x="12" y="572" width="380" height="310" viewBox="0 0 380 310">
 ${htopInner}
   </svg>
-  <g class="gambit">
-    <image href="${gambit}" x="412" y="514" width="108" height="96" preserveAspectRatio="xMidYMid meet"/>
-  </g>
   <g class="rogue">
-    <image href="${rogue}" x="420" y="654" width="104" height="104" preserveAspectRatio="xMidYMid meet"/>
+    <image href="${rogue}" x="418" y="672" width="106" height="106" preserveAspectRatio="xMidYMid meet"/>
   </g>
 </svg>
 `;
