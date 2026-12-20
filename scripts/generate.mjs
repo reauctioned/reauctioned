@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Generates the animated terminal-style GitHub profile:
- *   terminal.svg      – fastfetch card (Braille ER logo + live GitHub stats)   [neon]
- *   cards/about.svg   – auto-switching tabs: whoami / what_i_do / stack        [clean]
- *   cards/htop.svg    – htop-style "currently running" monitor                 [neon]
- *   cards/games.svg   – auto-switching tabs: now playing                       [frontier western]
- *   cards/lore.svg    – tail -f style log with drifting petals                 [ink & steel / samurai]
- *   cards/footer.svg  – typewriter outro                                       [neon]
+ * Generates the animated GitHub profile SVGs (distinct non-terminal aesthetics):
+ *   terminal.svg      – fastfetch terminal (Braille ER logo + live stats)   [neon terminal]
+ *   cards/games.svg   – RDR2 western ledger w/ embedded game title cards      [frontier western]
+ *   cards/about.svg   – sleek dark-glass bento card (whoami / what i do / stack) [clean bento]
+ *   cards/htop.svg    – chamfered Cyberpunk Netrunner HUD telemetry           [cyberpunk hud]
+ *   cards/lore.svg    – Samurai sumi-e plaque w/ drifting sakura petals       [ink & steel]
+ *   cards/footer.svg  – compact typewriter sign-off                           [neon bar]
  * Zero dependencies (Node 18+). Run: node scripts/generate.mjs
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,48 +20,21 @@ const TOKEN = process.env.GITHUB_TOKEN || "";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const r2 = (n) => Math.round(n * 100) / 100;
 const MONO = `'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace`;
+const SANS = `'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif`;
+const SERIF = `Georgia,'Times New Roman',serif`;
+const SLAB = `Rockwell,'Rockwell Extra Bold','Roboto Slab',Georgia,serif`;
 
-// ───────────────────────────── themes ─────────────────────────────
-const THEMES = {
-  neon: {
-    font: MONO, titleFont: MONO,
-    bg0: "#0B0E14", bg1: "#111622", bar: "#161B22", line: "#30363D", track: "#1C2330",
-    fg: "#E6EDF3", dim: "#8B949E", mute: "#6E7681",
-    accent: "#FCEE09", accent2: "#00F0FF", accent3: "#FF003C", accent4: "#BD00FF", good: "#00FF9C", onAccent: "#0B0E14",
-    border: "gradient", borderColors: ["#FCEE09", "#00F0FF", "#FF003C"], borderWidth: 2,
-    dots: ["#FF5F56", "#FFBD2E", "#27C93F"], scan: true, sweep: true, jitter: true, glow: true,
-  },
-  clean: {
-    font: MONO, titleFont: `'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif`,
-    bg0: "#1C2128", bg1: "#1C2128", bar: "#22272E", line: "#373E47", track: "#2D333B",
-    fg: "#CDD9E5", dim: "#909DAB", mute: "#768390",
-    accent: "#6CB6FF", accent2: "#8DDB8C", accent3: "#F69D50", accent4: "#DCBDFB", good: "#8DDB8C", onAccent: "#1C2128",
-    border: "#444C56", borderWidth: 1,
-    dots: ["#545D68", "#545D68", "#545D68"], scan: false, sweep: false, jitter: false, glow: false,
-  },
-  frontier: {
-    font: `Georgia,'Times New Roman',serif`, titleFont: `Rockwell,'Rockwell Extra Bold','Roboto Slab',Georgia,serif`,
-    bg0: "#EADBB8", bg1: "#D8BF8C", bar: "#C9A86A", line: "#9C7A4C", track: "#CDB283",
-    fg: "#3A2414", dim: "#5E4128", mute: "#7A5C3E",
-    accent: "#8B1E1E", accent2: "#3A2414", accent3: "#A0522D", accent4: "#6B4423", good: "#4E6B2E", onAccent: "#F3E6C8",
-    border: "#3A2414", borderWidth: 2.5, double: true,
-    dots: ["#6B4423", "#6B4423", "#6B4423"], scan: false, sweep: false, jitter: false, glow: false,
-  },
-  ink: {
-    font: MONO, titleFont: `'Yu Mincho','Hiragino Mincho ProN','MS Mincho','Noto Serif JP',Georgia,serif`,
-    bg0: "#120E0D", bg1: "#1D1513", bar: "#1A1311", line: "#3A2C27", track: "#2A1F1C",
-    fg: "#EDE3D0", dim: "#B8A88F", mute: "#8C7B6B",
-    accent: "#D7372B", accent2: "#C9A24B", accent3: "#FF4A3D", accent4: "#EDE3D0", good: "#C9A24B", onAccent: "#EDE3D0",
-    border: "#C9A24B", borderWidth: 1.5, double: true,
-    dots: ["#D7372B", "#C9A24B", "#EDE3D0"], scan: false, sweep: false, jitter: false, glow: true,
-  },
+const C = {
+  yellow: "#FCEE09", cyan: "#00F0FF", red: "#FF003C", green: "#00FF9C",
+  purple: "#BD00FF", orange: "#FF6B00", fg: "#E6EDF3", dim: "#8B949E",
+  mute: "#6E7681", line: "#30363D", bar: "#161B22", bg0: "#0B0E14", bg1: "#111622",
 };
 
 // ───────────────────────────── stats ─────────────────────────────
 const DEFAULTS = {
   name: "Saurav Khatri", login: USER, repos: 26, followers: 19, following: 23, stars: 82,
   location: "Lalitpur, Nepal", createdAt: null,
-  langs: [["JavaScript", 40], ["Python", 30], ["QML", 15], ["HTML", 15]],
+  langs: [["JavaScript", 65], ["Python", 20], ["QML", 5], ["CSS", 5]],
 };
 
 async function gh(path) {
@@ -118,138 +91,16 @@ function nptNow() {
   };
 }
 
-// ───────────────────────────── shared chrome ─────────────────────────────
-function windowSvg({ th, w, h, title, label, css = "", body, defs = "", overlay = "" }) {
-  const border =
-    th.border === "gradient"
-      ? `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="12" fill="none" stroke="url(#border)" stroke-width="${th.borderWidth}"/>`
-      : `<rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="12" fill="none" stroke="${th.border}" stroke-width="${th.borderWidth}"/>` +
-        (th.double ? `\n  <rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="8" fill="none" stroke="${th.border}" stroke-width="0.8" opacity="0.55"/>` : "");
-  const [b0, b1, b2] = th.borderColors || [th.accent, th.accent2, th.accent3];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
-  <defs>
-    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${b0}"/><stop offset="50%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/>
-    </linearGradient>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${th.bg0}"/><stop offset="100%" stop-color="${th.bg1}"/>
-    </linearGradient>
-    <linearGradient id="sweepGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${th.accent2}" stop-opacity="0"/><stop offset="50%" stop-color="${th.accent2}" stop-opacity="0.05"/><stop offset="100%" stop-color="${th.accent2}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00FF9C"/><stop offset="55%" stop-color="#FCEE09"/><stop offset="100%" stop-color="#FF003C"/>
-    </linearGradient>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#FFFFFF" opacity="0.025"/></pattern>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="frame"><rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="12"/></clipPath>
-${defs}
-    <style>
-      text { font-family: ${th.font}; }
-      .title { font-size: 12px; fill: ${th.dim}; font-family: ${th.titleFont}; }
-      .tf { font-family: ${th.titleFont}; }
-      .cursor { animation: blink 1.1s steps(1, end) infinite; }
-      .sweep { animation: sweep 7s linear infinite; }
-      .grow, .meter, .prog, .fillbar { transform-box: fill-box; transform-origin: 0 50%; }
-      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-      @keyframes sweep { 0% { transform: translateY(-140px); } 100% { transform: translateY(${h + 140}px); } }
-${css}
-    </style>
-  </defs>
-  <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="12" fill="url(#bg)"/>
-  <g clip-path="url(#frame)">
-    <rect x="0" y="0" width="${w}" height="36" fill="${th.bar}"/>
-    <line x1="0" y1="36" x2="${w}" y2="36" stroke="${th.line}"/>
-${body}
-${th.scan ? `    <rect width="${w}" height="${h}" fill="url(#scan)"/>` : ""}
-${th.sweep ? `    <rect class="sweep" x="0" y="0" width="${w}" height="110" fill="url(#sweepGrad)"/>` : ""}
-${overlay}
-  </g>
-  <circle cx="22" cy="19" r="6" fill="${th.dots[0]}"/><circle cx="42" cy="19" r="6" fill="${th.dots[1]}"/><circle cx="62" cy="19" r="6" fill="${th.dots[2]}"/>
-  <text x="${w / 2}" y="23" text-anchor="middle" class="title">${esc(title)}</text>
-  ${border}
-</svg>
-`;
+function imgB64(filename) {
+  try {
+    const buf = readFileSync(join(ROOT, "assets", filename));
+    return `data:image/jpeg;base64,${buf.toString("base64")}`;
+  } catch {
+    return "";
+  }
 }
 
-const shortPrompt = (th, x, y, cmd, host = "nightcity") =>
-  `<text x="${x}" y="${y}" font-size="12.5"><tspan fill="${th.accent}" font-weight="700">${esc(host)}</tspan><tspan fill="${th.accent2}" font-weight="700"> ~</tspan><tspan fill="${th.mute}"> $ </tspan><tspan fill="${th.fg}">${esc(cmd)}</tspan></text>`;
-
-const kv = (th, x, y, k, v, pad = 8) =>
-  `<text x="${x}" y="${y}" font-size="12" xml:space="preserve"><tspan fill="${th.accent2}" font-weight="700">${esc(k.padEnd(pad))}</tspan><tspan fill="${th.mute}">: </tspan><tspan fill="${th.fg}">${esc(v)}</tspan></text>`;
-
-function statusBar(th, w, h, left, right, rightPad = 14) {
-  const y = h - 28;
-  const lw = left.length * 7 + 18;
-  return `    <rect x="0" y="${y}" width="${w}" height="28" fill="${th.bar}"/>
-    <line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="${th.line}"/>
-    <rect x="12" y="${y + 6}" width="${lw}" height="16" rx="2" fill="${th.accent}"/>
-    <text x="${12 + lw / 2}" y="${y + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="${th.onAccent}">${esc(left)}</text>
-    <text x="${w - rightPad}" y="${y + 18}" text-anchor="end" font-size="11" fill="${th.dim}">${esc(right)}</text>`;
-}
-
-/** Auto-cycling tab set. Returns svg for tab bar + progress, css and per-panel delays. */
-function tabSet({ th, x, y, w, names, slot = 4, cw = 7.2, tabFont = "" }) {
-  const n = names.length;
-  const T = n * slot;
-  const end = r2(100 / n);
-  const delays = names.map((_, i) => (i === 0 ? 0 : -(T - i * slot)));
-  const rx = th === THEMES.clean ? 11 : 3;
-  let cx = x;
-  let svg = "";
-  names.forEach((nm, i) => {
-    const tw = nm.length * cw + 22;
-    svg += `    <rect x="${cx}" y="${y}" width="${tw}" height="22" rx="${rx}" fill="${th.bar}" stroke="${th.line}"/>
-    <text x="${cx + tw / 2}" y="${y + 15}" text-anchor="middle" font-size="12" fill="${th.dim}" ${tabFont}>${esc(nm)}</text>
-    <g class="tabon" style="animation-delay:${delays[i]}s">
-      <rect x="${cx}" y="${y}" width="${tw}" height="22" rx="${rx}" fill="${th.accent}"/>
-      <text x="${cx + tw / 2}" y="${y + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="${th.onAccent}" ${tabFont}>${esc(nm)}</text>
-    </g>
-`;
-    cx += tw + 6;
-  });
-  svg += `    <rect x="${x}" y="${y + 28}" width="${w}" height="2" fill="${th.line}"/>
-    <rect class="prog" x="${x}" y="${y + 28}" width="${w}" height="2" fill="${th.accent2}"/>
-`;
-  const panelKf = th.jitter
-    ? `0% { opacity: 0; transform: translateX(-8px); }
-        1.2% { opacity: 1; transform: translateX(5px); }
-        2.4% { transform: translateX(-3px); }
-        3.4% { transform: translateX(0); }`
-    : `0% { opacity: 0; transform: translateY(5px); }
-        3% { opacity: 1; transform: translateY(0); }`;
-  const css = `
-      .tabon, .panel, .grow { animation-duration: ${T}s; animation-iteration-count: infinite; }
-      .tabon { opacity: 0; animation-name: tabon; animation-timing-function: linear; }
-      .panel { opacity: 0; animation-name: panel; animation-timing-function: linear; }
-      .grow { animation-name: grow; animation-timing-function: ease-out; }
-      .fillbar { animation: fillbar ${T}s linear infinite; }
-      .prog { animation: prog ${slot}s linear infinite; }
-      .slice { opacity: 0; animation: slice ${slot}s steps(1, end) infinite; }
-      @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
-      @keyframes panel {
-        ${panelKf}
-        ${r2(end - 1)}% { opacity: 1; transform: translate(0, 0); }
-        ${end}%, 100% { opacity: 0; }
-      }
-      @keyframes grow { 0% { transform: scaleX(0); } ${r2(end * 0.25)}%, 100% { transform: scaleX(1); } }
-      @keyframes fillbar { 0% { transform: scaleX(0.02); } ${r2(end - 1)}% { transform: scaleX(1); } ${end}%, 100% { transform: scaleX(0.02); } }
-      @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
-      @keyframes slice {
-        0% { opacity: 0.85; transform: translateX(-14px); }
-        1.5% { opacity: 0.6; transform: translateX(10px); }
-        3% { opacity: 0.8; transform: translateX(-4px); }
-        4.5%, 100% { opacity: 0; transform: translateX(0); }
-      }`;
-  return { svg, css, delays };
-}
-
-const glitchSlices = (w, ys) =>
-  ys.map(([y, hh, col]) => `    <rect class="slice" x="0" y="${y}" width="${w}" height="${hh}" fill="${col}"/>`).join("\n");
-
-// ───────────────────────────── terminal.svg (fastfetch) [neon] ─────────────────────────────
+// ───────────────────────────── terminal.svg (fastfetch) ─────────────────────────────
 const ER_LOGO = [
   "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
   "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
@@ -293,7 +144,6 @@ const scramble = (line, seed) => {
 };
 
 function renderTerminal(s) {
-  const th = THEMES.neon;
   const W = 880, H = 500;
   const now = nptNow();
   const logo = (cls, colorFn, lineFn) =>
@@ -314,248 +164,360 @@ function renderTerminal(s) {
     ["Playing", "Marvel Rivals / Cyberpunk 2077 / Deadlock"],
   ];
   const info = rows
-    .map(([k, v], i) => `    <text x="340" y="${128 + i * 22}" class="info"><tspan fill="${th.accent2}" font-weight="700">${esc(k)}</tspan><tspan fill="${th.mute}">: </tspan><tspan fill="${th.fg}">${esc(v)}</tspan></text>`)
+    .map(([k, v], i) => `    <text x="340" y="${128 + i * 22}" class="info"><tspan fill="${C.cyan}" font-weight="700">${esc(k)}</tspan><tspan fill="${C.mute}">: </tspan><tspan fill="${C.fg}">${esc(v)}</tspan></text>`)
     .join("\n");
-  const swatches = [th.bg0, th.accent3, th.good, th.accent, th.accent2, th.accent4, "#FF6B00", th.fg]
+  const swatches = [C.bg0, C.red, C.green, C.yellow, C.cyan, C.purple, C.orange, C.fg]
     .map((c, i) => `    <rect x="${340 + i * 28}" y="402" width="24" height="14" rx="2" fill="${c}"/>`)
     .join("\n");
+  const promptLine = (y, cmd = "") =>
+    `  <text x="24" y="${y}" class="prompt"><tspan fill="${C.yellow}" font-weight="700">${esc(s.login)}</tspan><tspan fill="${C.mute}">@</tspan><tspan fill="${C.cyan}" font-weight="700">nightcity</tspan><tspan fill="${C.mute}">:~$</tspan>${cmd ? ` <tspan fill="${C.fg}">${esc(cmd)}</tspan>` : ""}</text>`;
 
-  const css = `
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.login)} fastfetch terminal">
+  <defs>
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${C.yellow}"/><stop offset="50%" stop-color="${C.cyan}"/><stop offset="100%" stop-color="${C.red}"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${C.bg0}"/><stop offset="100%" stop-color="${C.bg1}"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      text { font-family: ${MONO}; }
+      .title { font-size: 12px; fill: ${C.dim}; }
       .prompt { font-size: 13.5px; }
       .ascii { font-size: 13px; font-weight: 700; }
       .header { font-size: 15px; font-weight: 700; }
       .info { font-size: 13px; }
-      .meta { font-size: 11px; fill: ${th.mute}; }
+      .meta { font-size: 11px; fill: ${C.mute}; }
+      .cursor { animation: blink 1.1s steps(1, end) infinite; }
       .logo-main { animation: mainFlicker 3.6s steps(1, end) infinite; }
       .logo-a { opacity: 0; animation: scrA 3.6s steps(1, end) infinite; }
       .logo-b { opacity: 0; animation: scrB 3.6s steps(1, end) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes mainFlicker { 0%, 84%, 92%, 100% { opacity: 1; } 85%, 91% { opacity: 0.25; } }
       @keyframes scrA { 0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); } 85%, 87% { opacity: 0.9; transform: translate(-3px, 0); } }
-      @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }`;
-
-  const promptLine = (y, cmd = "") =>
-    `  <text x="24" y="${y}" class="prompt"><tspan fill="${th.accent}" font-weight="700">${esc(s.login)}</tspan><tspan fill="${th.mute}">@</tspan><tspan fill="${th.accent2}" font-weight="700">nightcity</tspan><tspan fill="${th.mute}">:~$</tspan>${cmd ? ` <tspan fill="${th.fg}">${esc(cmd)}</tspan>` : ""}</text>`;
-
-  const body = `${promptLine(64, "fastfetch --logo edgerunners")}
-${logo("logo-a", () => th.accent2, (l, i) => scramble(l, 100 + i))}
-${logo("logo-b", () => th.accent3, (l, i) => scramble(l, 200 + i))}
+      @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
+  <path d="M2 14 Q2 2 14 2 L${W - 14} 2 Q${W - 2} 2 ${W - 2} 14 L${W - 2} 36 L2 36 Z" fill="${C.bar}"/>
+  <line x1="2" y1="36" x2="${W - 2}" y2="36" stroke="${C.line}"/>
+  <circle cx="22" cy="19" r="6" fill="#FF5F56"/><circle cx="42" cy="19" r="6" fill="#FFBD2E"/><circle cx="62" cy="19" r="6" fill="#27C93F"/>
+  <text x="${W / 2}" y="23" text-anchor="middle" class="title">${esc(s.login)}@nightcity: ~ — fastfetch</text>
+${promptLine(64, "fastfetch --logo edgerunners")}
+${logo("logo-a", () => C.cyan, (l, i) => scramble(l, 100 + i))}
+${logo("logo-b", () => C.red, (l, i) => scramble(l, 200 + i))}
   <g filter="url(#glow)">
-${logo("logo-main", (i) => (i < 13 ? th.accent : th.accent2), (l) => l)}
+${logo("logo-main", (i) => (i < 13 ? C.yellow : C.cyan), (l) => l)}
   </g>
-  <text x="340" y="96" class="header"><tspan fill="${th.accent}">${esc(s.login)}</tspan><tspan fill="${th.mute}">@</tspan><tspan fill="${th.accent3}">nightcity</tspan></text>
-  <text x="340" y="110" class="info" fill="${th.line}">─────────────────────────────</text>
+  <text x="340" y="96" class="header"><tspan fill="${C.yellow}">${esc(s.login)}</tspan><tspan fill="${C.mute}">@</tspan><tspan fill="${C.red}">nightcity</tspan></text>
+  <text x="340" y="110" class="info" fill="${C.line}">─────────────────────────────</text>
 ${info}
 ${swatches}
 ${promptLine(476)}
-  <rect x="228" y="463" width="9" height="16" fill="${th.accent}" class="cursor"/>
-  <text x="856" y="476" text-anchor="end" class="meta">sync: ${esc(now.stamp)}</text>`;
-
-  return windowSvg({ th, w: W, h: H, title: `${s.login}@nightcity: ~ — fastfetch`, label: `${s.login} fastfetch terminal`, css, body });
+  <rect x="228" y="463" width="9" height="16" fill="${C.yellow}" class="cursor"/>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: ${esc(now.stamp)}</text>
+</svg>
+`;
 }
 
-// ───────────────────────────── cards/about.svg [clean] ─────────────────────────────
-function renderAbout(s) {
-  const th = THEMES.clean;
-  const W = 440, H = 300;
-  const t = tabSet({ th, x: 16, y: 48, w: W - 32, names: ["whoami", "what_i_do", "stack"] });
-  const [d0, d1, d2] = t.delays;
-  const barCols = [th.accent, th.accent2, th.accent3, th.accent4];
-
-  const stackRows = s.langs
-    .map(([lang, pct], i) => {
-      const y = 130 + i * 24;
-      return `      <text x="20" y="${y}" font-size="12" fill="${th.fg}">${esc(lang)}</text>
-      <rect x="128" y="${y - 8}" width="230" height="7" rx="3.5" fill="${th.track}"/>
-      <rect class="grow" style="animation-delay:${d2}s" x="128" y="${y - 8}" width="${r2((230 * pct) / 100)}" height="7" rx="3.5" fill="${barCols[i % 4]}"/>
-      <text x="368" y="${y}" font-size="12" fill="${th.dim}">${pct}%</text>`;
-    })
-    .join("\n");
-
-  const body = `${t.svg}
-    <g class="panel" style="animation-delay:${d0}s">
-      <text x="20" y="106" class="tf" font-size="20" font-weight="600" fill="${th.fg}">${esc(s.name)}</text>
-      <text x="20" y="126" class="tf" font-size="12.5" fill="${th.accent}">@${esc(s.login)} · ${esc(s.location)}</text>
-      <line x1="20" y1="140" x2="${W - 20}" y2="140" stroke="${th.line}"/>
-      ${kv(th, 20, 162, "role", "uni student / tinkerer", 6)}
-      ${kv(th, 20, 184, "motto", "build it. break it. fix it.", 6)}
-      ${kv(th, 20, 206, "quirk", "automates stuff out of laziness", 6)}
-      <text x="20" y="240" class="tf" font-size="12" font-style="italic" fill="${th.mute}">welcome to my little corner of github.</text>
-    </g>
-    <g class="panel" style="animation-delay:${d1}s">
-      <text x="20" y="104" class="tf" font-size="13" font-weight="600" fill="${th.dim}">WHAT I DO</text>
-${[
-  "build random projects I think are cool",
-  "automate boring / repetitive stuff",
-  "web dev, UI/UX & full-stack experiments",
-  "build things that didn't need to exist",
-]
-  .map((txt, i) => `      <circle cx="26" cy="${126 + i * 26}" r="3" fill="${barCols[i]}"/>
-      <text x="38" y="${130 + i * 26}" font-size="12.5" class="tf" fill="${th.fg}">${esc(txt)}</text>`)
-  .join("\n")}
-      <text x="20" y="240" class="tf" font-size="12" font-style="italic" fill="${th.mute}">mostly for fun. occasionally useful.</text>
-    </g>
-    <g class="panel" style="animation-delay:${d2}s">
-      <text x="20" y="104" class="tf" font-size="13" font-weight="600" fill="${th.dim}">STACK · BY REPO USAGE</text>
-${stackRows}
-      <text x="20" y="240" font-size="12"><tspan fill="${th.accent2}" font-weight="700">tools</tspan><tspan fill="${th.mute}">: </tspan><tspan fill="${th.fg}">VS Code · Git · Windows Terminal</tspan></text>
-    </g>
-${statusBar(th, W, H, "about", "auto-switching tabs")}`;
-
-  return windowSvg({ th, w: W, h: H, title: "about — readme", label: "About me: whoami, what I do, stack", css: t.css, body });
-}
-
-// ───────────────────────────── cards/htop.svg [neon] ─────────────────────────────
-function renderHtop() {
-  const th = THEMES.neon;
-  const W = 440, H = 300;
-  const meters = [
-    ["uni", 0.78, 0.97, 2.3, "deadlines"],
-    ["code", 0.35, 0.82, 1.7, "side quests"],
-    ["games", 0.5, 0.9, 2.9, "one more match"],
-    ["sleep", 0.04, 0.2, 3.7, "critical"],
-  ];
-  const meterSvg = meters
-    .map(([name, , , , note], i) => {
-      const y = 60 + i * 18;
-      return `    <text x="18" y="${y}" font-size="11.5" font-weight="700" fill="${th.accent2}">${name}</text>
-    <text x="66" y="${y}" font-size="11.5" fill="${th.fg}">[</text>
-    <rect x="76" y="${y - 9}" width="210" height="10" fill="${th.track}"/>
-    <rect class="meter m${i}" x="76" y="${y - 9}" width="210" height="10" fill="url(#heat)"/>
-    <text x="290" y="${y}" font-size="11.5" fill="${th.fg}">]</text>
-    <text x="304" y="${y}" font-size="11" fill="${th.dim}">${esc(note)}</text>`;
-    })
-    .join("\n");
-
-  const procs = [
-    ["1337", "R", th.good, "97.3", "uni-assignments.service", "surviving semester deadlines"],
-    ["2077", "S", th.accent, "42.0", "side-quests.daemon", "got some plans cooking"],
-    ["4242", "D", th.accent3, " 8.1", "cyberware-overclock", "needs more RAM (and coffee)"],
-    ["0451", "R", th.good, "99.9", "coffee.exe", "critical dependency. do not kill."],
-  ];
-  const rowY = (i) => 182 + i * 20;
-  const procSvg = procs
-    .map(([pid, st, stc, cpu, cmd]) => pid && `    <text y="${0}" font-size="11.5" xml:space="preserve"><tspan x="18" fill="${th.dim}">${pid}</tspan><tspan x="62" fill="${th.fg}">saurav</tspan><tspan x="124" fill="${stc}" font-weight="700">${st}</tspan><tspan x="150" fill="${th.fg}">${cpu}</tspan><tspan x="200" fill="${th.accent2}">${esc(cmd)}</tspan></text>`)
-    .map((txt, i) => txt.replace('y="0"', `y="${rowY(i)}"`))
-    .join("\n");
-  const notes = procs
-    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="18" y="${rowY(4) + 2}" font-size="11.5"><tspan fill="${th.accent}" font-weight="700">&gt; ${p[0]}</tspan><tspan fill="${th.fg}"> ${esc(p[5])}</tspan></text>`)
-    .join("\n");
-
-  const fkeys = [["F1", "Help"], ["F2", "Setup"], ["F3", "Search"], ["F5", "Tree"], ["F9", "Kill"], ["F10", "Quit"]];
-  const fy = H - 28;
-  const fkeySvg = fkeys
-    .map(([k, l], i) => {
-      const x = 10 + i * 71;
-      return `    <text x="${x}" y="${fy + 18}" font-size="11" font-weight="700" fill="${th.fg}">${k}</text>
-    <rect x="${x + 22}" y="${fy + 6}" width="44" height="16" fill="${th.accent2}"/>
-    <text x="${x + 44}" y="${fy + 18}" text-anchor="middle" font-size="11" fill="${th.bg0}">${l}</text>`;
-    })
-    .join("\n");
-
-  const css = `
-${meters.map(([, a, b, d], i) => `      .m${i} { animation: m${i} ${d}s ease-in-out infinite alternate; }
-      @keyframes m${i} { 0% { transform: scaleX(${a}); } 35% { transform: scaleX(${r2((a + b) / 2 + 0.05)}); } 60% { transform: scaleX(${r2(a + 0.05)}); } 100% { transform: scaleX(${b}); } }`).join("\n")}
-      .sel { animation: sel 8s steps(1, end) infinite; }
-      @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(20px); } 50% { transform: translateY(40px); } 75% { transform: translateY(60px); } }
-      .note { opacity: 0; animation: note 8s linear infinite; }
-      @keyframes note { 0% { opacity: 0; } 1% { opacity: 1; } 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
-      .load { animation: load 1.3s steps(1, end) infinite; }
-      @keyframes load { 0%, 100% { fill: ${th.good}; } 50% { fill: ${th.accent}; } }`;
-
-  const body = `${meterSvg}
-    <text x="18" y="146" font-size="11.5"><tspan fill="${th.accent2}" font-weight="700">Tasks</tspan><tspan fill="${th.fg}">: 4, </tspan><tspan class="load" font-weight="700">2 running</tspan><tspan fill="${th.accent2}" font-weight="700">   Load</tspan><tspan fill="${th.fg}">: 20.77 13.37 4.20</tspan></text>
-    <rect x="0" y="154" width="${W}" height="18" fill="${th.good}"/>
-    <text y="167" font-size="11.5" font-weight="700" fill="${th.bg0}" xml:space="preserve"><tspan x="18">PID</tspan><tspan x="62">USER</tspan><tspan x="124">S</tspan><tspan x="150">CPU%</tspan><tspan x="200">COMMAND</tspan></text>
-    <g class="sel">
-      <rect x="0" y="${rowY(0) - 14}" width="${W}" height="19" fill="${th.accent}" opacity="0.16"/>
-      <rect x="0" y="${rowY(0) - 14}" width="4" height="19" fill="${th.accent}"/>
-    </g>
-${procSvg}
-    <line x1="14" y1="${rowY(4) - 14}" x2="${W - 14}" y2="${rowY(4) - 14}" stroke="${th.line}" stroke-dasharray="3 3"/>
-${notes}
-    <rect x="0" y="${fy}" width="${W}" height="28" fill="${th.bar}"/>
-    <line x1="0" y1="${fy}" x2="${W}" y2="${fy}" stroke="${th.line}"/>
-${fkeySvg}`;
-
-  return windowSvg({ th, w: W, h: H, title: "htop — nightcity", label: "htop: what I'm currently running", css, body });
-}
-
-// ───────────────────────────── cards/games.svg [frontier western] ─────────────────────────────
+// ───────────────────────────── cards/games.svg [RDR2 Western + Real Title Cards] ─────────────────────────────
 function renderGames() {
-  const th = THEMES.frontier;
-  const W = 440, H = 300;
-  const games = [
-    { tab: "MARVEL RIVALS", genre: "6v6 hero shooter", status: "\"one more match\" (said 3h ago)", bounty: "$3,000 & my sleep schedule" },
-    { tab: "CYBERPUNK 2077", genre: "open-world RPG", status: "chooming around night city", bounty: "500k eddies, dead or chromed" },
-    { tab: "DEADLOCK", genre: "hero shooter x MOBA", status: "farming souls, dodging ults", bounty: "one (1) clean lane" },
-  ];
-  const t = tabSet({ th, x: 16, y: 48, w: W - 32, names: games.map((g) => g.tab), cw: 7.6, tabFont: `class="tf" letter-spacing="0.5"` });
+  const W = 540, H = 340;
+  const slot = 4.5, n = 3, T = n * slot, end = r2(100 / n);
+  const delays = [0, -(T - slot), -(T - 2 * slot)];
 
-  const ornament = (y) => `<g fill="${th.fg}" opacity="0.7">
-        <line x1="60" y1="${y}" x2="190" y2="${y}" stroke="${th.fg}" stroke-width="1"/>
-        <path d="M220 ${y - 5} L225 ${y} L220 ${y + 5} L215 ${y} Z"/>
-        <line x1="250" y1="${y}" x2="380" y2="${y}" stroke="${th.fg}" stroke-width="1"/>
-      </g>`;
+  const games = [
+    {
+      tab: "MARVEL RIVALS", img: imgB64("rivals.jpg"),
+      genre: "6v6 Hero Shooter", seen: "\"one more match\" (3h ago)",
+      bounty: "$3,000 & my sleep schedule", note: "team-up enjoyer // lock-in mode",
+    },
+    {
+      tab: "CYBERPUNK 2077", img: imgB64("cyberpunk.jpg"),
+      genre: "Open-World RPG", seen: "chooming around Night City",
+      bounty: "500k eddies, dead or chromed", note: "preem build // zero eddies left",
+    },
+    {
+      tab: "DEADLOCK", img: imgB64("deadlock.jpg"),
+      genre: "Hero Shooter × MOBA", seen: "farming souls, dodging ults",
+      bounty: "one (1) clean lane", note: "locked in // lane bully",
+    },
+  ];
+
+  // Tab buttons across top
+  let tx = 24;
+  let tabsSvg = "";
+  games.forEach((g, i) => {
+    const tw = g.tab.length * 7.8 + 24;
+    tabsSvg += `    <rect x="${tx}" y="52" width="${tw}" height="24" rx="2" fill="#D2B480" stroke="#5E4128" stroke-width="1"/>
+    <text x="${tx + tw / 2}" y="68" text-anchor="middle" font-family="${SLAB}" font-size="11" font-weight="700" letter-spacing="0.6" fill="#4A301B">${esc(g.tab)}</text>
+    <g class="tabon" style="animation-delay:${delays[i]}s">
+      <rect x="${tx}" y="52" width="${tw}" height="24" rx="2" fill="#8B1E1E" stroke="#3A2414" stroke-width="1"/>
+      <text x="${tx + tw / 2}" y="68" text-anchor="middle" font-family="${SLAB}" font-size="11" font-weight="700" letter-spacing="0.6" fill="#F5E6C8">${esc(g.tab)}</text>
+    </g>\n`;
+    tx += tw + 8;
+  });
 
   const panels = games
     .map((g, i) => {
-      const d = t.delays[i];
+      const d = delays[i];
+      const imgTag = g.img
+        ? `<image href="${g.img}" x="26" y="96" width="228" height="106" preserveAspectRatio="xMidYMid slice"/>`
+        : `<rect x="26" y="96" width="228" height="106" fill="#3A2414"/>`;
       return `    <g class="panel" style="animation-delay:${d}s">
-      <text x="${W / 2}" y="100" text-anchor="middle" class="tf" font-size="11" letter-spacing="4" fill="${th.mute}">★ NOW RIDING WITH ★</text>
-      <text x="${W / 2}" y="134" text-anchor="middle" class="tf" font-size="28" font-weight="900" letter-spacing="2" fill="${th.accent}">${esc(g.tab)}</text>
-      ${ornament(148)}
-      <text x="40" y="172" font-size="13" fill="${th.fg}"><tspan font-weight="700" font-variant="small-caps">Genre</tspan><tspan fill="${th.mute}"> — </tspan><tspan font-style="italic">${esc(g.genre)}</tspan></text>
-      <text x="40" y="194" font-size="13" fill="${th.fg}"><tspan font-weight="700" font-variant="small-caps">Last Seen</tspan><tspan fill="${th.mute}"> — </tspan><tspan font-style="italic">${esc(g.status)}</tspan></text>
-      <text x="40" y="216" font-size="13" fill="${th.fg}"><tspan font-weight="700" font-variant="small-caps">Reward</tspan><tspan fill="${th.mute}"> — </tspan><tspan font-style="italic" fill="${th.accent}">${esc(g.bounty)}</tspan></text>
-      <text x="40" y="244" class="tf" font-size="11" letter-spacing="2" fill="${th.dim}">SESSION</text>
-      <rect x="110" y="235" width="290" height="10" fill="none" stroke="${th.fg}" stroke-width="1"/>
-      <rect class="fillbar" style="animation-delay:${d}s" x="112" y="237" width="286" height="6" fill="${th.accent}"/>
+      <!-- Framed Game Title Card -->
+      <rect x="23" y="93" width="234" height="112" fill="#3A2414"/>
+      ${imgTag}
+      <rect x="26" y="96" width="228" height="106" fill="none" stroke="#8B1E1E" stroke-width="1.5" opacity="0.7"/>
+      <text x="140" y="222" text-anchor="middle" font-family="${SERIF}" font-size="11" font-style="italic" fill="#5E4128">${esc(g.note)}</text>
+
+      <!-- Wanted Ledger Details -->
+      <text x="272" y="108" font-family="${SLAB}" font-size="10.5" letter-spacing="2.5" fill="#7A5C3E">★ WANTED // ACTIVE ★</text>
+      <text x="272" y="132" font-family="${SLAB}" font-size="20" font-weight="900" fill="#8B1E1E">${esc(g.tab)}</text>
+      <line x1="272" y1="142" x2="514" y2="142" stroke="#5E4128" stroke-width="1"/>
+      <text x="272" y="164" font-family="${SERIF}" font-size="12" fill="#3A2414"><tspan font-weight="700">Genre:</tspan> <tspan font-style="italic">${esc(g.genre)}</tspan></text>
+      <text x="272" y="186" font-family="${SERIF}" font-size="12" fill="#3A2414"><tspan font-weight="700">Last Seen:</tspan> <tspan font-style="italic">${esc(g.seen)}</tspan></text>
+      <text x="272" y="208" font-family="${SERIF}" font-size="12" fill="#3A2414"><tspan font-weight="700">Reward:</tspan> <tspan font-style="italic" fill="#8B1E1E">${esc(g.bounty)}</tspan></text>
+
+      <!-- Session Meter -->
+      <text x="26" y="264" font-family="${SLAB}" font-size="10.5" letter-spacing="2" fill="#5E4128">SESSION PROGRESS</text>
+      <rect x="166" y="254" width="346" height="11" fill="none" stroke="#3A2414" stroke-width="1.2"/>
+      <rect class="fillbar" style="animation-delay:${d}s" x="168" y="256" width="342" height="7" fill="#8B1E1E"/>
     </g>`;
     })
     .join("\n");
 
-  const defs = `    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
-      <stop offset="60%" stop-color="#3A2414" stop-opacity="0"/><stop offset="100%" stop-color="#3A2414" stop-opacity="0.38"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Now Playing: Marvel Rivals, Cyberpunk 2077, Deadlock">
+  <defs>
+    <linearGradient id="parch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE0C2"/><stop offset="100%" stop-color="#D4B883"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="72%">
+      <stop offset="58%" stop-color="#3A2414" stop-opacity="0"/><stop offset="100%" stop-color="#3A2414" stop-opacity="0.42"/>
     </radialGradient>
     <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="2" r="0.6" fill="#3A2414" opacity="0.18"/><circle cx="5" cy="5" r="0.5" fill="#3A2414" opacity="0.12"/>
-    </pattern>`;
-
-  const specks = [[70, 90], [380, 120], [150, 230], [300, 200], [410, 250], [40, 210]]
-    .map(([x, y], i) => `    <circle class="speck sp${i % 3}" cx="${x}" cy="${y}" r="${1 + (i % 2)}" fill="#2A180C"/>`)
-    .join("\n");
-
-  const css = `${t.css}
-      .flicker { animation: flicker 0.18s steps(2, end) infinite; }
-      @keyframes flicker { 0% { opacity: 0.0; } 100% { opacity: 0.05; } }
-      .speck { opacity: 0; }
-      .sp0 { animation: speck 1.9s steps(1, end) infinite; }
-      .sp1 { animation: speck 2.7s steps(1, end) infinite; }
-      .sp2 { animation: speck 3.3s steps(1, end) infinite; }
-      @keyframes speck { 0%, 92% { opacity: 0; } 93%, 96% { opacity: 0.7; } 97%, 100% { opacity: 0; } }`;
-
-  const body = `${t.svg}
+      <circle cx="1" cy="2" r="0.6" fill="#3A2414" opacity="0.16"/><circle cx="5" cy="5" r="0.5" fill="#3A2414" opacity="0.12"/>
+    </pattern>
+    <clipPath id="cardClip"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="8"/></clipPath>
+    <style>
+      .tabon, .panel { animation-duration: ${T}s; animation-iteration-count: infinite; animation-timing-function: linear; }
+      .tabon { opacity: 0; animation-name: tabon; }
+      .panel { opacity: 0; animation-name: panel; }
+      .fillbar { transform-box: fill-box; transform-origin: 0 50%; animation: fillbar ${T}s linear infinite; }
+      .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog ${slot}s linear infinite; }
+      @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes panel { 0% { opacity: 0; transform: translateY(4px); } 3% { opacity: 1; transform: translateY(0); } ${r2(end - 1)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes fillbar { 0% { transform: scaleX(0.02); } ${r2(end - 1)}% { transform: scaleX(1); } ${end}%, 100% { transform: scaleX(0.02); } }
+      @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="8" fill="url(#parch)"/>
+  <g clip-path="url(#cardClip)">
+    <!-- Western Header Banner (no terminal chrome) -->
+    <text x="${W / 2}" y="28" text-anchor="middle" font-family="${SLAB}" font-size="13" font-weight="900" letter-spacing="3.5" fill="#3A2414">★  OUTLAW ROTATION // NOW PLAYING  ★</text>
+    <line x1="24" y1="38" x2="${W - 24}" y2="38" stroke="#5E4128" stroke-width="1"/>
+${tabsSvg}
+    <rect x="24" y="82" width="${W - 48}" height="2" fill="#B89763"/>
+    <rect class="prog" x="24" y="82" width="${W - 48}" height="2" fill="#8B1E1E"/>
 ${panels}
-    <rect x="0" y="${H - 28}" width="${W}" height="28" fill="${th.bar}"/>
-    <line x1="0" y1="${H - 28}" x2="${W}" y2="${H - 28}" stroke="${th.line}"/>
-    <text x="${W / 2}" y="${H - 10}" text-anchor="middle" class="tf" font-size="11" letter-spacing="3" fill="${th.fg}">★ EST. NIGHT CITY ★ GG, NO RE ★</text>`;
-
-  const overlay = `    <rect width="${W}" height="${H}" fill="url(#grain)"/>
-    <rect width="${W}" height="${H}" fill="url(#vignette)"/>
-${specks}
-    <rect class="flicker" width="${W}" height="${H}" fill="#2A180C"/>`;
-
-  return windowSvg({ th, w: W, h: H, title: "~/games — now_playing", label: "Now playing: Marvel Rivals, Cyberpunk 2077, Deadlock", css, body, defs, overlay });
+    <!-- Footer Stamp -->
+    <line x1="24" y1="${H - 40}" x2="${W - 24}" y2="${H - 40}" stroke="#5E4128" stroke-width="1"/>
+    <text x="${W / 2}" y="${H - 18}" text-anchor="middle" font-family="${SLAB}" font-size="11" letter-spacing="3" fill="#3A2414">★ EST. NIGHT CITY ★ GG, NO RE ★</text>
+    <rect width="${W}" height="${H}" fill="url(#grain)"/>
+    <rect width="${W}" height="${H}" fill="url(#vig)"/>
+  </g>
+  <!-- Double Inked Frontier Frame + Corner Rivets -->
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="8" fill="none" stroke="#3A2414" stroke-width="2.5"/>
+  <rect x="9" y="9" width="${W - 18}" height="${H - 18}" rx="4" fill="none" stroke="#5E4128" stroke-width="1" opacity="0.7"/>
+  <circle cx="16" cy="16" r="3" fill="#5E4128"/><circle cx="${W - 16}" cy="16" r="3" fill="#5E4128"/>
+  <circle cx="16" cy="${H - 16}" r="3" fill="#5E4128"/><circle cx="${W - 16}" cy="${H - 16}" r="3" fill="#5E4128"/>
+</svg>
+`;
 }
 
-// ───────────────────────────── cards/lore.svg [ink & steel] ─────────────────────────────
+// ───────────────────────────── cards/about.svg [Clean Dark-Glass Bento Card] ─────────────────────────────
+function renderAbout(s) {
+  const W = 330, H = 340;
+  const tabs = ["whoami", "what i do", "stack"];
+  const slot = 4, T = tabs.length * slot, end = r2(100 / tabs.length);
+  const delays = [0, -(T - slot), -(T - 2 * slot)];
+  const cols = ["#6CB6FF", "#8DDB8C", "#F69D50", "#DCBDFB"];
+
+  let tx = 20, tabsSvg = "";
+  tabs.forEach((nm, i) => {
+    const tw = nm.length * 6.8 + 20;
+    tabsSvg += `    <rect x="${tx}" y="22" width="${tw}" height="24" rx="12" fill="#21262D" stroke="#30363D"/>
+    <text x="${tx + tw / 2}" y="38" text-anchor="middle" font-family="${SANS}" font-size="11.5" font-weight="600" fill="#8B949E">${esc(nm)}</text>
+    <g class="tabon" style="animation-delay:${delays[i]}s">
+      <rect x="${tx}" y="22" width="${tw}" height="24" rx="12" fill="#6CB6FF"/>
+      <text x="${tx + tw / 2}" y="38" text-anchor="middle" font-family="${SANS}" font-size="11.5" font-weight="700" fill="#0D1117">${esc(nm)}</text>
+    </g>\n`;
+    tx += tw + 8;
+  });
+
+  const stackRows = s.langs
+    .map(([lang, pct], i) => {
+      const y = 134 + i * 32;
+      return `      <text x="22" y="${y}" font-family="${SANS}" font-size="12" font-weight="600" fill="#E6EDF3">${esc(lang)}</text>
+      <text x="${W - 22}" y="${y}" text-anchor="end" font-family="${MONO}" font-size="11.5" fill="#8B949E">${pct}%</text>
+      <rect x="22" y="${y + 7}" width="${W - 44}" height="6" rx="3" fill="#21262D"/>
+      <rect class="grow" style="animation-delay:${delays[2]}s" x="22" y="${y + 7}" width="${r2(((W - 44) * pct) / 100)}" height="6" rx="3" fill="${cols[i % 4]}"/>`;
+    })
+    .join("\n");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="About Saurav Khatri">
+  <defs>
+    <linearGradient id="cleanBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161B22"/><stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <style>
+      .tabon, .panel, .grow { animation-duration: ${T}s; animation-iteration-count: infinite; }
+      .tabon { opacity: 0; animation-name: tabon; animation-timing-function: linear; }
+      .panel { opacity: 0; animation-name: panel; animation-timing-function: linear; }
+      .grow { transform-box: fill-box; transform-origin: 0 50%; animation-name: grow; animation-timing-function: ease-out; }
+      .prog { transform-box: fill-box; transform-origin: 0 50%; animation: prog ${slot}s linear infinite; }
+      @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes panel { 0% { opacity: 0; transform: translateY(5px); } 3% { opacity: 1; transform: translateY(0); } ${r2(end - 1)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes grow { 0% { transform: scaleX(0); } ${r2(end * 0.25)}%, 100% { transform: scaleX(1); } }
+      @keyframes prog { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    </style>
+  </defs>
+  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="14" fill="url(#cleanBg)" stroke="#30363D" stroke-width="1.5"/>
+${tabsSvg}
+  <rect x="20" y="56" width="${W - 40}" height="1.5" fill="#21262D"/>
+  <rect class="prog" x="20" y="56" width="${W - 40}" height="1.5" fill="#6CB6FF"/>
+
+  <g class="panel" style="animation-delay:${delays[0]}s">
+    <text x="22" y="96" font-family="${SANS}" font-size="22" font-weight="700" fill="#F0F6FC">${esc(s.name)}</text>
+    <text x="22" y="118" font-family="${SANS}" font-size="13" fill="#6CB6FF">@${esc(s.login)} · ${esc(s.location)}</text>
+    <line x1="22" y1="136" x2="${W - 22}" y2="136" stroke="#21262D"/>
+    <text x="22" y="164" font-family="${SANS}" font-size="12.5" fill="#8B949E">Role   <tspan fill="#E6EDF3" font-weight="600">Uni student &amp; tinkerer</tspan></text>
+    <text x="22" y="192" font-family="${SANS}" font-size="12.5" fill="#8B949E">Motto  <tspan fill="#E6EDF3" font-weight="600">Build it. Break it. Fix it.</tspan></text>
+    <text x="22" y="220" font-family="${SANS}" font-size="12.5" fill="#8B949E">Quirk  <tspan fill="#E6EDF3" font-weight="600">Automates out of laziness</tspan></text>
+    <text x="22" y="274" font-family="${SANS}" font-size="12" font-style="italic" fill="#6E7681">Welcome to my little corner of GitHub.</text>
+  </g>
+
+  <g class="panel" style="animation-delay:${delays[1]}s">
+    <text x="22" y="92" font-family="${SANS}" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">WHAT I DO</text>
+${[
+  "Build random cool projects",
+  "Automate boring stuff",
+  "Web dev, UI/UX &amp; full-stack",
+  "Things that didn't need to exist",
+]
+  .map((txt, i) => `    <circle cx="28" cy="${122 + i * 34}" r="3.5" fill="${cols[i]}"/>
+    <text x="42" y="${127 + i * 34}" font-family="${SANS}" font-size="13" fill="#E6EDF3">${txt}</text>`)
+  .join("\n")}
+    <text x="22" y="274" font-family="${SANS}" font-size="12" font-style="italic" fill="#6E7681">Mostly for fun. Occasionally useful.</text>
+  </g>
+
+  <g class="panel" style="animation-delay:${delays[2]}s">
+    <text x="22" y="92" font-family="${SANS}" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#8B949E">TOP LANGUAGES</text>
+${stackRows}
+    <text x="22" y="274" font-family="${SANS}" font-size="12" fill="#8B949E">Tools: <tspan fill="#E6EDF3">VS Code · Git · Windows Terminal</tspan></text>
+  </g>
+
+  <text x="22" y="${H - 18}" font-family="${SANS}" font-size="11" fill="#6E7681">profile.bento</text>
+  <text x="${W - 22}" y="${H - 18}" text-anchor="end" font-family="${SANS}" font-size="11" fill="#6E7681">auto-switching</text>
+</svg>
+`;
+}
+
+// ───────────────────────────── cards/htop.svg [Cyberpunk Netrunner HUD] ─────────────────────────────
+function renderHtop() {
+  const W = 350, H = 310;
+  const meters = [
+    ["UNI", 0.78, 0.97, 2.3, "deadlines"],
+    ["CODE", 0.35, 0.82, 1.7, "side quests"],
+    ["GAME", 0.5, 0.9, 2.9, "1 more match"],
+    ["SLEEP", 0.04, 0.2, 3.7, "critical"],
+  ];
+  const meterSvg = meters
+    .map(([name, , , , note], i) => {
+      const y = 66 + i * 20;
+      return `    <text x="20" y="${y}" font-size="11" font-weight="700" fill="${C.cyan}">${name}</text>
+    <rect x="68" y="${y - 9}" width="174" height="9" fill="#1C2330"/>
+    <rect class="meter m${i}" x="68" y="${y - 9}" width="174" height="9" fill="url(#heat)"/>
+    <text x="250" y="${y}" font-size="10.5" fill="${C.dim}">${esc(note)}</text>`;
+    })
+    .join("\n");
+
+  const procs = [
+    ["1337", "R", C.green, "97%", "uni-assignments.svc", "surviving semester deadlines"],
+    ["2077", "S", C.yellow, "42%", "side-quests.daemon", "got some plans cooking"],
+    ["4242", "D", C.red, " 8%", "cyberware-overclock", "needs more RAM (and coffee)"],
+    ["0451", "R", C.green, "99%", "coffee.exe", "critical. do not kill."],
+  ];
+  const rowY = (i) => 178 + i * 21;
+  const procSvg = procs
+    .map(([pid, st, stc, cpu, cmd], i) => `    <text y="${rowY(i)}" font-size="11" xml:space="preserve"><tspan x="20" fill="${C.dim}">${pid}</tspan><tspan x="60" fill="${stc}" font-weight="700">${st}</tspan><tspan x="80" fill="${C.fg}">${cpu}</tspan><tspan x="118" fill="${C.cyan}">${esc(cmd)}</tspan></text>`)
+    .join("\n");
+  const notes = procs
+    .map((p, i) => `    <text class="note" style="animation-delay:${i === 0 ? 0 : -(8 - i * 2)}s" x="20" y="${H - 22}" font-size="11"><tspan fill="${C.yellow}" font-weight="700">&gt; ${p[0]}</tspan><tspan fill="${C.fg}"> ${esc(p[5])}</tspan></text>`)
+    .join("\n");
+
+  const css = meters
+    .map(([, a, b, d], i) => `      .m${i} { transform-box: fill-box; transform-origin: 0 50%; animation: m${i} ${d}s ease-in-out infinite alternate; }
+      @keyframes m${i} { 0% { transform: scaleX(${a}); } 40% { transform: scaleX(${r2((a + b) / 2 + 0.05)}); } 100% { transform: scaleX(${b}); } }`)
+    .join("\n");
+
+  // Chamfered Netrunner HUD shape (top-right & bottom-left cut corners)
+  const hudPath = `M 14 2 L ${W - 22} 2 L ${W - 2} 22 L ${W - 2} ${H - 14} L ${W - 14} ${H - 2} L 22 ${H - 2} L 2 ${H - 22} L 2 14 Z`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Netrunner HUD: currently running">
+  <defs>
+    <linearGradient id="hudBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090D14"/><stop offset="100%" stop-color="#101826"/>
+    </linearGradient>
+    <linearGradient id="heat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${C.green}"/><stop offset="55%" stop-color="${C.yellow}"/><stop offset="100%" stop-color="${C.red}"/>
+    </linearGradient>
+    <style>
+      text { font-family: ${MONO}; }
+${css}
+      .sel { animation: sel 8s steps(1, end) infinite; }
+      @keyframes sel { 0% { transform: translateY(0); } 25% { transform: translateY(21px); } 50% { transform: translateY(42px); } 75% { transform: translateY(63px); } }
+      .note { opacity: 0; animation: note 8s linear infinite; }
+      @keyframes note { 0% { opacity: 0; } 1% { opacity: 1; } 24.9% { opacity: 1; } 25%, 100% { opacity: 0; } }
+      .pulse { animation: pulse 1.4s steps(1, end) infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    </style>
+  </defs>
+  <path d="${hudPath}" fill="url(#hudBg)" stroke="${C.cyan}" stroke-width="1.6"/>
+  <!-- Corner HUD brackets -->
+  <path d="M 10 28 L 10 10 L 28 10" fill="none" stroke="${C.yellow}" stroke-width="2"/>
+  <path d="M ${W - 10} ${H - 28} L ${W - 10} ${H - 10} L ${W - 28} ${H - 10}" fill="none" stroke="${C.red}" stroke-width="2"/>
+
+  <!-- HUD Header (no terminal traffic lights) -->
+  <text x="20" y="30" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="${C.yellow}">NETRUNNER // SYS_MON</text>
+  <circle class="pulse" cx="${W - 32}" cy="26" r="4" fill="${C.green}"/>
+  <line x1="16" y1="40" x2="${W - 16}" y2="40" stroke="#1E2D3D"/>
+
+${meterSvg}
+
+  <rect x="16" y="146" width="${W - 32}" height="18" fill="${C.cyan}" opacity="0.16"/>
+  <text y="159" font-size="10.5" font-weight="700" fill="${C.cyan}" xml:space="preserve"><tspan x="20">PID</tspan><tspan x="60">S</tspan><tspan x="80">CPU</tspan><tspan x="118">PROCESS</tspan></text>
+  <g class="sel">
+    <rect x="16" y="${rowY(0) - 14}" width="${W - 32}" height="20" fill="${C.yellow}" opacity="0.14"/>
+    <rect x="16" y="${rowY(0) - 14}" width="3" height="20" fill="${C.yellow}"/>
+  </g>
+${procSvg}
+  <line x1="16" y1="${H - 42}" x2="${W - 16}" y2="${H - 42}" stroke="#1E2D3D" stroke-dasharray="3 3"/>
+${notes}
+</svg>
+`;
+}
+
+// ───────────────────────────── cards/lore.svg [Samurai Sumi-e Plaque] ─────────────────────────────
 function renderLore() {
-  const th = THEMES.ink;
-  const W = 440, H = 300, T = 15;
-  const levels = { INFO: [th.accent2, "報"], WARN: [th.accent, "警"], DEBUG: [th.dim, "調"], ERROR: [th.accent3, "斬"] };
+  const W = 510, H = 310, T = 15;
+  const levels = { INFO: ["#C9A24B", "報"], WARN: ["#D7372B", "警"], DEBUG: ["#B8A88F", "調"], ERROR: ["#FF4A3D", "斬"] };
   const lines = [
     ["INFO", "loading edgerunners.aesthetic ... ok"],
-    ["WARN", "still not over edgerunners. never will"],
+    ["WARN", "still not over edgerunners. never will be"],
     ["INFO", "brainrot: action RPGs, indie gems, OSTs"],
     ["DEBUG", "skill_tree.respec() called (4th time)"],
     ["WARN", "side_quest: automating a 5-min task"],
@@ -567,58 +529,73 @@ function renderLore() {
   const appear = lines.map((_, i) => r2(((0.6 + i * 1.35) / T) * 100));
   const svgLines = lines
     .map(([lvl, msg], i) => {
-      const y = 92 + i * 21;
+      const y = 84 + i * 22;
       css += `      .l${i} { opacity: 0; animation: l${i} ${T}s steps(1, end) infinite; }
       @keyframes l${i} { 0% { opacity: 0; } ${appear[i]}% { opacity: 1; } 94% { opacity: 0; } }\n`;
       const [col, kanji] = levels[lvl];
       const ts = `13:37:${String(1 + i * 2).padStart(2, "0")}`;
       return `    <g class="l${i}">
-      <text y="${y}" font-size="10.5" xml:space="preserve"><tspan x="18" fill="${th.mute}">${ts}</tspan><tspan x="76" class="tf" font-size="12" fill="${col}" font-weight="700">${kanji}</tspan><tspan x="92" fill="${col}" font-weight="700">${lvl}</tspan><tspan x="136" fill="${th.fg}">${esc(msg)}</tspan></text>
+      <text y="${y}" font-family="${MONO}" font-size="11.5" xml:space="preserve"><tspan x="22" fill="#8C7B6B">${ts}</tspan><tspan x="84" font-family="${SERIF}" font-size="13" fill="${col}" font-weight="700">${kanji}</tspan><tspan x="102" fill="${col}" font-weight="700">${lvl}</tspan><tspan x="148" fill="#EDE3D0">${esc(msg)}</tspan></text>
     </g>`;
     })
     .join("\n");
   css += `      .walk { animation: walk ${T}s steps(1, end) infinite; }
-      @keyframes walk { 0% { transform: translateY(0); } ${appear.map((p, i) => `${p}% { transform: translateY(${(i + 1) * 21}px); }`).join(" ")} 94% { transform: translateY(0); } }\n`;
+      @keyframes walk { 0% { transform: translateY(0); } ${appear.map((p, i) => `${p}% { transform: translateY(${(i + 1) * 22}px); }`).join(" ")} 94% { transform: translateY(0); } }\n`;
 
-  // drifting petals
-  const petals = [
-    [380, 9, 0], [300, 12, -4], [420, 10, -7], [200, 13, -2], [340, 11, -9], [120, 14, -5],
-  ];
+  const petals = [[440, 9, 0], [340, 12, -4], [480, 10, -7], [220, 13, -2], [380, 11, -9], [130, 14, -5]];
   const petalSvg = petals
-    .map((_, i) => `    <g class="petal pt${i}"><ellipse cx="0" cy="0" rx="4.5" ry="2.6" fill="#E8A0A8" opacity="0.75"/></g>`)
+    .map((_, i) => `    <g class="petal pt${i}"><ellipse cx="0" cy="0" rx="4.5" ry="2.6" fill="#E8A0A8" opacity="0.72"/></g>`)
     .join("\n");
   css += petals
     .map(([x, d, delay], i) => `      .pt${i} { animation: pt${i} ${d}s linear ${delay}s infinite; }
-      @keyframes pt${i} { 0% { transform: translate(${x}px, 30px) rotate(0deg); } 50% { transform: translate(${x - 40}px, ${H / 2}px) rotate(200deg); } 100% { transform: translate(${x - 90}px, ${H + 10}px) rotate(400deg); } }`)
+      @keyframes pt${i} { 0% { transform: translate(${x}px, 16px) rotate(0deg); } 50% { transform: translate(${x - 45}px, ${H / 2}px) rotate(200deg); } 100% { transform: translate(${x - 95}px, ${H + 10}px) rotate(400deg); } }`)
     .join("\n");
-  css += `
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Samurai lore log">
+  <defs>
+    <linearGradient id="inkBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#120E0D"/><stop offset="100%" stop-color="#1D1513"/>
+    </linearGradient>
+    <clipPath id="inkClip"><rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10"/></clipPath>
+    <style>
+      .cursor { animation: blink 1.1s steps(1, end) infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+${css}
       .seal { animation: seal 15s steps(1, end) infinite; }
-      @keyframes seal { 0%, 85% { opacity: 0.35; } 86%, 94% { opacity: 1; } 95%, 100% { opacity: 0.35; } }`;
+      @keyframes seal { 0%, 85% { opacity: 0.4; } 86%, 94% { opacity: 1; } 95%, 100% { opacity: 0.4; } }
+    </style>
+  </defs>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="url(#inkBg)"/>
+  <g clip-path="url(#inkClip)">
+    <!-- Enso brush circle + vertical calligraphy -->
+    <path d="M 442 155 A 68 68 0 1 1 398 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.06"/>
+    <text x="478" y="42" font-family="${SERIF}" font-size="24" fill="#D7372B" opacity="0.26" writing-mode="tb">伝説</text>
 
-  const enso = `    <path d="M 392 150 A 62 62 0 1 1 352 92" fill="none" stroke="${th.fg}" stroke-width="9" stroke-linecap="round" opacity="0.06"/>
-    <text x="414" y="70" class="tf" font-size="22" fill="${th.accent}" opacity="0.22" writing-mode="tb">伝説</text>`;
+    <!-- Header (no terminal chrome) -->
+    <text x="22" y="34" font-family="${SERIF}" font-size="14" font-weight="700" letter-spacing="2" fill="#C9A24B">武士道 // LORE CHRONICLE</text>
+    <text x="${W - 22}" y="34" text-anchor="end" font-family="${MONO}" font-size="11" fill="#8C7B6B">~/games/lore.log</text>
+    <path d="M 22 46 Q 150 43 270 46 T ${W - 22} 45" stroke="#D7372B" stroke-width="1.5" fill="none" opacity="0.75"/>
 
-  const fy = H - 28;
-  const body = `${enso}
-    <text x="18" y="64" font-size="12.5"><tspan class="tf" fill="${th.accent}" font-weight="700">道</tspan><tspan fill="${th.accent2}" font-weight="700"> ~</tspan><tspan fill="${th.mute}"> $ </tspan><tspan fill="${th.fg}">tail -f ~/games/lore.log</tspan></text>
 ${svgLines}
-    <g class="walk"><rect class="cursor" x="18" y="${92 - 10}" width="7" height="12" fill="${th.accent}"/></g>
+    <g class="walk"><rect class="cursor" x="22" y="${84 - 10}" width="7" height="12" fill="#D7372B"/></g>
 ${petalSvg}
-    <rect x="0" y="${fy}" width="${W}" height="28" fill="${th.bar}"/>
-    <path d="M 14 ${fy + 1} Q 120 ${fy - 2} 230 ${fy + 1} T ${W - 14} ${fy}" stroke="${th.accent}" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <text x="16" y="${fy + 18}" font-size="11"><tspan class="tf" fill="${th.accent}" font-weight="700">巻物</tspan><tspan fill="${th.fg}"> lore.log</tspan><tspan fill="${th.mute}">  // following, ctrl+c to escape</tspan></text>
-    <g class="seal">
-      <rect x="${W - 36}" y="${fy + 4}" width="20" height="20" rx="2" fill="${th.accent}"/>
-      <text x="${W - 26}" y="${fy + 19}" text-anchor="middle" class="tf" font-size="14" font-weight="700" fill="${th.onAccent}">侍</text>
-    </g>`;
 
-  return windowSvg({ th, w: W, h: H, title: "lore.log — 伝説", label: "lore.log: Edgerunners, gaming brainrot and side-quest syndrome", css, body });
+    <path d="M 22 ${H - 36} Q 150 ${H - 39} 270 ${H - 36} T ${W - 22} ${H - 37}" stroke="#D7372B" stroke-width="1.2" fill="none" opacity="0.6"/>
+    <text x="22" y="${H - 15}" font-family="${MONO}" font-size="11" fill="#B8A88F"><tspan font-family="${SERIF}" fill="#D7372B" font-weight="700">巻物</tspan>  no matter how chromed up, never forget why you tinker</text>
+    <g class="seal">
+      <rect x="${W - 38}" y="${H - 32}" width="22" height="22" rx="2" fill="#D7372B"/>
+      <text x="${W - 27}" y="${H - 15}" text-anchor="middle" font-family="${SERIF}" font-size="14" font-weight="700" fill="#EDE3D0">侍</text>
+    </g>
+  </g>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="6" fill="none" stroke="#C9A24B" stroke-width="0.8" opacity="0.45"/>
+</svg>
+`;
 }
 
-// ───────────────────────────── cards/footer.svg [neon] ─────────────────────────────
+// ───────────────────────────── cards/footer.svg ─────────────────────────────
 function renderFooter(s) {
-  const th = THEMES.neon;
-  const W = 880, H = 130, CW = 7.8, T = 10;
+  const W = 880, H = 96, CW = 7.8, T = 10;
   const pre = `${s.login}@nightcity:~$ `;
   const cmd = `echo "Thanks for stopping by — feel free to look around."`;
   const total = pre.length + cmd.length;
@@ -633,28 +610,35 @@ function renderFooter(s) {
   const keyTimes = [0, ...times, holdEnd].map((v) => v.toFixed(4)).join(";");
   const curVals = [r2(x0 + pre.length * CW), ...vals.map((v) => r2(x0 + v)), r2(x0 + pre.length * CW)].join(";");
 
-  const css = `
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Thanks for stopping by">
+  <defs>
+    <linearGradient id="fborder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${C.yellow}"/><stop offset="50%" stop-color="${C.cyan}"/><stop offset="100%" stop-color="${C.red}"/>
+    </linearGradient>
+    <style>
+      text { font-family: ${MONO}; }
       .out { opacity: 0; animation: out ${T}s steps(1, end) infinite; }
       .typing { animation: typing ${T}s steps(1, end) infinite; }
       @keyframes out { 0% { opacity: 0; } 47% { opacity: 1; } 95% { opacity: 0; } }
-      @keyframes typing { 0% { opacity: 1; } 47% { opacity: 0; } 95% { opacity: 1; } }`;
-
-  const body = `    <clipPath id="typeClip"><rect x="${x0}" y="46" width="${r2(pre.length * CW)}" height="22">
+      @keyframes typing { 0% { opacity: 1; } 47% { opacity: 0; } 95% { opacity: 1; } }
+    </style>
+    <clipPath id="typeClip"><rect x="${x0}" y="18" width="${r2(pre.length * CW)}" height="22">
       <animate attributeName="width" values="${widthVals}" keyTimes="${keyTimes}" dur="${T}s" calcMode="discrete" repeatCount="indefinite"/>
     </rect></clipPath>
-    <g clip-path="url(#typeClip)">
-      <text x="${x0}" y="62" font-size="13" textLength="${r2(total * CW)}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="${th.accent}" font-weight="700">${esc(s.login)}</tspan><tspan fill="${th.mute}">@</tspan><tspan fill="${th.accent2}" font-weight="700">nightcity</tspan><tspan fill="${th.mute}">:~$ </tspan><tspan fill="${th.fg}">${esc(cmd)}</tspan></text>
-    </g>
-    <g class="typing"><rect x="${r2(x0 + pre.length * CW)}" y="50" width="8" height="15" fill="${th.accent}">
-      <animate attributeName="x" values="${curVals}" keyTimes="${keyTimes}" dur="${T}s" calcMode="discrete" repeatCount="indefinite"/>
-    </rect></g>
-    <g class="out">
-      <text x="${x0}" y="86" font-size="13" fill="${th.accent2}" filter="url(#glow)">Thanks for stopping by — feel free to look around.</text>
-      <text x="${x0}" y="110" font-size="13"><tspan fill="${th.accent}" font-weight="700">${esc(s.login)}</tspan><tspan fill="${th.mute}">@</tspan><tspan fill="${th.accent2}" font-weight="700">nightcity</tspan><tspan fill="${th.mute}">:~$ </tspan><tspan fill="${th.fg}">exit 0</tspan></text>
-    </g>
-    <text x="${W - 24}" y="110" text-anchor="end" font-size="11" fill="${th.mute}">built with terminal energy in night city (lalitpur, np)</text>`;
-
-  return windowSvg({ th, w: W, h: H, title: `${s.login}@nightcity: ~ — logout`, label: "Thanks for stopping by — feel free to look around.", css, body });
+  </defs>
+  <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="10" fill="${C.bg0}" stroke="url(#fborder)" stroke-width="1.5"/>
+  <g clip-path="url(#typeClip)">
+    <text x="${x0}" y="34" font-size="13" textLength="${r2(total * CW)}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="${C.yellow}" font-weight="700">${esc(s.login)}</tspan><tspan fill="${C.mute}">@</tspan><tspan fill="${C.cyan}" font-weight="700">nightcity</tspan><tspan fill="${C.mute}">:~$ </tspan><tspan fill="${C.fg}">${esc(cmd)}</tspan></text>
+  </g>
+  <g class="typing"><rect x="${r2(x0 + pre.length * CW)}" y="22" width="8" height="15" fill="${C.yellow}">
+    <animate attributeName="x" values="${curVals}" keyTimes="${keyTimes}" dur="${T}s" calcMode="discrete" repeatCount="indefinite"/>
+  </rect></g>
+  <g class="out">
+    <text x="${x0}" y="60" font-size="13" fill="${C.cyan}">Thanks for stopping by — feel free to look around.</text>
+  </g>
+  <text x="${W - 24}" y="76" text-anchor="end" font-size="11" fill="${C.mute}">exit 0 · lalitpur, np</text>
+</svg>
+`;
 }
 
 // ───────────────────────────── main ─────────────────────────────
@@ -662,10 +646,10 @@ const stats = await getStats();
 mkdirSync(join(ROOT, "cards"), { recursive: true });
 const out = {
   "terminal.svg": renderTerminal(stats),
+  "cards/games.svg": renderGames(),
   "cards/about.svg": renderAbout(stats),
-  "cards/htop.svg": renderHtop(stats),
-  "cards/games.svg": renderGames(stats),
-  "cards/lore.svg": renderLore(stats),
+  "cards/htop.svg": renderHtop(),
+  "cards/lore.svg": renderLore(),
   "cards/footer.svg": renderFooter(stats),
 };
 for (const [file, svg] of Object.entries(out)) writeFileSync(join(ROOT, file), svg, "utf8");
