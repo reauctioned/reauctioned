@@ -301,10 +301,10 @@ ${promptLine(476)}
 `;
 }
 
-// ───────────────────────────── cards/games.svg [6 Full-Page Themes + Left-to-Right Glitch Wipe] ─────────────────────────────
+// ───────────────────────────── cards/games.svg [6 Full-Page Themes + Jagged Pixelated Glitch Wipe] ─────────────────────────────
 function renderGames() {
   const W = 540, H = 345;
-  const slot = 3.5, n = 6, T = n * slot, end = r2(100 / n);
+  const slot = 4.5, n = 6, T = n * slot, end = r2(100 / n);
   const delays = Array.from({ length: n }, (_, i) => (i === 0 ? 0 : -(T - i * slot)));
 
   const games = [
@@ -358,14 +358,22 @@ function renderGames() {
     },
   ];
 
+  // 5 uneven horizontal bands so the wipe edge is jagged/non-straight
+  const bands = [
+    { cls: "b0", y: 0, h: 72 },
+    { cls: "b1", y: 72, h: 64 },
+    { cls: "b2", y: 136, h: 74 },
+    { cls: "b3", y: 210, h: 66 },
+    { cls: "b4", y: 276, h: 69 },
+  ];
+
   const panels = games
     .map((g, i) => {
       const d = delays[i];
       const imgTag = g.img
         ? `<image href="${g.img}" x="24" y="88" width="232" height="108" preserveAspectRatio="xMidYMid slice"/>`
         : `<rect x="24" y="88" width="232" height="108" fill="${g.bg2}"/>`;
-      return `    <g class="panel" style="animation-delay:${d}s">
-      <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#gbg${i})"/>
+      const content = `      <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#gbg${i})"/>
       ${g.decor}
       <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="none" stroke="${g.border}" stroke-width="2.2"/>
 
@@ -385,9 +393,32 @@ function renderGames() {
       <rect class="fillbar" style="animation-delay:${d}s" x="116" y="271" width="400" height="9" rx="3" fill="${g.accent}"/>
 
       <text x="24" y="${H - 18}" font-family="${g.font}" font-size="11" fill="${g.dim}">now playing · ${i + 1}/${n}</text>
-      <text x="${W - 24}" y="${H - 18}" text-anchor="end" font-family="${g.hFont}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${g.accent}">${esc(g.tab)}</text>
-    </g>`;
+      <text x="${W - 24}" y="${H - 18}" text-anchor="end" font-family="${g.hFont}" font-size="11" font-weight="700" letter-spacing="1.5" fill="${g.accent}">${esc(g.tab)}</text>`;
+
+      // Each panel renders its 5 bands with staggered wipe keyframes so the edge is jagged & pixelated
+      return bands
+        .map(
+          (b, bi) => `    <g class="band ${b.cls}" clip-path="url(#bandClip${bi})" style="animation-delay:${d}s">
+${content}
+    </g>`
+        )
+        .join("\n");
     })
+    .join("\n");
+
+  const bandClips = bands
+    .map((b, bi) => `    <clipPath id="bandClip${bi}"><rect x="0" y="${b.y}" width="${W}" height="${b.h}"/></clipPath>`)
+    .join("\n");
+
+  // Pixelated glitch-block swarm that tears across the card during each switch
+  const pxBlocks = [
+    [18, 48, 22, 10, "#00F0FF", "px1"], [42, 92, 14, 14, "#FF003C", "px2"], [12, 142, 28, 8, "#FCEE09", "px3"],
+    [60, 188, 16, 12, "#00F0FF", "px1"], [24, 240, 20, 10, "#FF003C", "px2"], [80, 290, 24, 8, "#FFFFFF", "px3"],
+    [110, 62, 18, 12, "#FF003C", "px2"], [140, 118, 26, 8, "#00F0FF", "px3"], [96, 208, 16, 16, "#FCEE09", "px1"],
+    [160, 264, 22, 10, "#00F0FF", "px2"], [190, 80, 14, 14, "#FFFFFF", "px3"], [220, 168, 28, 10, "#FF003C", "px1"],
+  ];
+  const pxSvg = pxBlocks
+    .map(([x, y, bw, bh, col, cls]) => `    <rect class="${cls}" x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${col}"/>`)
     .join("\n");
 
   const tabW = 79;
@@ -410,6 +441,7 @@ function renderGames() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Game Rotation: Marvel Rivals, Cyberpunk 2077, Deadlock, RDR2, CS2, Hades II">
   <defs>
 ${grads}
+${bandClips}
     <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#E62429" opacity="0.14"/></pattern>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#FFFFFF" opacity="0.03"/></pattern>
     <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r="0.6" fill="#3A2414" opacity="0.16"/><circle cx="5" cy="5" r="0.5" fill="#3A2414" opacity="0.12"/></pattern>
@@ -417,49 +449,80 @@ ${grads}
     <radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="58%" stop-color="#3A2414" stop-opacity="0"/><stop offset="100%" stop-color="#3A2414" stop-opacity="0.4"/></radialGradient>
     <clipPath id="cardClip"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12"/></clipPath>
     <style>
-      .tabon, .panel { animation-duration: ${T}s; animation-iteration-count: infinite; animation-timing-function: linear; }
+      .tabon, .band { animation-duration: ${T}s; animation-iteration-count: infinite; animation-timing-function: steps(1, end); }
       .tabon { opacity: 0; animation-name: tabon; }
-      .panel { opacity: 0; animation-name: panelWipe; }
+      .b0 { opacity: 0; animation-name: band0; }
+      .b1 { opacity: 0; animation-name: band1; }
+      .b2 { opacity: 0; animation-name: band2; }
+      .b3 { opacity: 0; animation-name: band3; }
+      .b4 { opacity: 0; animation-name: band4; }
       .fillbar { transform-box: fill-box; transform-origin: 0 50%; animation: fillbar ${T}s linear infinite; }
-      .gwave1 { opacity: 0; animation: gw1 ${slot}s steps(1, end) infinite; }
-      .gwave2 { opacity: 0; animation: gw2 ${slot}s steps(1, end) infinite; }
-      .gwave3 { opacity: 0; animation: gw3 ${slot}s steps(1, end) infinite; }
+      .px1 { opacity: 0; animation: pxA ${slot}s steps(1, end) infinite; }
+      .px2 { opacity: 0; animation: pxB ${slot}s steps(1, end) infinite; }
+      .px3 { opacity: 0; animation: pxC ${slot}s steps(1, end) infinite; }
       @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
-      @keyframes panelWipe {
-        0% { opacity: 1; clip-path: inset(0 100% 0 0); transform: translateX(-6px); }
-        1% { opacity: 1; clip-path: inset(0 68% 0 0); transform: translateX(4px); }
-        2% { opacity: 1; clip-path: inset(0 32% 0 0); transform: translateX(-3px); }
-        3.2% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
-        ${r2(end - 0.4)}% { opacity: 1; clip-path: inset(0 0% 0 0); }
-        ${end}%, 100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+      @keyframes band0 {
+        0% { opacity: 1; clip-path: inset(0 78% 0 0); transform: translateX(-8px); }
+        0.9% { opacity: 1; clip-path: inset(0 45% 0 0); transform: translateX(4px); }
+        1.8% { opacity: 1; clip-path: inset(0 15% 0 0); }
+        2.7%, ${r2(end - 0.2)}% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${end}%, 100% { opacity: 0; }
       }
-      @keyframes gw1 {
-        0% { opacity: 0.9; transform: translateX(0); }
-        4% { opacity: 0.85; transform: translateX(170px); }
-        8% { opacity: 0.85; transform: translateX(350px); }
-        12%, 100% { opacity: 0; transform: translateX(${W}px); }
+      @keyframes band1 {
+        0% { opacity: 1; clip-path: inset(0 52% 0 0); transform: translateX(6px); }
+        1.1% { opacity: 1; clip-path: inset(0 20% 0 0); transform: translateX(-5px); }
+        2.2%, ${r2(end - 0.2)}% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${end}%, 100% { opacity: 0; }
       }
-      @keyframes gw2 {
-        0% { opacity: 0.8; transform: translateX(-20px); }
-        5% { opacity: 0.9; transform: translateX(140px); }
-        10% { opacity: 0.8; transform: translateX(390px); }
-        14%, 100% { opacity: 0; transform: translateX(${W}px); }
+      @keyframes band2 {
+        0% { opacity: 1; clip-path: inset(0 88% 0 0); transform: translateX(-10px); }
+        1.2% { opacity: 1; clip-path: inset(0 60% 0 0); transform: translateX(6px); }
+        2.4% { opacity: 1; clip-path: inset(0 24% 0 0); transform: translateX(-3px); }
+        3.5%, ${r2(end - 0.2)}% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${end}%, 100% { opacity: 0; }
       }
-      @keyframes gw3 {
-        0% { opacity: 0.85; transform: translateX(10px); }
-        6% { opacity: 0.85; transform: translateX(210px); }
-        11% { opacity: 0.75; transform: translateX(440px); }
-        15%, 100% { opacity: 0; transform: translateX(${W}px); }
+      @keyframes band3 {
+        0% { opacity: 1; clip-path: inset(0 65% 0 0); transform: translateX(5px); }
+        1.4% { opacity: 1; clip-path: inset(0 30% 0 0); transform: translateX(-6px); }
+        2.8%, ${r2(end - 0.2)}% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${end}%, 100% { opacity: 0; }
+      }
+      @keyframes band4 {
+        0% { opacity: 1; clip-path: inset(0 92% 0 0); }
+        1.6% { opacity: 1; clip-path: inset(0 50% 0 0); transform: translateX(8px); }
+        3.0% { opacity: 1; clip-path: inset(0 12% 0 0); transform: translateX(-4px); }
+        4.0%, ${r2(end - 0.2)}% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${end}%, 100% { opacity: 0; }
+      }
+      @keyframes pxA {
+        0% { opacity: 0.95; transform: translate(0, 0); }
+        3% { opacity: 0.9; transform: translate(140px, -6px); }
+        6% { opacity: 0.85; transform: translate(290px, 4px); }
+        9% { opacity: 0.7; transform: translate(420px, -2px); }
+        12%, 100% { opacity: 0; transform: translate(${W}px, 0); }
+      }
+      @keyframes pxB {
+        0% { opacity: 0.9; transform: translate(30px, 4px); }
+        3.5% { opacity: 0.95; transform: translate(190px, -4px); }
+        7% { opacity: 0.85; transform: translate(340px, 6px); }
+        10.5% { opacity: 0.65; transform: translate(460px, 0); }
+        13%, 100% { opacity: 0; transform: translate(${W}px, 0); }
+      }
+      @keyframes pxC {
+        0% { opacity: 0.85; transform: translate(-10px, -4px); }
+        4% { opacity: 0.9; transform: translate(110px, 6px); }
+        8% { opacity: 0.8; transform: translate(260px, -4px); }
+        11.5% { opacity: 0.7; transform: translate(390px, 2px); }
+        14%, 100% { opacity: 0; transform: translate(${W}px, 0); }
       }
       @keyframes fillbar { 0% { transform: scaleX(0.03); } ${r2(end - 0.8)}% { transform: scaleX(1); } ${end}%, 100% { transform: scaleX(0.03); } }
     </style>
   </defs>
   <g clip-path="url(#cardClip)">
 ${panels}
-    <!-- Left-to-right progressing glitch tear bars on tab switch -->
-    <rect class="gwave1" x="0" y="68" width="90" height="22" fill="#00F0FF"/>
-    <rect class="gwave2" x="0" y="156" width="120" height="14" fill="#FF003C"/>
-    <rect class="gwave3" x="0" y="236" width="80" height="18" fill="#FCEE09"/>
+    <g shape-rendering="crispEdges">
+${pxSvg}
+    </g>
 ${tabsSvg}
   </g>
 </svg>
@@ -778,30 +841,35 @@ function renderLore(s) {
       @keyframes pt${i} { 0% { transform: translate(${x}px, 16px) rotate(0deg); } 50% { transform: translate(${x - 45}px, ${H / 2}px) rotate(200deg); } 100% { transform: translate(${x - 95}px, ${H + 10}px) rotate(400deg); } }`)
     .join("\n");
 
-  // Pixelated Japanese Torii shrine + stone steps + lantern backdrop
-  const shrineRows = [
-    "..KKKKKKKKKKKKKKKKKKKKKK..",
-    ".KRRRRRRRRRRRRRRRRRRRRRRK.",
-    "KRRRRRRRRRRRRRRRRRRRRRRRRK",
-    "...GGGGGGGGGGGGGGGGGGGG...",
-    "....RRRRRRRRRRRRRRRRRR....",
-    ".....RR...GGGGGG...RR.....",
-    ".....RR.....RR.....RR.....",
-    ".....RR.....RR.....RR.....",
-    "..G..RR............RR..G..",
-    ".GYG.RR............RR.GYG.",
-    "..G..RR............RR..G..",
-    "....SSSS..........SSSS....",
-    "...SSSSSS........SSSSSS...",
-    "..SSSSSSSSSSSSSSSSSSSSSS..",
-    ".SSSSSSSSSSSSSSSSSSSSSSSS.",
+  // Monochrome detailed Japanese Pagoda Temple backdrop (single warm gold/parchment hue at varied opacities)
+  const templeRows = [
+    "..............33..............",
+    "..............33..............",
+    ".............3443.............",
+    "............233332............",
+    ".........123344443321.........",
+    "........12333333333321........",
+    "..........2211221122..........",
+    "..........2322332232..........",
+    ".......1233344444433321.......",
+    "......123333333333333321......",
+    "........22112222221122........",
+    "........23221133112232........",
+    ".....12333344444444333321.....",
+    "....1233333333333333333321....",
+    "......221122112211221122......",
+    "......232211223322112232......",
+    "......232211223322112232......",
+    "....1122222222332222222211....",
+    "...112222222222222222222211...",
+    "..11111111111111111111111111..",
   ];
-  const shrinePal = { K: "#3A1814", R: "#D7372B", G: "#C9A24B", Y: "#FCEE09", S: "#5C473C" };
-  let shrinePixels = "";
-  shrineRows.forEach((row, r) => {
+  const templeOp = { "1": "0.08", "2": "0.14", "3": "0.21", "4": "0.28" };
+  let templePixels = "";
+  templeRows.forEach((row, r) => {
     [...row].forEach((ch, c) => {
-      const col = shrinePal[ch];
-      if (col) shrinePixels += `<rect x="${268 + c * 7}" y="${150 + r * 7}" width="7" height="7" fill="${col}"/>`;
+      const op = templeOp[ch];
+      if (op) templePixels += `<rect x="${252 + c * 7}" y="${124 + r * 7}" width="7" height="7" fill="#C9A24B" opacity="${op}"/>`;
     });
   });
 
@@ -821,9 +889,9 @@ ${css}
   </defs>
   <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="url(#inkBg)"/>
   <g clip-path="url(#inkClip)">
-    <!-- Pixelated Japanese Shrine backdrop -->
-    <g shape-rendering="crispEdges" opacity="0.2">
-      ${shrinePixels}
+    <!-- Monochrome Pixelated Japanese Pagoda Temple backdrop -->
+    <g shape-rendering="crispEdges">
+      ${templePixels}
     </g>
     <path d="M 412 155 A 68 68 0 1 1 368 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.05"/>
     <text x="448" y="42" font-family="${SERIF}" font-size="24" fill="#D7372B" opacity="0.26" writing-mode="tb">伝説</text>
