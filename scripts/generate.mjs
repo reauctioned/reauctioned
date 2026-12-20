@@ -301,7 +301,7 @@ ${promptLine(476)}
 `;
 }
 
-// ───────────────────────────── cards/games.svg [6 Full-Page Themes, single bottom bar] ─────────────────────────────
+// ───────────────────────────── cards/games.svg [6 Full-Page Themes + Left-to-Right Glitch Wipe] ─────────────────────────────
 function renderGames() {
   const W = 540, H = 345;
   const slot = 3.5, n = 6, T = n * slot, end = r2(100 / n);
@@ -310,48 +310,48 @@ function renderGames() {
   const games = [
     {
       tab: "RIVALS", title: "MARVEL RIVALS", img: imgB64("rivals.jpg"),
-      kicker: "HERO SHOOTER // 6V6", genre: "Team-Up Action", status: "\"one more match\" (3h ago)",
-      note: "lock-in mode // comic chaos",
+      kicker: "6V6 HERO SHOOTER", genre: "Team-Up Action", status: "\"one more match\" (3h ago)",
+      note: "flexing support so we actually win",
       bg: "#16070B", bg2: "#2C0B15", border: "#E62429", accent: "#FCEE09", fg: "#FFF6EB", dim: "#E8A8AE",
       font: SANS, hFont: SLAB, badgeBg: "#E62429", badgeFg: "#FFFFFF",
       decor: `<rect width="${W}" height="${H}" fill="url(#halftone)"/><polygon points="0,0 130,0 0,90" fill="#E62429" opacity="0.22"/><polygon points="${W},${H} ${W - 150},${H} ${W},${H - 80}" fill="#FCEE09" opacity="0.14"/>`,
     },
     {
       tab: "CYBERPUNK", title: "CYBERPUNK 2077", img: imgB64("cyberpunk.jpg"),
-      kicker: "NIGHT CITY // 2077", genre: "Open-World RPG", status: "chooming around Night City",
-      note: "preem build // zero eddies",
+      kicker: "NIGHT CITY, 2077", genre: "Open-World RPG", status: "roaming Watson at 3am",
+      note: "chromed out, zero eddies left",
       bg: "#090C12", bg2: "#101824", border: "#00F0FF", accent: "#FCEE09", fg: "#E6EDF3", dim: "#7CE8FF",
       font: MONO, hFont: MONO, badgeBg: "#FCEE09", badgeFg: "#090C12",
       decor: `<rect width="${W}" height="${H}" fill="url(#scan)"/><path d="M 12 42 L 12 12 L 42 12" fill="none" stroke="#FCEE09" stroke-width="2.5"/><path d="M ${W - 12} ${H - 42} L ${W - 12} ${H - 12} L ${W - 42} ${H - 12}" fill="none" stroke="#FF003C" stroke-width="2.5"/>`,
     },
     {
       tab: "DEADLOCK", title: "DEADLOCK", img: imgB64("deadlock.jpg"),
-      kicker: "CURSED NYC // OCCULT", genre: "Hero Shooter × MOBA", status: "farming souls, dodging ults",
-      note: "lane bully // mystic ritual",
+      kicker: "CURSED NEW YORK", genre: "Hero Shooter × MOBA", status: "denying every single soul",
+      note: "locked in on yellow lane",
       bg: "#0B1618", bg2: "#122428", border: "#C9A24B", accent: "#68D391", fg: "#E6EFEA", dim: "#9CC5B0",
       font: SERIF, hFont: SLAB, badgeBg: "#68D391", badgeFg: "#0B1618",
       decor: `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="4" fill="none" stroke="#C9A24B" stroke-width="0.9" opacity="0.45"/><circle cx="${W - 48}" cy="112" r="34" fill="none" stroke="#68D391" stroke-width="1" opacity="0.18"/>`,
     },
     {
       tab: "RDR2", title: "RED DEAD II", img: imgB64("rdr2.jpg"),
-      kicker: "★ WANTED // FRONTIER ★", genre: "Western Epic", status: "riding out, robbing trains",
-      note: "$3,000 & my sleep schedule",
+      kicker: "VAN DER LINDE GANG", genre: "Western Epic", status: "fishing instead of doing missions",
+      note: "just one more score, arthur",
       bg: "#EADBB8", bg2: "#D2B480", border: "#3A2414", accent: "#8B1E1E", fg: "#3A2414", dim: "#6B4423",
       font: SERIF, hFont: SLAB, badgeBg: "#8B1E1E", badgeFg: "#F5E6C8",
       decor: `<rect width="${W}" height="${H}" fill="url(#grain)"/><rect width="${W}" height="${H}" fill="url(#vig)"/><rect x="9" y="9" width="${W - 18}" height="${H - 18}" rx="4" fill="none" stroke="#5E4128" stroke-width="1" opacity="0.7"/>`,
     },
     {
       tab: "CS2", title: "COUNTER-STRIKE 2", img: imgB64("cs2.jpg"),
-      kicker: "TACTICAL // SOURCE 2", genre: "5v5 Tactical FPS", status: "rushing B, missing sprays",
-      note: "eco round // 1-tap dreams",
+      kicker: "5V5 COMPETITIVE", genre: "Tactical FPS", status: "rushing B, blaming 64-tick",
+      note: "eco round, deagle &amp; a dream",
       bg: "#11151D", bg2: "#1A2230", border: "#DE9B35", accent: "#DE9B35", fg: "#E8EEF7", dim: "#8DA4C7",
       font: MONO, hFont: SANS, badgeBg: "#DE9B35", badgeFg: "#11151D",
       decor: `<rect width="${W}" height="${H}" fill="url(#tacticalGrid)"/><circle cx="${W - 54}" cy="120" r="28" fill="none" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 88}" y1="120" x2="${W - 20}" y2="120" stroke="#DE9B35" stroke-width="1" opacity="0.22"/><line x1="${W - 54}" y1="86" x2="${W - 54}" y2="154" stroke="#DE9B35" stroke-width="1" opacity="0.22"/>`,
     },
     {
       tab: "HADES II", title: "HADES II", img: imgB64("hades2.jpg"),
-      kicker: "UNDERWORLD // MOONLIT", genre: "Mythic Roguelike", status: "death to chronos (one more run)",
-      note: "moon-blessed // arcana maxed",
+      kicker: "UNDERWORLD · MELINOË", genre: "Mythic Roguelike", status: "death to chronos (one more run)",
+      note: "moon-blessed, arcana maxed",
       bg: "#100A1B", bg2: "#1F1233", border: "#E5B869", accent: "#5CFF9D", fg: "#F3EAFD", dim: "#C4A8E0",
       font: SERIF, hFont: SLAB, badgeBg: "#5CFF9D", badgeFg: "#100A1B",
       decor: `<path d="M ${W - 44} 92 A 26 26 0 1 0 ${W - 26} 134 A 20 20 0 1 1 ${W - 44} 92 Z" fill="#E5B869" opacity="0.22"/><rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="8" fill="none" stroke="#E5B869" stroke-width="0.9" opacity="0.35"/>`,
@@ -374,7 +374,7 @@ function renderGames() {
       <rect x="24" y="88" width="232" height="108" fill="none" stroke="${g.accent}" stroke-width="1.5" opacity="0.85"/>
       <text x="140" y="218" text-anchor="middle" font-family="${g.font}" font-size="11" font-style="italic" fill="${g.dim}">${esc(g.note)}</text>
 
-      <text x="276" y="102" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="2" fill="${g.accent}">${esc(g.kicker)}</text>
+      <text x="276" y="102" font-family="${g.hFont}" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${g.accent}">${esc(g.kicker)}</text>
       <text x="276" y="130" font-family="${g.hFont}" font-size="22" font-weight="900" fill="${g.fg}">${esc(g.title)}</text>
       <line x1="276" y1="142" x2="516" y2="142" stroke="${g.border}" stroke-width="1" opacity="0.55"/>
       <text x="276" y="164" font-family="${g.font}" font-size="12" fill="${g.fg}"><tspan fill="${g.dim}" font-weight="700">Genre:</tspan> ${esc(g.genre)}</text>
@@ -419,15 +419,47 @@ ${grads}
     <style>
       .tabon, .panel { animation-duration: ${T}s; animation-iteration-count: infinite; animation-timing-function: linear; }
       .tabon { opacity: 0; animation-name: tabon; }
-      .panel { opacity: 0; animation-name: panel; }
+      .panel { opacity: 0; animation-name: panelWipe; }
       .fillbar { transform-box: fill-box; transform-origin: 0 50%; animation: fillbar ${T}s linear infinite; }
+      .gwave1 { opacity: 0; animation: gw1 ${slot}s steps(1, end) infinite; }
+      .gwave2 { opacity: 0; animation: gw2 ${slot}s steps(1, end) infinite; }
+      .gwave3 { opacity: 0; animation: gw3 ${slot}s steps(1, end) infinite; }
       @keyframes tabon { 0%, ${r2(end - 0.01)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
-      @keyframes panel { 0% { opacity: 0; } 2.5% { opacity: 1; } ${r2(end - 0.8)}% { opacity: 1; } ${end}%, 100% { opacity: 0; } }
+      @keyframes panelWipe {
+        0% { opacity: 1; clip-path: inset(0 100% 0 0); transform: translateX(-6px); }
+        1% { opacity: 1; clip-path: inset(0 68% 0 0); transform: translateX(4px); }
+        2% { opacity: 1; clip-path: inset(0 32% 0 0); transform: translateX(-3px); }
+        3.2% { opacity: 1; clip-path: inset(0 0% 0 0); transform: translateX(0); }
+        ${r2(end - 0.4)}% { opacity: 1; clip-path: inset(0 0% 0 0); }
+        ${end}%, 100% { opacity: 0; clip-path: inset(0 100% 0 0); }
+      }
+      @keyframes gw1 {
+        0% { opacity: 0.9; transform: translateX(0); }
+        4% { opacity: 0.85; transform: translateX(170px); }
+        8% { opacity: 0.85; transform: translateX(350px); }
+        12%, 100% { opacity: 0; transform: translateX(${W}px); }
+      }
+      @keyframes gw2 {
+        0% { opacity: 0.8; transform: translateX(-20px); }
+        5% { opacity: 0.9; transform: translateX(140px); }
+        10% { opacity: 0.8; transform: translateX(390px); }
+        14%, 100% { opacity: 0; transform: translateX(${W}px); }
+      }
+      @keyframes gw3 {
+        0% { opacity: 0.85; transform: translateX(10px); }
+        6% { opacity: 0.85; transform: translateX(210px); }
+        11% { opacity: 0.75; transform: translateX(440px); }
+        15%, 100% { opacity: 0; transform: translateX(${W}px); }
+      }
       @keyframes fillbar { 0% { transform: scaleX(0.03); } ${r2(end - 0.8)}% { transform: scaleX(1); } ${end}%, 100% { transform: scaleX(0.03); } }
     </style>
   </defs>
   <g clip-path="url(#cardClip)">
 ${panels}
+    <!-- Left-to-right progressing glitch tear bars on tab switch -->
+    <rect class="gwave1" x="0" y="68" width="90" height="22" fill="#00F0FF"/>
+    <rect class="gwave2" x="0" y="156" width="120" height="14" fill="#FF003C"/>
+    <rect class="gwave3" x="0" y="236" width="80" height="18" fill="#FCEE09"/>
 ${tabsSvg}
   </g>
 </svg>
@@ -746,6 +778,33 @@ function renderLore(s) {
       @keyframes pt${i} { 0% { transform: translate(${x}px, 16px) rotate(0deg); } 50% { transform: translate(${x - 45}px, ${H / 2}px) rotate(200deg); } 100% { transform: translate(${x - 95}px, ${H + 10}px) rotate(400deg); } }`)
     .join("\n");
 
+  // Pixelated Japanese Torii shrine + stone steps + lantern backdrop
+  const shrineRows = [
+    "..KKKKKKKKKKKKKKKKKKKKKK..",
+    ".KRRRRRRRRRRRRRRRRRRRRRRK.",
+    "KRRRRRRRRRRRRRRRRRRRRRRRRK",
+    "...GGGGGGGGGGGGGGGGGGGG...",
+    "....RRRRRRRRRRRRRRRRRR....",
+    ".....RR...GGGGGG...RR.....",
+    ".....RR.....RR.....RR.....",
+    ".....RR.....RR.....RR.....",
+    "..G..RR............RR..G..",
+    ".GYG.RR............RR.GYG.",
+    "..G..RR............RR..G..",
+    "....SSSS..........SSSS....",
+    "...SSSSSS........SSSSSS...",
+    "..SSSSSSSSSSSSSSSSSSSSSS..",
+    ".SSSSSSSSSSSSSSSSSSSSSSSS.",
+  ];
+  const shrinePal = { K: "#3A1814", R: "#D7372B", G: "#C9A24B", Y: "#FCEE09", S: "#5C473C" };
+  let shrinePixels = "";
+  shrineRows.forEach((row, r) => {
+    [...row].forEach((ch, c) => {
+      const col = shrinePal[ch];
+      if (col) shrinePixels += `<rect x="${268 + c * 7}" y="${150 + r * 7}" width="7" height="7" fill="${col}"/>`;
+    });
+  });
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Samurai lore and recent repos chronicle">
   <defs>
     <linearGradient id="inkBg" x1="0" y1="0" x2="0" y2="1">
@@ -762,7 +821,11 @@ ${css}
   </defs>
   <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="10" fill="url(#inkBg)"/>
   <g clip-path="url(#inkClip)">
-    <path d="M 412 155 A 68 68 0 1 1 368 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.06"/>
+    <!-- Pixelated Japanese Shrine backdrop -->
+    <g shape-rendering="crispEdges" opacity="0.2">
+      ${shrinePixels}
+    </g>
+    <path d="M 412 155 A 68 68 0 1 1 368 92" fill="none" stroke="#EDE3D0" stroke-width="10" stroke-linecap="round" opacity="0.05"/>
     <text x="448" y="42" font-family="${SERIF}" font-size="24" fill="#D7372B" opacity="0.26" writing-mode="tb">伝説</text>
 
     <text x="20" y="34" font-family="${SERIF}" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#C9A24B">武士道 // REPO &amp; LORE CHRONICLE</text>
