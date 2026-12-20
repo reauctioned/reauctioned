@@ -56,7 +56,7 @@
       <text x="26" y="116" font-family="'Segoe UI','Inter',-apple-system,'Helvetica Neue',Arial,sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">Saurav Khatri</text>
       <text x="26" y="140" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" font-weight="700" fill="#FF5A52">@reauctioned · Lalitpur, Nepal</text>
       <line x1="26" y1="156" x2="394" y2="156" stroke="#2D3342"/>
-      <text x="26" y="188" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#CBD5E1">S1  ROLE   <tspan fill="#FFFFFF" font-weight="700">Uni student &amp; tinkerer</tspan></text>
+      <text x="26" y="188" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#CBD5E1">S1  ROLE   <tspan fill="#FFFFFF" font-weight="700">Comp Sci student &amp; tinkerer</tspan></text>
       <rect x="26" y="196" width="130" height="3.5" rx="1.5" fill="#C084FC"/>
       <text x="26" y="226" font-family="'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13.5" fill="#CBD5E1">S2  FOCUS  <tspan fill="#FFFFFF" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
       <rect x="26" y="234" width="165" height="3.5" rx="1.5" fill="#4ADE80"/>

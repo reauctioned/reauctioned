@@ -45,6 +45,11 @@ const DEFAULTS = {
     { name: "tehcspire-classworks", lang: "Misc", stars: 0 },
     { name: "F1-Tracker-Live-Formula-1-Telemetry", lang: "JavaScript", stars: 49 },
   ],
+  topRepos: [
+    { name: "F1-Tracker-Live-Formula-1-Telemetry", lang: "JavaScript", stars: 49, desc: "Real-time F1 telemetry tracker" },
+    { name: "Meme-Gen", lang: "JavaScript", stars: 5, desc: "Interactive meme generator in React" },
+    { name: "hyprlandDotfiles", lang: "QML", stars: 3, desc: "Custom Hyprland desktop dotfiles" },
+  ],
 };
 
 async function gh(path) {
@@ -87,6 +92,17 @@ async function getStats() {
       .slice(0, 4)
       .map((r) => ({ name: r.name, lang: r.language || "Misc", stars: r.stargazers_count || 0 }));
     if (recent.length) s.recentRepos = recent;
+    const topRepos = repos
+      .filter((r) => !r.fork && r.name !== USER)
+      .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+      .slice(0, 3)
+      .map((r) => ({
+        name: r.name,
+        lang: r.language || "Misc",
+        stars: r.stargazers_count || 0,
+        desc: r.description || "Check out this repository",
+      }));
+    if (topRepos.length) s.topRepos = topRepos;
   }
   return s;
 }
@@ -169,7 +185,7 @@ function renderTerminal(s) {
     ["Name", `${s.name} (${s.login})`],
     ["OS", "Windows 11 x86_64 // Night City"],
     ["Host", `${s.location} (UTC +05:45)`],
-    ["Kernel", `NT 10.0 // uni-grind-${now.kernel}`],
+    ["Kernel", `NT 10.0 // Comp Sci (${now.kernel})`],
     ["Uptime", uptime(s.createdAt)],
     ["CPU", `${s.repos} Public Repos (x86_64)`],
     ["GPU", `${s.stars} Stars Earned // Overclocked`],
@@ -177,7 +193,7 @@ function renderTerminal(s) {
     ["Shell", `pwsh 7.4 (${s.langs.slice(0, 3).map((l) => l[0]).join(" / ")})`],
     ["Terminal", "Windows Terminal // neon theme"],
     ["Quirk", "Automating stuff out of pure laziness"],
-    ["Playing", "Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II"],
+    ["Listening", "Oasis - Don't Look Back in Anger"],
   ];
   const info = rows
     .map(([k, v], i) => `    <text x="340" y="${128 + i * 22}" class="info"><tspan fill="${C.cyan}" font-weight="700">${esc(k)}</tspan><tspan fill="${C.mute}">: </tspan><tspan fill="${C.fg}">${esc(v)}</tspan></text>`)
@@ -187,9 +203,9 @@ function renderTerminal(s) {
   const textGlitches = [
     { cls: "tg0", x: 340, y: 96, txt: `${s.login}@nightcity`, clsName: "header", col: C.cyan },
     { cls: "tg1", x: 340, y: 150, txt: "OS: Windows 11 x86_64 // Night City", clsName: "info", col: C.red },
-    { cls: "tg2", x: 340, y: 194, txt: `Kernel: NT 10.0 // uni-grind-${now.kernel}`, clsName: "info", col: C.cyan },
+    { cls: "tg2", x: 340, y: 194, txt: `Kernel: NT 10.0 // Comp Sci (${now.kernel})`, clsName: "info", col: C.cyan },
     { cls: "tg3", x: 340, y: 348, txt: "Quirk: Automating stuff out of pure laziness", clsName: "info", col: C.red },
-    { cls: "tg4", x: 340, y: 370, txt: "Playing: Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II", clsName: "info", col: C.yellow },
+    { cls: "tg4", x: 340, y: 370, txt: "Listening: Oasis - Don't Look Back in Anger", clsName: "info", col: C.yellow },
   ];
   const glitchOverlay = textGlitches
     .map((g) => `  <text x="${g.x}" y="${g.y}" class="${g.clsName} ${g.cls}" fill="${g.col}">${esc(g.txt)}</text>`)
@@ -482,7 +498,7 @@ ${tabsSvg}
       <text x="26" y="116" font-family="${SANS}" font-size="26" font-weight="800" fill="#FFFFFF">${esc(s.name)}</text>
       <text x="26" y="140" font-family="${MONO}" font-size="13.5" font-weight="700" fill="${f1Coral}">@${esc(s.login)} · ${esc(s.location)}</text>
       <line x1="26" y1="156" x2="${W - 26}" y2="156" stroke="#2D3342"/>
-      <text x="26" y="188" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S1  ROLE   <tspan fill="#FFFFFF" font-weight="700">Uni student &amp; tinkerer</tspan></text>
+      <text x="26" y="188" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S1  ROLE   <tspan fill="#FFFFFF" font-weight="700">Comp Sci student &amp; tinkerer</tspan></text>
       <rect x="26" y="196" width="130" height="3.5" rx="1.5" fill="${f1Purple}"/>
       <text x="26" y="226" font-family="${MONO}" font-size="13.5" fill="#CBD5E1">S2  FOCUS  <tspan fill="#FFFFFF" font-weight="700">Full-stack, UI/UX &amp; 3D</tspan></text>
       <rect x="26" y="234" width="165" height="3.5" rx="1.5" fill="${f1Green}"/>
@@ -975,6 +991,35 @@ ${loreInner}
 `;
 }
 
+// ───────────────────────────── cards/proj_*.svg [Featured Pinned Projects] ─────────────────────────────
+function renderProjectCard(repo, idx) {
+  const W = 282, H = 114;
+  const accents = [C.yellow, C.cyan, C.red];
+  const langCols = { JavaScript: "#F7DF1E", Python: "#3776AB", QML: "#41CD52", HTML: "#E34F26", Misc: C.dim };
+  const acc = accents[idx % accents.length];
+  const lcol = langCols[repo.lang] || C.cyan;
+  const title = trunc(repo.name, 26);
+  const desc = trunc(repo.desc, 38);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pinned project ${esc(repo.name)}">
+  <defs>
+    <linearGradient id="pbg${idx}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#151B26"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="10" fill="url(#pbg${idx})" stroke="${acc}" stroke-width="1.4" stroke-opacity="0.75"/>
+  <rect x="1.5" y="16" width="3.5" height="24" rx="1.5" fill="${acc}"/>
+  <text x="16" y="26" font-family="${MONO}" font-size="10" font-weight="700" letter-spacing="1.2" fill="${acc}">PINNED // 0${idx + 1}</text>
+  <text x="${W - 14}" y="26" text-anchor="end" font-family="${MONO}" font-size="11" font-weight="700" fill="#FACC15">★ ${repo.stars}</text>
+  <text x="16" y="50" font-family="${SANS}" font-size="14" font-weight="700" fill="#F8FAFC">${esc(title)}</text>
+  <text x="16" y="72" font-family="${SANS}" font-size="11.5" fill="#9CA3AF">${esc(desc)}</text>
+  <circle cx="21" cy="${H - 18}" r="4" fill="${lcol}"/>
+  <text x="31" y="${H - 14}" font-family="${MONO}" font-size="11" fill="#CBD5E1">${esc(repo.lang)}</text>
+  <text x="${W - 14}" y="${H - 14}" text-anchor="end" font-family="${MONO}" font-size="10.5" fill="${acc}">open repo ↗</text>
+</svg>
+`;
+}
+
 // ───────────────────────────── main ─────────────────────────────
 const stats = await getStats();
 mkdirSync(join(ROOT, "cards"), { recursive: true });
@@ -986,6 +1031,9 @@ const out = {
   "cards/lore.svg": renderLore(stats),
   "cards/col_left.svg": renderColLeft(),
   "cards/col_right.svg": renderColRight(stats),
+  "cards/proj_0.svg": renderProjectCard(stats.topRepos[0], 0),
+  "cards/proj_1.svg": renderProjectCard(stats.topRepos[1], 1),
+  "cards/proj_2.svg": renderProjectCard(stats.topRepos[2], 2),
   "cards/footer.svg": renderFooter(stats),
 };
 for (const [file, svg] of Object.entries(out)) writeFileSync(join(ROOT, file), svg, "utf8");

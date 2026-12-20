@@ -128,7 +128,7 @@
     <text x="340" y="128" class="info"><tspan fill="#00F0FF" font-weight="700">Name</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Saurav Khatri (reauctioned)</tspan></text>
     <text x="340" y="150" class="info"><tspan fill="#00F0FF" font-weight="700">OS</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Windows 11 x86_64 // Night City</tspan></text>
     <text x="340" y="172" class="info"><tspan fill="#00F0FF" font-weight="700">Host</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Lalitpur, Nepal (UTC +05:45)</tspan></text>
-    <text x="340" y="194" class="info"><tspan fill="#00F0FF" font-weight="700">Kernel</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">NT 10.0 // uni-grind-2026.12</tspan></text>
+    <text x="340" y="194" class="info"><tspan fill="#00F0FF" font-weight="700">Kernel</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">NT 10.0 // Comp Sci (2026.12)</tspan></text>
     <text x="340" y="216" class="info"><tspan fill="#00F0FF" font-weight="700">Uptime</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">5y 221d // coffee-powered</tspan></text>
     <text x="340" y="238" class="info"><tspan fill="#00F0FF" font-weight="700">CPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">26 Public Repos (x86_64)</tspan></text>
     <text x="340" y="260" class="info"><tspan fill="#00F0FF" font-weight="700">GPU</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">82 Stars Earned // Overclocked</tspan></text>
@@ -136,12 +136,12 @@
     <text x="340" y="304" class="info"><tspan fill="#00F0FF" font-weight="700">Shell</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">pwsh 7.4 (JavaScript / Python / QML)</tspan></text>
     <text x="340" y="326" class="info"><tspan fill="#00F0FF" font-weight="700">Terminal</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Windows Terminal // neon theme</tspan></text>
     <text x="340" y="348" class="info"><tspan fill="#00F0FF" font-weight="700">Quirk</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Automating stuff out of pure laziness</tspan></text>
-    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Playing</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II</tspan></text>
+    <text x="340" y="370" class="info"><tspan fill="#00F0FF" font-weight="700">Listening</tspan><tspan fill="#6E7681">: </tspan><tspan fill="#E6EDF3">Oasis - Don't Look Back in Anger</tspan></text>
   <text x="340" y="96" class="header tg0" fill="#00F0FF">reauctioned@nightcity</text>
   <text x="340" y="150" class="info tg1" fill="#FF003C">OS: Windows 11 x86_64 // Night City</text>
-  <text x="340" y="194" class="info tg2" fill="#00F0FF">Kernel: NT 10.0 // uni-grind-2026.12</text>
+  <text x="340" y="194" class="info tg2" fill="#00F0FF">Kernel: NT 10.0 // Comp Sci (2026.12)</text>
   <text x="340" y="348" class="info tg3" fill="#FF003C">Quirk: Automating stuff out of pure laziness</text>
-  <text x="340" y="370" class="info tg4" fill="#FCEE09">Playing: Rivals / Cyberpunk / Deadlock / RDR2 / CS2 / Hades II</text>
+  <text x="340" y="370" class="info tg4" fill="#FCEE09">Listening: Oasis - Don't Look Back in Anger</text>
     <rect x="340" y="402" width="24" height="14" rx="2" fill="#0B0E14"/>
     <rect x="368" y="402" width="24" height="14" rx="2" fill="#FF003C"/>
     <rect x="396" y="402" width="24" height="14" rx="2" fill="#00FF9C"/>
@@ -152,5 +152,5 @@
     <rect x="536" y="402" width="24" height="14" rx="2" fill="#E6EDF3"/>
   <text x="24" y="476" class="prompt"><tspan fill="#FCEE09" font-weight="700">reauctioned</tspan><tspan fill="#6E7681">@</tspan><tspan fill="#00F0FF" font-weight="700">nightcity</tspan><tspan fill="#6E7681">:~$</tspan></text>
   <rect x="228" y="463" width="9" height="16" fill="#FCEE09" class="cursor"/>
-  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 15:01 NPT</text>
+  <text x="856" y="476" text-anchor="end" class="meta">sync: 2026-12-20 15:06 NPT</text>
 </svg>
