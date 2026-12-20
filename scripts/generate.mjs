@@ -37,6 +37,7 @@ const C = {
 // ───────────────────────────── stats ─────────────────────────────
 const DEFAULTS = {
   name: "Saurav Khatri", login: USER, repos: 26, followers: 19, following: 23, stars: 82,
+  commits7d: 14,
   location: "Lalitpur, Nepal", createdAt: null,
   langs: [["JavaScript", 65], ["Python", 20], ["QML", 5], ["CSS", 5]],
   recentRepos: [
@@ -104,6 +105,18 @@ async function getStats() {
       }));
     if (topRepos.length) s.topRepos = topRepos;
   }
+  const events = await gh(`/users/${USER}/events/public?per_page=100`);
+  if (Array.isArray(events)) {
+    const weekAgo = Date.now() - 7 * 86400000;
+    let commits = 0;
+    for (const ev of events) {
+      if (new Date(ev.created_at).getTime() >= weekAgo) {
+        if (ev.type === "PushEvent") commits += ev.payload?.size || ev.payload?.commits?.length || 1;
+        else if (ev.type === "CreateEvent" || ev.type === "PullRequestEvent") commits += 1;
+      }
+    }
+    s.commits7d = commits;
+  }
   return s;
 }
 
@@ -116,9 +129,17 @@ function uptime(createdAt) {
 function nptNow() {
   const d = new Date(Date.now() + (5 * 60 + 45) * 60000);
   const p = (n) => String(n).padStart(2, "0");
+  const hr = d.getUTCHours();
+  const mode =
+    hr >= 6 && hr < 18
+      ? { label: "SOLAR // DAYLIGHT", color: C.yellow }
+      : hr >= 18 && hr < 23
+        ? { label: "NIGHT CITY // DUSK", color: C.cyan }
+        : { label: "NIGHT OWL // LATE GRIND", color: C.red };
   return {
-    stamp: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} NPT`,
+    stamp: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(hr)}:${p(d.getUTCMinutes())} NPT`,
     kernel: `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}`,
+    mode,
   };
 }
 
@@ -245,12 +266,19 @@ function renderTerminal(s) {
       .tg2 { opacity: 0; animation: tgA 7.1s steps(1, end) -0.7s infinite; }
       .tg3 { opacity: 0; animation: tgB 6.7s steps(1, end) -4.9s infinite; }
       .tg4 { opacity: 0; animation: tgA 8.3s steps(1, end) -2.1s infinite; }
+      .vinyl { transform-box: fill-box; transform-origin: center; animation: spin 4s linear infinite; }
+      .eq1 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.8s ease-in-out infinite alternate; }
+      .eq2 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.6s ease-in-out -0.2s infinite alternate; }
+      .eq3 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.9s ease-in-out -0.5s infinite alternate; }
+      .eq4 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.7s ease-in-out -0.3s infinite alternate; }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes mainFlicker { 0%, 84%, 92%, 100% { opacity: 1; } 85%, 91% { opacity: 0.25; } }
       @keyframes scrA { 0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); } 85%, 87% { opacity: 0.9; transform: translate(-3px, 0); } }
       @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }
       @keyframes tgA { 0%, 94%, 98%, 100% { opacity: 0; transform: translate(0, 0); } 95% { opacity: 0.85; transform: translate(3px, -1px); } 97% { opacity: 0.6; transform: translate(-2px, 0); } }
       @keyframes tgB { 0%, 93%, 97%, 100% { opacity: 0; transform: translate(0, 0); } 94% { opacity: 0.85; transform: translate(-3px, 1px); } 96% { opacity: 0.65; transform: translate(2px, 0); } }
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      @keyframes eq { 0% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
     </style>
   </defs>
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="12" fill="url(#bg)" stroke="url(#border)" stroke-width="2"/>
@@ -258,6 +286,7 @@ function renderTerminal(s) {
   <line x1="2" y1="36" x2="${W - 2}" y2="36" stroke="${C.line}"/>
   <circle cx="22" cy="19" r="6" fill="#FF5F56"/><circle cx="42" cy="19" r="6" fill="#FFBD2E"/><circle cx="62" cy="19" r="6" fill="#27C93F"/>
   <text x="${W / 2}" y="23" text-anchor="middle" class="title">${esc(s.login)}@nightcity: ~ — fastfetch</text>
+  <text x="${W - 18}" y="23" text-anchor="end" font-size="10" font-weight="700" fill="${now.mode.color}">${esc(now.mode.label)}</text>
 ${promptLine(64, "fastfetch --logo edgerunners")}
 ${logo("logo-a", () => C.cyan, (l, i) => scramble(l, 100 + i))}
 ${logo("logo-b", () => C.red, (l, i) => scramble(l, 200 + i))}
@@ -269,6 +298,22 @@ ${logo("logo-main", (i) => (i < 13 ? C.yellow : C.cyan), (l) => l)}
 ${info}
 ${glitchOverlay}
 ${swatches}
+  <!-- Spinning Vinyl + 4-bar Equalizer (Oasis) -->
+  <g transform="translate(604, 392)">
+    <rect x="0" y="0" width="252" height="34" rx="6" fill="#141923" stroke="${C.line}"/>
+    <g class="vinyl">
+      <circle cx="18" cy="17" r="11" fill="#090C12" stroke="${C.cyan}" stroke-width="1"/>
+      <circle cx="18" cy="17" r="7" fill="none" stroke="#30363D" stroke-width="0.7" stroke-dasharray="3 2"/>
+      <circle cx="18" cy="17" r="3.5" fill="${C.yellow}"/>
+      <circle cx="18" cy="17" r="1" fill="#090C12"/>
+    </g>
+    <rect class="eq1" x="38" y="11" width="3" height="14" rx="1" fill="${C.green}"/>
+    <rect class="eq2" x="43" y="11" width="3" height="14" rx="1" fill="${C.cyan}"/>
+    <rect class="eq3" x="48" y="11" width="3" height="14" rx="1" fill="${C.yellow}"/>
+    <rect class="eq4" x="53" y="11" width="3" height="14" rx="1" fill="${C.red}"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="${C.fg}">NOW SPINNING</text>
+    <text x="64" y="27" font-size="9.5" fill="${C.cyan}">Oasis · Don't Look Back in Anger</text>
+  </g>
 ${promptLine(476)}
   <rect x="228" y="463" width="9" height="16" fill="${C.yellow}" class="cursor"/>
   <text x="856" y="476" text-anchor="end" class="meta">sync: ${esc(now.stamp)}</text>
@@ -540,16 +585,18 @@ ${iconGrid}
 }
 
 // ───────────────────────────── cards/htop.svg [Capri — Cyberpunk: Edgerunners 2 Style] ─────────────────────────────
-function renderHtop() {
+function renderHtop(s) {
   const W = 380, H = 310;
   const capriRed = "#FF004C";
   const capriPurple = "#9333EA";
   const capriGreen = "#1AFF6B";
   const capriBlue = "#1D7AFC";
 
+  const c7 = s?.commits7d ?? 14;
+  const grindRatio = r2(Math.min(0.98, Math.max(0.15, c7 / 25)));
   const meters = [
     ["UNI", 0.78, 0.97, 2.3, "deadlines"],
-    ["CODE", 0.35, 0.82, 1.7, "side quests"],
+    ["CYBER", r2(Math.max(0.1, grindRatio - 0.12)), grindRatio, 1.7, `${c7} commits / 7d`],
     ["GAME", 0.5, 0.9, 2.9, "1 more match"],
     ["SLEEP", 0.04, 0.2, 3.7, "critical"],
   ];
@@ -885,10 +932,10 @@ function stripOuterSvg(svgText) {
     .replace(/\s*<\/svg>\s*$/i, "");
 }
 
-function renderColLeft() {
+function renderColLeft(s) {
   const W = 540, H = 900;
   const gamesInner = stripOuterSvg(renderGames());
-  const htopInner = stripOuterSvg(renderHtop());
+  const htopInner = stripOuterSvg(renderHtop(s));
   const spidey = imgB64("sprite_spidey.gif");
   const pikachu = imgB64("sprite_pikachu.gif");
   const lucy = imgB64("dfpjppc-5b93dfc7-28b6-4d8d-8381-5c8e3536402f.gif");
@@ -1002,9 +1049,9 @@ const out = {
   "terminal.svg": renderTerminal(stats),
   "cards/games.svg": renderGames(),
   "cards/about.svg": renderAbout(stats),
-  "cards/htop.svg": renderHtop(),
+  "cards/htop.svg": renderHtop(stats),
   "cards/lore.svg": renderLore(stats),
-  "cards/col_left.svg": renderColLeft(),
+  "cards/col_left.svg": renderColLeft(stats),
   "cards/col_right.svg": renderColRight(stats),
   "cards/footer.svg": renderFooter(stats),
 };

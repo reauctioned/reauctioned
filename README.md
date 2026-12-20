@@ -9,5 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./cards/footer.svg" alt="reauctioned@nightcity: ~ — logout" width="100%" />
+  <a href="https://www.youtube.com/watch?v=cmpRLQZkTb8" title="Oasis - Don't Look Back in Anger">
+    <img src="./cards/footer.svg" alt="reauctioned@nightcity: ~ — logout" width="100%" />
+  </a>
 </p>
