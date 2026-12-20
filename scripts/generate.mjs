@@ -129,17 +129,9 @@ function uptime(createdAt) {
 function nptNow() {
   const d = new Date(Date.now() + (5 * 60 + 45) * 60000);
   const p = (n) => String(n).padStart(2, "0");
-  const hr = d.getUTCHours();
-  const mode =
-    hr >= 6 && hr < 18
-      ? { label: "SOLAR // DAYLIGHT", color: C.yellow }
-      : hr >= 18 && hr < 23
-        ? { label: "NIGHT CITY // DUSK", color: C.cyan }
-        : { label: "NIGHT OWL // LATE GRIND", color: C.red };
   return {
-    stamp: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(hr)}:${p(d.getUTCMinutes())} NPT`,
+    stamp: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} NPT`,
     kernel: `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}`,
-    mode,
   };
 }
 
@@ -266,18 +258,16 @@ function renderTerminal(s) {
       .tg2 { opacity: 0; animation: tgA 7.1s steps(1, end) -0.7s infinite; }
       .tg3 { opacity: 0; animation: tgB 6.7s steps(1, end) -4.9s infinite; }
       .tg4 { opacity: 0; animation: tgA 8.3s steps(1, end) -2.1s infinite; }
-      .vinyl { transform-box: fill-box; transform-origin: center; animation: spin 4s linear infinite; }
-      .eq1 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.8s ease-in-out infinite alternate; }
-      .eq2 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.6s ease-in-out -0.2s infinite alternate; }
-      .eq3 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.9s ease-in-out -0.5s infinite alternate; }
-      .eq4 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.7s ease-in-out -0.3s infinite alternate; }
+      .eq1 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.7s steps(3, end) infinite alternate; }
+      .eq2 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.55s steps(3, end) -0.2s infinite alternate; }
+      .eq3 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.85s steps(3, end) -0.5s infinite alternate; }
+      .eq4 { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 0.65s steps(3, end) -0.3s infinite alternate; }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
       @keyframes mainFlicker { 0%, 84%, 92%, 100% { opacity: 1; } 85%, 91% { opacity: 0.25; } }
       @keyframes scrA { 0%, 84%, 88%, 100% { opacity: 0; transform: translate(0, 0); } 85%, 87% { opacity: 0.9; transform: translate(-3px, 0); } }
       @keyframes scrB { 0%, 88%, 92%, 100% { opacity: 0; transform: translate(0, 0); } 89%, 91% { opacity: 0.85; transform: translate(3px, 1px); } }
       @keyframes tgA { 0%, 94%, 98%, 100% { opacity: 0; transform: translate(0, 0); } 95% { opacity: 0.85; transform: translate(3px, -1px); } 97% { opacity: 0.6; transform: translate(-2px, 0); } }
       @keyframes tgB { 0%, 93%, 97%, 100% { opacity: 0; transform: translate(0, 0); } 94% { opacity: 0.85; transform: translate(-3px, 1px); } 96% { opacity: 0.65; transform: translate(2px, 0); } }
-      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
       @keyframes eq { 0% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
     </style>
   </defs>
@@ -286,7 +276,6 @@ function renderTerminal(s) {
   <line x1="2" y1="36" x2="${W - 2}" y2="36" stroke="${C.line}"/>
   <circle cx="22" cy="19" r="6" fill="#FF5F56"/><circle cx="42" cy="19" r="6" fill="#FFBD2E"/><circle cx="62" cy="19" r="6" fill="#27C93F"/>
   <text x="${W / 2}" y="23" text-anchor="middle" class="title">${esc(s.login)}@nightcity: ~ — fastfetch</text>
-  <text x="${W - 18}" y="23" text-anchor="end" font-size="10" font-weight="700" fill="${now.mode.color}">${esc(now.mode.label)}</text>
 ${promptLine(64, "fastfetch --logo edgerunners")}
 ${logo("logo-a", () => C.cyan, (l, i) => scramble(l, 100 + i))}
 ${logo("logo-b", () => C.red, (l, i) => scramble(l, 200 + i))}
@@ -297,23 +286,14 @@ ${logo("logo-main", (i) => (i < 13 ? C.yellow : C.cyan), (l) => l)}
   <text x="340" y="110" class="info" fill="${C.line}">─────────────────────────────</text>
 ${info}
 ${glitchOverlay}
-${swatches}
-  <!-- Spinning Vinyl + 4-bar Equalizer (Oasis) -->
-  <g transform="translate(604, 392)">
-    <rect x="0" y="0" width="252" height="34" rx="6" fill="#141923" stroke="${C.line}"/>
-    <g class="vinyl">
-      <circle cx="18" cy="17" r="11" fill="#090C12" stroke="${C.cyan}" stroke-width="1"/>
-      <circle cx="18" cy="17" r="7" fill="none" stroke="#30363D" stroke-width="0.7" stroke-dasharray="3 2"/>
-      <circle cx="18" cy="17" r="3.5" fill="${C.yellow}"/>
-      <circle cx="18" cy="17" r="1" fill="#090C12"/>
-    </g>
-    <rect class="eq1" x="38" y="11" width="3" height="14" rx="1" fill="${C.green}"/>
-    <rect class="eq2" x="43" y="11" width="3" height="14" rx="1" fill="${C.cyan}"/>
-    <rect class="eq3" x="48" y="11" width="3" height="14" rx="1" fill="${C.yellow}"/>
-    <rect class="eq4" x="53" y="11" width="3" height="14" rx="1" fill="${C.red}"/>
-    <text x="64" y="15" font-size="10" font-weight="700" fill="${C.fg}">NOW SPINNING</text>
-    <text x="64" y="27" font-size="9.5" fill="${C.cyan}">Oasis · Don't Look Back in Anger</text>
+  <!-- Pixelated 4-bar equalizer right beside Listening -->
+  <g shape-rendering="crispEdges" transform="translate(686, 357)">
+    <rect class="eq1" x="0" y="0" width="3" height="13" fill="${C.green}"/>
+    <rect class="eq2" x="5" y="0" width="3" height="13" fill="${C.cyan}"/>
+    <rect class="eq3" x="10" y="0" width="3" height="13" fill="${C.yellow}"/>
+    <rect class="eq4" x="15" y="0" width="3" height="13" fill="${C.red}"/>
   </g>
+${swatches}
 ${promptLine(476)}
   <rect x="228" y="463" width="9" height="16" fill="${C.yellow}" class="cursor"/>
   <text x="856" y="476" text-anchor="end" class="meta">sync: ${esc(now.stamp)}</text>
